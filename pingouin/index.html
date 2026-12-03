@@ -3,62 +3,137 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pingu et les cartels perdus — Chronos 2046</title>
+    <meta name="theme-color" content="#101622">
+    <title>Pingu — La Nuit des cartels</title>
+    <link rel="preload" href="./galerie.webp" as="image">
     <link rel="stylesheet" href="./style.css">
     <script src="./game.js" defer></script>
   </head>
   <body>
     <a class="evitement" href="#jeu">Aller au jeu</a>
     <header class="en-tete">
-      <a href="/">Chronos 2046</a>
+      <a href="/" class="retour-musee"><span aria-hidden="true">←</span> Chronos 2046</a>
+      <a href="#instructions">Commandes</a>
     </header>
 
-    <main id="jeu" class="jeu" data-jeu-pingouin tabindex="-1">
-      <h1>Pingu et les cartels perdus</h1>
-      <p class="introduction">Le musée ferme et ses cartels se sont dispersés. Ramasse-les, actionne le bouton pour ouvrir la porte et utilise le curseur-trampoline pour rejoindre la sortie.</p>
-      <p id="instructions" class="instructions">Sélectionne le niveau. Utilise ← et → pour avancer, puis ↑ ou Espace pour sauter. Sur écran tactile, utilise les trois boutons sous le niveau.</p>
+    <main id="jeu" class="jeu" data-jeu-pingouin data-etat="pret" tabindex="-1">
+      <div class="titre-jeu">
+        <h1>La Nuit des cartels</h1>
+        <p>Après la fermeture, Pingu traverse trois salles pour retrouver les cartels du musée.</p>
+      </div>
+
+      <ol class="salles" aria-label="Salles du parcours" role="list">
+        <li aria-current="step"><span aria-hidden="true">01</span> Galerie</li>
+        <li><span aria-hidden="true">02</span> Réserve</li>
+        <li><span aria-hidden="true">03</span> Horloge</li>
+      </ol>
 
       <div class="compteurs" role="group" aria-label="État de la partie">
-        <p>Score <output data-score>0</output></p>
-        <p>Temps <span data-temps>00:00</span></p>
+        <div><span class="compteur-nom">Cartels</span><strong><output data-cartels>0</output> / 9</strong></div>
+        <div><span class="compteur-nom">Score</span><output data-score>0</output></div>
+        <div><span class="compteur-nom">Temps</span><strong data-temps>00:00</strong></div>
+        <div class="barre-actions">
+          <button type="button" class="bouton bouton-discret" data-pause disabled>Pause</button>
+          <button type="button" class="bouton bouton-discret" data-son aria-pressed="false">Son <span data-son-etat>coupé</span></button>
+        </div>
       </div>
 
-      <section class="niveau" data-niveau tabindex="0" aria-label="Niveau de Pingu" aria-describedby="instructions">
-        <img class="joueur" data-pingu src="./pingu-kps.png" width="40" height="40" alt="Pingouin du logo officiel de KPS">
-        <span class="depart" data-depart aria-hidden="true"></span>
+      <div class="cabinet">
+        <p class="objectif" data-objectif>Récupère les cartels et saute sur le bouton pour ouvrir la porte.</p>
+        <div class="niveau" data-niveau tabindex="0" role="region" aria-label="Aire de jeu" aria-describedby="instructions">
+          <div class="salle galerie" data-scene data-objectif="Récupère les cartels et saute sur le bouton pour ouvrir la porte." inert>
+            <span class="depart" data-depart aria-hidden="true"></span>
+            <p class="sol" data-plateforme aria-hidden="true"></p>
+            <h2 class="plateforme" style="--x: 10%; --y: 4.3rem; --largeur: 24%" data-plateforme>Galerie des inventions</h2>
+            <span class="cartel" style="--x: 18%; --y: 1.8rem" data-objet="100" role="img" aria-label="Cartel, 100 points">+100</span>
+            <span class="cartel" style="--x: 22%; --y: 6rem" data-objet="150" role="img" aria-label="Cartel, 150 points">+150</span>
+            <button type="button" class="interrupteur" style="--x: 33%" data-interrupteur="porte-galerie" aria-controls="porte-galerie" aria-pressed="false">Ouvrir</button>
+            <div class="danger flaque" style="--x: 51%" data-danger>Flaque</div>
+            <form class="porte" style="--x: 66%" id="porte-galerie" data-mur aria-label="Porte de la réserve"><span>Réserve</span></form>
+            <span class="cartel" style="--x: 79%; --y: 1.8rem" data-objet="100" role="img" aria-label="Cartel, 100 points">+100</span>
+            <span class="sortie" data-sortie data-porte="porte-galerie">Suite <span aria-hidden="true">↗</span></span>
+          </div>
 
-        <h2 class="affiche" data-plateforme>Galerie des inventions</h2>
-        <p class="sol" data-plateforme>Le sol de la galerie</p>
-        <span class="cartel cartel-bas" data-objet="5" title="Cartel de la galerie">+5</span>
-        <span class="cartel cartel-haut" data-objet="10" title="Cartel des archives">+10</span>
+          <div class="salle reserve" data-scene data-objectif="Franchis la flaque. Le curseur-trampoline te propulse vers les passerelles." hidden inert>
+            <span class="depart" data-depart aria-hidden="true"></span>
+            <p class="sol" data-plateforme aria-hidden="true"></p>
+            <p class="plateforme" style="--x: 23%; --y: 4rem; --largeur: 22%" data-plateforme>Rayonnage</p>
+            <span class="cartel" style="--x: 18%; --y: 1.8rem" data-objet="100" role="img" aria-label="Cartel, 100 points">+100</span>
+            <div class="danger flaque" style="--x: 48%" data-danger>Flaque</div>
+            <input class="trampoline" type="range" min="1" max="10" value="8" data-trampoline aria-label="Puissance du trampoline de la réserve">
+            <ul class="escalier" aria-label="Passerelles de la réserve" role="list">
+              <li class="plateforme" style="--x: 65%; --y: 6.5rem; --largeur: 19%" data-plateforme>Archives</li>
+              <li class="plateforme" style="--x: 73%; --y: 9.4rem; --largeur: 17%" data-plateforme>Vitrine</li>
+              <li class="plateforme" style="--x: 82%; --y: 11.4rem; --largeur: 16%" data-plateforme>Passerelle</li>
+            </ul>
+            <span class="cartel" style="--x: 72%; --y: 8.2rem" data-objet="150" role="img" aria-label="Cartel, 150 points">+150</span>
+            <span class="cartel" style="--x: 77%; --y: 11.1rem" data-objet="200" role="img" aria-label="Cartel, 200 points">+200</span>
+            <span class="sortie" style="--sortie-hauteur: 11.4rem" data-sortie>Suite <span aria-hidden="true">↗</span></span>
+          </div>
 
-        <button class="interrupteur" type="button" data-interrupteur="porte">Ouvrir</button>
-        <div class="danger" data-danger>Flaque</div>
-        <form class="porte" id="porte" data-mur aria-label="Porte des archives">
-          <span>Porte</span>
-        </form>
+          <div class="salle horloge" data-scene data-objectif="Les faisceaux s’allument par cycles. Saute au-dessus ou attends qu’ils s’éteignent." hidden inert>
+            <span class="depart" data-depart aria-hidden="true"></span>
+            <p class="sol" data-plateforme aria-hidden="true"></p>
+            <h2 class="plateforme" style="--x: 24%; --y: 4.2rem; --largeur: 26%" data-plateforme>Horloge astronomique</h2>
+            <span class="cartel" style="--x: 16%; --y: 1.8rem" data-objet="100" role="img" aria-label="Cartel, 100 points">+100</span>
+            <span class="cartel" style="--x: 37%; --y: 6rem" data-objet="150" role="img" aria-label="Cartel, 150 points">+150</span>
+            <div class="danger faisceau" style="--x: 40%" data-danger data-cycle="0" data-phase="eteint"><span>Éteint</span></div>
+            <button type="button" class="interrupteur" style="--x: 54%" data-interrupteur="porte-horloge" aria-controls="porte-horloge" aria-pressed="false">Ouvrir</button>
+            <form class="porte" style="--x: 71%" id="porte-horloge" data-mur aria-label="Porte de la sortie"><span>Sortie</span></form>
+            <div class="danger faisceau" style="--x: 82%" data-danger data-cycle="2.3" data-phase="eteint"><span>Éteint</span></div>
+            <span class="cartel" style="--x: 78%; --y: 3.2rem" data-objet="200" role="img" aria-label="Cartel, 200 points">+200</span>
+            <span class="sortie" data-sortie data-porte="porte-horloge">Sortie <span aria-hidden="true">↗</span></span>
+          </div>
 
-        <ul class="escalier" aria-label="Marches d’archives">
-          <li class="marche marche-basse" data-plateforme>Archives</li>
-          <li class="marche marche-haute" data-plateforme>Vitrine</li>
-        </ul>
-        <input class="trampoline" type="range" min="1" max="10" value="6" data-trampoline aria-label="Puissance du trampoline">
-        <p class="tremplin" data-plateforme>Passerelle</p>
-        <div class="sortie" data-sortie>Sortie</div>
-      </section>
+          <img class="joueur" data-pingu src="./pingu-kps.png" width="42" height="42" alt="Pingu, le pingouin du logo officiel de KPS">
 
-      <div class="commandes" role="group" aria-label="Commandes tactiles">
-        <button type="button" data-commande="gauche">← Gauche</button>
-        <button type="button" data-commande="droite">Droite →</button>
-        <button type="button" data-commande="saut">↑ Sauter</button>
+          <section class="voile" data-panneau="pret" aria-labelledby="pret-titre">
+            <div class="panneau">
+              <h2 id="pret-titre">Le musée est à toi.</h2>
+              <p>Récupère les neuf cartels du musée et rejoins la sortie.</p>
+              <button type="button" class="bouton bouton-principal" data-commencer>Jouer <span aria-hidden="true">↗</span></button>
+            </div>
+          </section>
+          <section class="voile" data-panneau="transition" aria-labelledby="transition-titre" hidden>
+            <div class="panneau">
+              <h2 id="transition-titre" data-prochaine-salle></h2>
+              <p data-prochain-objectif></p>
+              <button type="button" class="bouton bouton-principal" data-continuer>Entrer dans la salle <span aria-hidden="true">↗</span></button>
+            </div>
+          </section>
+          <section class="voile" data-panneau="pause" aria-labelledby="pause-titre" hidden>
+            <div class="panneau">
+              <h2 id="pause-titre">Partie en pause</h2>
+              <div class="panneau-actions">
+                <button type="button" class="bouton bouton-principal" data-reprendre>Reprendre</button>
+                <button type="button" class="bouton bouton-discret" data-recommencer>Recommencer</button>
+              </div>
+            </div>
+          </section>
+          <section class="voile" data-panneau="gagne" aria-labelledby="titre-fin" hidden>
+            <div class="panneau">
+              <h2 id="titre-fin">La nuit est sauvée !</h2>
+              <p data-bilan></p>
+              <p class="record-fin" data-record-fin hidden>Nouveau record !</p>
+              <button type="button" class="bouton bouton-principal" data-rejouer>Rejouer</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="commandes" role="group" aria-label="Commandes de jeu">
+          <button type="button" class="bouton" data-commande="gauche" disabled><span aria-hidden="true">←</span> Gauche</button>
+          <button type="button" class="bouton" data-commande="droite" disabled>Droite <span aria-hidden="true">→</span></button>
+          <button type="button" class="bouton bouton-saut" data-commande="saut" disabled><span aria-hidden="true">↑</span> Sauter</button>
+        </div>
       </div>
 
-      <section class="fin" data-fin hidden tabindex="-1" aria-labelledby="titre-fin">
-        <h2 id="titre-fin">Pingu a retrouvé la sortie !</h2>
-        <p>Score <strong data-score-final></strong> · Temps <strong data-temps-final></strong></p>
-        <button type="button" data-rejouer>Rejouer</button>
-        <a href="/plan">Retour aux salles</a>
-      </section>
+      <div class="aide" id="instructions" tabindex="-1">
+        <p><kbd>←</kbd> <kbd>→</kbd> Déplacement · <kbd>↑</kbd> ou <kbd>Espace</kbd> Saut · <kbd>P</kbd> Pause</p>
+        <p>Maintiens le saut pour monter plus haut. Une chute ramène à l’entrée de la salle.</p>
+        <p class="record" data-record hidden></p>
+      </div>
+      <p class="visuellement-masque" role="status" data-annonce></p>
+      <noscript><p>Active JavaScript pour jouer à La Nuit des cartels.</p></noscript>
     </main>
   </body>
 </html>

@@ -4,6 +4,14 @@
 
 `pingouin/pingu-kps.png` reproduit le visuel public de Kernel Panic Systems (ESIEA Paris) affiché sur la fiche du défi. Le logo et le personnage qu’il contient sont crédités à KPS. [Fiche du défi](https://www.nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326) · [Visuel source](https://www.nuitdelinfo.com/logos/01a232bb-be39-7008-9d89-9a2a9338c51c.png)
 
+Les trois décors WebP de `pingouin/` ont été générés avec l’outil intégré OpenAI ImageGen. Le prompt commun demandait un fond panoramique vu de face pour un jeu de plateformes, dans un musée Art déco après la fermeture, sans personnage, texte ni interface.
+
+- `galerie.webp` — galerie éclairée à l’ambre, cadres muraux, vitrines et colonnes en laiton.
+- `reserve.webp` — réserve scientifique dans une lumière bleu-violet, hauts tiroirs et objets couverts de draps.
+- `horloge.webp` — salle de l’horloge astronomique, cadran monumental, arcs en laiton et lumière turquoise.
+
+Les effets sonores sont synthétisés par le jeu avec Web Audio.
+
 ## Illustrations des œuvres
 
 Les 30 fichiers WebP du dossier `front/public/images/` ont été générés avec l’outil intégré OpenAI ImageGen pour Chronos 2046. Le musée signale leur nature illustrative sur les fiches et dans la visite. La conversion en WebP conserve un rendu léger pour le site.

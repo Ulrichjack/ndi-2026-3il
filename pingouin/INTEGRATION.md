@@ -1,6 +1,6 @@
 # Intégrer le moteur de Pingu
 
-Dans la page du niveau, charger `<script src="./game.js" defer></script>`. Le script utilise la géométrie des éléments HTML et démarre le chronomètre à la première commande. Au clavier, placer le focus sur l’aire de jeu puis utiliser ←, → et ↑ ou Espace. Les boutons tactiles peuvent être maintenus, y compris pendant un saut.
+Dans la page du jeu, charger `<script src="./game.js" defer></script>`. Le script mesure les éléments HTML et chronomètre le temps passé dans les salles. Les boutons Jouer et Reprendre placent le focus dans l’arène. Utiliser ←, → et ↑ ou Espace pour jouer. Les boutons tactiles peuvent être maintenus, y compris pendant un saut.
 
 FastAPI redirige `/pingouin` vers `/pingouin/`, où il sert `pingouin/index.html`. Les liens du musée utilisent directement `/pingouin/`. Les chemins relatifs chargent `./game.js`, les styles et les images dans le même dossier.
 
@@ -8,12 +8,13 @@ FastAPI redirige `/pingouin` vers `/pingouin/`, où il sert `pingouin/index.html
 
 | Attribut | Rôle |
 | --- | --- |
-| `data-jeu-pingouin` | Conteneur du jeu, du HUD et des commandes. Le moteur renseigne `data-etat` avec `pret`, `en-cours` ou `gagne`. |
-| `data-niveau` | Aire de jeu avec `tabindex="0"`, un nom accessible et `position: relative`. Garder sa taille définie par le décor ou le CSS. |
+| `data-jeu-pingouin` | Conteneur du jeu, des compteurs et des commandes. Les états sont `pret`, `en-cours`, `pause`, `transition` et `gagne`. |
+| `data-niveau` | Aire de jeu avec `tabindex="0"`, un nom accessible et `position: relative`. Sa taille est définie par le CSS. |
+| `data-scene` | Disposition HTML d’une salle à l’intérieur de l’arène. Chaque scène contient un départ, une sortie et son propre décor. `data-objectif` décrit l’action à réaliser. |
 | `data-pingu` | Image dans l’aire de jeu, avec la ressource officielle, un texte alternatif et des dimensions définies en CSS ou dans le HTML. |
 | `data-depart` | Repère invisible dont le coin supérieur gauche correspond au pied gauche de Pingu. Utiliser `visibility: hidden` pour conserver sa géométrie. |
-| `data-score`, `data-temps` | Compteurs dans le conteneur du jeu. Éviter les annonces vocales automatiques sur le chronomètre. |
-| `data-fin` | Écran initialement `hidden`, avec `tabindex="-1"` pour recevoir le focus à la victoire. Il peut contenir `data-score-final`, `data-temps-final` et un bouton `data-rejouer`. |
+| `data-score`, `data-temps`, `data-cartels` | Compteurs mis à jour à chaque changement de valeur. |
+| `data-panneau` | Écran affiché pendant l’état correspondant. Les boutons commencent, poursuivent ou relancent la partie. Le panneau `gagne` affiche le bilan et le record local, si celui-ci est battu. |
 | `data-commande="gauche"`, `"droite"`, `"saut"` | Trois `<button type="button">` avec des noms explicites et `touch-action: none`. Les placer hors de `data-niveau` pour laisser l’aire libre. |
 
 Le niveau utilise les pixels CSS. Placer l’image directement dans `data-niveau`, en position absolue à l’origine du niveau. Le script écrit sa propriété `translate`. Garder le niveau et ses ancêtres sans mise à l’échelle CSS.
@@ -22,7 +23,7 @@ Le niveau utilise les pixels CSS. Placer l’image directement dans `data-niveau
 [data-niveau] { position: relative; }
 [data-pingu] { position: absolute; top: 0; left: 0; pointer-events: none; }
 [data-ramasse], [data-ouvert] { visibility: hidden; }
-[data-fin][hidden] { display: none; }
+[hidden] { display: none !important; }
 [data-commande] { touch-action: none; min-width: 44px; min-height: 44px; }
 ```
 
@@ -33,12 +34,12 @@ Le niveau utilise les pixels CSS. Placer l’image directement dans `data-niveau
 | `data-plateforme` | Pingu peut traverser l’élément en montant et atterrir sur son bord supérieur. Applicable aux `<p>`, `<h2>` ou à chaque `<li>` d’un escalier. |
 | `data-mur` | Bloque Pingu sur les quatre côtés. Applicable à un `<form>` ou une porte. |
 | `data-objet` | À ramasser par contact. `data-objet="5"` ajoute cinq points, un attribut vide ajoute un point. Le moteur pose `data-ramasse` sans déplacer le décor. |
-| `data-danger` | Renvoie au départ, comme une chute sous le niveau. Score, temps, objets ramassés et portes ouvertes sont conservés. |
-| `data-sortie` | Atteindre la zone déclenche la victoire. Placer une porte devant la sortie si son ouverture doit être nécessaire. |
+| `data-danger` | Renvoie à l’entrée de la scène, comme une chute. Score, temps, objets ramassés et portes ouvertes sont conservés. Avec `data-cycle`, la zone passe par les phases Éteint, Alerte et Actif en boucle. |
+| `data-sortie` | Atteindre la zone ouvre la salle suivante ou termine la partie. `data-porte` référence la porte à ouvrir avant d’utiliser la sortie. |
 | `data-interrupteur="id-porte"` | Sur un `<button type="button">`. Pingu le déclenche en se posant dessus. Le bouton s’active aussi directement au clic ou au clavier et reçoit `aria-pressed`. La cible doit être dans le même niveau et porter `id="id-porte"` et `data-mur`. |
 | `data-trampoline` | Surface de rebond automatique. Sur un `<input type="range">`, la valeur règle la hauteur du rebond. Donner au curseur un libellé et laisser de l’espace au-dessus. |
 
-Placer le départ sur une plateforme, avec de la place pour Pingu. Vérifier que les surfaces restent accessibles à 320 px de large et que les commandes restent visibles pendant le jeu. Le saut normal monte d’environ 90 px. Un trampoline monte d’environ 145 à 375 px selon son réglage.
+Placer le départ sur une plateforme avec de la place pour Pingu. Vérifier les distances de saut à 320 px et sur ordinateur. Un saut maintenu monte d’environ 90 px. Un trampoline monte d’environ 145 à 375 px selon son réglage.
 
 ## Mascotte et rendu
 

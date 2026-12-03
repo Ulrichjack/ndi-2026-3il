@@ -4,11 +4,11 @@
 
 URL prévue après déploiement de la branche — [Salle des jeux Chronos 2046](https://chronos-2046.onrender.com/pingouin/)
 
-1. À la fermeture de Chronos 2046, Pingu doit ramasser les cartels dispersés et rejoindre la sortie des archives.
-2. On court avec les flèches gauche et droite, on saute avec Haut ou Espace, et trois boutons permettent de jouer au toucher.
+1. Après la fermeture de Chronos 2046, Pingu traverse trois salles pour retrouver neuf cartels et rejoindre la sortie.
+2. Les flèches ou ZQSD permettent de se déplacer, Haut ou Espace de sauter, et trois boutons permettent de jouer au toucher.
 3. Les titres et paragraphes deviennent des plateformes, les éléments d’une liste deviennent des marches et un formulaire devient un mur.
 4. On atterrit sur un bouton pour ouvrir la porte et sur un curseur pour rebondir. Sa valeur règle la puissance du rebond.
-5. Les cartels rapportent des points et la flaque renvoie au départ. La sortie affiche le score, le temps et un bouton Rejouer.
+5. Les flaques et les faisceaux actifs ramènent à l’entrée de la salle. Le bilan affiche le score, le temps et le record sur l’appareil.
 
 ## Musée des réussites de l’Humanité
 
