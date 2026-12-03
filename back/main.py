@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import curl_view, data
@@ -94,6 +94,10 @@ async def vue_selon_le_client(request: Request, call_next):
 app.include_router(api_router)
 
 if PINGOUIN_DIR.is_dir():
+    @app.api_route("/pingouin", methods=["GET", "HEAD"], include_in_schema=False)
+    def accueil_pingouin():
+        return RedirectResponse("/pingouin/", status_code=308)
+
     app.mount("/pingouin", StaticFiles(directory=PINGOUIN_DIR, html=True), name="pingouin")
 
 

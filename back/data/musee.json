@@ -104,8 +104,8 @@
       "inventeur": "Équipe de l'Université de Portsmouth & NREL",
       "resume": "En étudiant une bactérie au microscope, des chercheurs l'ont rendue sans le vouloir plus efficace pour dégrader le plastique.",
       "histoire": "En 2016, une bactérie capable de digérer les bouteilles en plastique avait été repérée au Japon. Deux ans plus tard, des chercheurs voulaient simplement observer la structure 3D de son enzyme. Une petite modification de routine a provoqué l'effet inverse de celui attendu : l'enzyme est devenue encore plus rapide pour décomposer le plastique !",
-      "image": "enzyme-plastique.webp",
-      "alt": "Des scientifiques observant au microscope une enzyme bleue qui décompose des fragments de plastique"
+      "image": "enzyme-plastique-2018.webp",
+      "alt": "Deux scientifiques se penchent sur un microscope à côté de fragments de plastique"
     },
     {
       "id": "trou-noir-2019",
@@ -127,7 +127,7 @@
       "resume": "Les smartphones transcrivent la parole instantanément à l'écran pour rendre chaque conversation accessible.",
       "histoire": "Pendant longtemps, suivre une discussion animée ou un appel vidéo était un vrai défi pour les personnes sourdes ou malentendantes. En 2019, l'intelligence artificielle embarquée permet aux téléphones de transformer la voix en sous-titres précis en temps réel, même sans connexion internet. Un simple écran devient un pont entre les personnes.",
       "image": "sous-titres-direct.webp",
-      "alt": "Un smartphone posé sur une table affichant en direct la transcription texte d'une conversation"
+      "alt": "Un smartphone au milieu d’une conversation, avec des blocs de sous-titres sur l’écran"
     },
     {
       "id": "vaccins-arnm-2020",
@@ -314,7 +314,7 @@
       "resume": "Une erreur de réglage lumineux révèle que des flashs rythmés permettent de cultiver du blé avec 30 % d'eau en moins.",
       "histoire": "Une doctorante se trompe de fréquence en programmant une lampe de laboratoire et éclaire sa serre par pulsations irrégulières. Contre toute attente, ses plants de blé s'adaptent à ce rythme et poussent normalement en consommant 30 % d'eau en moins. Cette lumière rythmée devient vite une clé de l'agriculture en zones arides.",
       "image": "lampe-plantes.webp",
-      "alt": "Une serre de nuit où une lampe diffuse des pulsations violettes et bleues. Des plants de blé se penchent vers elle, leurs feuilles bordées d'un halo lumineux."
+      "alt": "Des rangées de plants de blé éclairées par une lampe violette dans une serre de nuit"
     },
     {
       "id": "lunettes-signes-2041",
