@@ -1,0 +1,133 @@
+"""Routes JSON : codes de retour, contenu, et repli SPA."""
+
+from __future__ import annotations
+
+import pytest
+
+
+def test_lister_les_salles(client, catalogue):
+    reponse = client.get("/api/salles")
+    assert reponse.status_code == 200
+    salles = reponse.json()
+    assert len(salles) == len(catalogue.salles())
+    assert {"id", "nom", "description", "emoji", "couleur", "nb_oeuvres"} <= set(
+        salles[0]
+    )
+
+
+def test_le_compteur_d_oeuvres_est_juste(client, catalogue):
+    compte_par_salle = {s["id"]: s["nb_oeuvres"] for s in client.get("/api/salles").json()}
+    for salle in catalogue.salles():
+        attendu = len(catalogue.oeuvres_de_salle(salle.id))
+        assert compte_par_salle[salle.id] == attendu
+
+
+def test_chaque_salle_est_consultable(client, catalogue):
+    for salle in catalogue.salles():
+        reponse = client.get(f"/api/salles/{salle.id}")
+        assert reponse.status_code == 200, salle.id
+        detail = reponse.json()
+        assert detail["nom"] == salle.nom
+        assert isinstance(detail["oeuvres"], list)
+        for oeuvre in detail["oeuvres"]:
+            assert oeuvre["salle"] == salle.id
+
+
+def test_salle_inconnue_404_et_message_utile(client):
+    reponse = client.get("/api/salles/pizza")
+    assert reponse.status_code == 404
+    detail = reponse.json()["detail"]
+    assert "pizza" in detail
+    # Le message liste les salles valides : l'appelant se depanne seul.
+    assert "energie" in detail
+
+
+def test_lister_les_oeuvres_triees_par_annee(client, catalogue):
+    reponse = client.get("/api/oeuvres")
+    assert reponse.status_code == 200
+    oeuvres = reponse.json()
+    assert len(oeuvres) == len(catalogue.oeuvres())
+    annees = [o["annee"] for o in oeuvres]
+    assert annees == sorted(annees)
+
+
+def test_chaque_oeuvre_est_consultable(client, catalogue):
+    for oeuvre in catalogue.oeuvres():
+        reponse = client.get(f"/api/oeuvres/{oeuvre.id}")
+        assert reponse.status_code == 200, oeuvre.id
+        assert reponse.json()["titre"] == oeuvre.titre
+
+
+def test_oeuvre_inconnue_404(client):
+    reponse = client.get("/api/oeuvres/oeuvre-imaginaire")
+    assert reponse.status_code == 404
+    assert "oeuvre-imaginaire" in reponse.json()["detail"]
+
+
+def test_le_musee_complet(client, catalogue):
+    donnees = client.get("/api/musee").json()
+    assert donnees["musee"]["nom"] == catalogue.musee.nom
+    assert len(donnees["salles"]) == len(catalogue.salles())
+    assert len(donnees["oeuvres"]) == len(catalogue.oeuvres())
+    assert donnees["parcours"] == [o.id for o in catalogue.parcours()]
+
+
+def test_la_visite_guidee_garde_son_ordre(client, catalogue):
+    reponse = client.get("/api/parcours")
+    assert reponse.status_code == 200
+    assert [o["id"] for o in reponse.json()] == [o.id for o in catalogue.parcours()]
+
+
+def test_les_ids_du_parcours_existent_tous(client):
+    """Verifie de bout en bout que la visite guidee est cliquable."""
+    for oeuvre in client.get("/api/parcours").json():
+        assert client.get(f"/api/oeuvres/{oeuvre['id']}").status_code == 200
+
+
+# --- Repli SPA --------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "chemin",
+    ["/api/nawak", "/api/salles/energie/trop/loin", "/admin/pas-encore"],
+)
+def test_une_route_reservee_ne_renvoie_jamais_la_page_react(client, chemin):
+    """Sinon un fetch en erreur recevrait du HTML et le front planterait."""
+    assert client.get(chemin).status_code == 404
+
+
+def test_une_route_du_front_renvoie_index_html(client, monkeypatch, tmp_path):
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text("<!doctype html>React", encoding="utf-8")
+    monkeypatch.setattr("main.FRONT_DIST", dist)
+
+    # Une URL geree par react-router, qui n'existe pas sur le disque.
+    reponse = client.get("/salles/energie")
+    assert reponse.status_code == 200
+    assert "React" in reponse.text
+
+
+def test_un_vrai_fichier_du_build_est_servi_tel_quel(client, monkeypatch, tmp_path):
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text("<!doctype html>React", encoding="utf-8")
+    (dist / "assets" / "app.js").write_text("console.log('ok')", encoding="utf-8")
+    monkeypatch.setattr("main.FRONT_DIST", dist)
+
+    reponse = client.get("/assets/app.js")
+    assert reponse.status_code == 200
+    assert "console.log" in reponse.text
+
+
+def test_front_absent_explique_quoi_faire(client, monkeypatch, tmp_path):
+    monkeypatch.setattr("main.FRONT_DIST", tmp_path / "dist-inexistant")
+    reponse = client.get("/")
+    assert reponse.status_code == 503
+    assert "npm run build" in reponse.json()["detail"]
+
+
+def test_la_doc_interactive_est_en_ligne(client):
+    """/docs sert a l'equipe et se montre bien au jury."""
+    assert client.get("/docs").status_code == 200
+    assert client.get("/openapi.json").status_code == 200
