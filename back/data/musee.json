@@ -28,7 +28,7 @@
     {
       "id": "quotidien",
       "nom": "IA & Vie quotidienne",
-      "description": "Les innovations qui ont rendu le quotidien plus simple, solidaire et humain.",
+      "description": "Quand la technologie rapproche au lieu d'isoler.",
       "emoji": "🤖",
       "couleur": "#E05A9F"
     },
@@ -161,11 +161,117 @@
       "histoire": "Au lieu de construire un télescope géant toujours plus lourd, les astronomes lancent en 2044 un essaim de 4 000 nanosatellites pilotés par IA. En se plaçant au millimètre près, ils forment un miroir virtuel large de plusieurs kilomètres. Pour la première fois, on ne voit plus des points flous mais les continents, les nuages et les océans d'autres mondes.",
       "image": "exo-vision.webp",
       "alt": "Un essaim ordonné de petits satellites brillants observant une exoplanète bleue aux nuages blancs"
+    },
+    {
+      "id": "eoliennes-flottantes-2017",
+      "salle": "energie",
+      "titre": "Les premières éoliennes flottantes en haute mer",
+      "annee": 2017,
+      "inventeur": "Ingénieurs norvégiens & écossais (Hywind Scotland)",
+      "resume": "Cinq éoliennes géantes flottent au large de l'Écosse là où les vents marins sont les plus puissants.",
+      "histoire": "Jusqu'en 2017, les éoliennes en mer devaient être plantées dans le fond marin, ce qui limitait les zones possibles aux eaux peu profondes. En octobre 2017, le premier parc éolien flottant commercial au monde est mis en service au large de l'Écosse, maintenu par de simples câbles ancrés en eau profonde. Les océans du monde entier s'ouvrent alors à une électricité propre et régulière.",
+      "image": "eoliennes-flottantes.webp",
+      "alt": "Cinq grandes éoliennes blanches flottant sur une mer bleue agitée au large des côtes"
+    },
+    {
+      "id": "route-batterie-2031",
+      "salle": "energie",
+      "titre": "La route-batterie",
+      "annee": 2031,
+      "inventeur": "Collectif Infra-Soleil",
+      "resume": "Des routes équipées de dalles captent la chaleur du bitume et la pression des véhicules pour éclairer les villages voisins.",
+      "histoire": "Chaque été, les routes accumulaient une chaleur énorme qui finissait perdue dans l'air. En 2031, des ingénieurs remplacent le bitume classique par des dalles modulaires capables de transformer la chaleur et les vibrations du trafic en électricité. Le soir venu, c'est la route elle-même qui allume les lampadaires et recharge les écoles rurales.",
+      "image": "route-batterie.webp",
+      "alt": "Une route moderne bordée de panneaux solaires intégrés dans le sol qui brillent doucement au crépuscule"
+    },
+    {
+      "id": "foret-capteurs-co2-2039",
+      "salle": "energie",
+      "titre": "La forêt de capteurs de CO₂",
+      "annee": 2039,
+      "inventeur": "Atelier Carbo-Pierre",
+      "resume": "De grands arbres artificiels aspirent le carbone de l'air urbain et le transforment en matériaux de construction.",
+      "histoire": "Plutôt que d'enfouir le dioxyde de carbone sous terre, une équipe d'architectes et de chimistes décide en 2039 d'en faire une ressource utile. Installés en bordure des villes, de grands arbres artificiels captent le CO₂ et le minéralisent en blocs légers pour bâtir des logements. Plus les villes respirent mal, plus ces forêts fournissent de quoi construire proprement.",
+      "image": "foret-capteurs.webp",
+      "alt": "De grandes structures blanches en forme d'arbres stylisés entourées de verdure à l'entrée d'une ville"
+    },
+    {
+      "id": "vaccins-arnm-2020",
+      "salle": "sante",
+      "titre": "Les vaccins à ARN messager",
+      "annee": 2020,
+      "inventeur": "Katalin Karikó, Drew Weissman & équipes mondiales",
+      "resume": "Une nouvelle génération de vaccins apprend directement à nos cellules à se défendre en temps record.",
+      "histoire": "Longtemps jugée trop fragile, l'idée d'utiliser de l'ARN messager a demandé des années d'obstination discrète en laboratoire. En 2020, face à une pandémie mondiale, cette technologie permet de concevoir des vaccins efficaces en quelques mois seulement. Elle ouvre depuis la voie à des traitements rapides contre bien d'autres maladies, y compris certains cancers.",
+      "image": "vaccins-arnm.webp",
+      "alt": "Une représentation lumineuse d'un brin d'ARN messager à côté d'une fiole médicale en verre"
+    },
+    {
+      "id": "patch-sentinelle-2033",
+      "salle": "sante",
+      "titre": "Le patch-sentinelle",
+      "annee": 2033,
+      "inventeur": "Labo Santé-Partout",
+      "resume": "Un petit pansement analyse la sueur et dépiste paludisme, diabète ou anémie en quelques minutes sans laboratoire.",
+      "histoire": "Dans de nombreux villages isolés, attendre plusieurs jours un résultat de prise de sang retardait les soins vitaux. En 2033, des chercheurs mettent au point un pansement souple à quelques centimes qui change de couleur selon les marqueurs présents dans la sueur. En trois minutes, n'importe quel agent de santé obtient un diagnostic fiable sur le terrain.",
+      "image": "patch-sentinelle.webp",
+      "alt": "Un petit pansement transparent collé sur un avant-bras affichant un voyant vert lumineux"
+    },
+    {
+      "id": "greffe-sur-mesure-2045",
+      "salle": "sante",
+      "titre": "La greffe sur mesure",
+      "annee": 2045,
+      "inventeur": "Pr Léa Ndiaye et l'Institut Régénéra",
+      "resume": "Des organes cultivés à partir des propres cellules du patient, sans liste d'attente ni risque de rejet.",
+      "histoire": "Pendant des décennies, des milliers de patients attendaient un donneur compatible et devaient prendre des médicaments anti-rejet toute leur vie. En 2045, les bio-imprimantes cellulaires utilisent les propres cellules du malade pour faire pousser un tissu ou un organe parfaitement adapté à son corps. La greffe devient un soin rapide, sûr et personnalisé.",
+      "image": "greffe-mesure.webp",
+      "alt": "Une bio-imprimante médicale lumineuse en verre transparent dans un laboratoire épuré"
+    },
+    {
+      "id": "sous-titres-direct-2019",
+      "salle": "quotidien",
+      "titre": "Les sous-titres en direct",
+      "annee": 2019,
+      "inventeur": "Chercheurs en reconnaissance vocale & accessibilité",
+      "resume": "Les smartphones transcrivent la parole instantanément à l'écran pour rendre chaque conversation accessible.",
+      "histoire": "Pendant longtemps, suivre une discussion animée ou un appel vidéo était un vrai défi pour les personnes sourdes ou malentendantes. En 2019, l'intelligence artificielle embarquée permet aux téléphones de transformer la voix en sous-titres précis en temps réel, même sans connexion internet. Un simple écran devient un pont entre les personnes.",
+      "image": "sous-titres-direct.webp",
+      "alt": "Un smartphone posé sur une table affichant en direct la transcription texte d'une conversation"
+    },
+    {
+      "id": "allo-voisin-2032",
+      "salle": "quotidien",
+      "titre": "Allô Voisin",
+      "annee": 2032,
+      "inventeur": "Coopérative Liens de Quartier",
+      "resume": "Un assistant local met en relation les habitants pour s'entraider sur les courses, le bricolage ou les devoirs.",
+      "histoire": "Dans des villes où l'on ne connaissait même plus son voisin de palier, des bénévoles lancent en 2032 une petite plateforme de quartier sans publicité ni algorithme piégeux. En deux clics, quelqu'un propose une heure de soutien scolaire ou un coup de main pour monter un meuble contre un sourire ou un gâteau. La technologie redevient simplement un outil de lien humain.",
+      "image": "allo-voisin.webp",
+      "alt": "Deux voisins d'âges différents souriant devant une boîte à outils et un panier de courses dans un hall lumineux"
+    },
+    {
+      "id": "lunettes-signes-2041",
+      "salle": "quotidien",
+      "titre": "Les lunettes-signes",
+      "annee": 2041,
+      "inventeur": "Studio Signe & Voix",
+      "resume": "Des lunettes légères traduisent en direct la langue des signes en texte ou en voix, et inversement.",
+      "histoire": "S'inspirant des sous-titres en direct de 2019, une équipe de développeurs sourds et entendants crée en 2041 des lunettes aussi fines que des lunettes classiques. Elles reconnaissent les mouvements des mains et des expressions du visage pour traduire instantanément chaque échange dans les deux sens. Chacun peut enfin s'exprimer dans sa propre langue sans barrière.",
+      "image": "lunettes-signes.webp",
+      "alt": "Une paire de lunettes fines et transparentes projetant discrètement un petit sous-titre devant le verre"
     }
   ],
   "parcours": [
     "vaccin-paludisme-2016",
-    "passeport-sante-2037",
-    "nuages-reservoirs-2043"
+    "enzyme-plastique-2018",
+    "trou-noir-2019",
+    "sous-titres-direct-2019",
+    "brique-qui-respire-2029",
+    "route-batterie-2031",
+    "ascenseur-lunaire-2034",
+    "lunettes-signes-2041",
+    "nuages-reservoirs-2043",
+    "greffe-sur-mesure-2045"
   ]
 }
