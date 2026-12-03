@@ -6,7 +6,12 @@ Musée en ligne des inventions, découvertes et aventures humaines de **2006 à 
 réalisé pendant la **Nuit de l'Info 2026** par l'équipe **Les Spectres d'Hadès**
 (3iL Ingénieurs).
 
-**Site en ligne :** _à compléter dès que le déploiement est fait_
+**Site en ligne : https://chronos-2046.onrender.com**
+
+```bash
+# le même site, en texte, dans un terminal :
+curl -sL https://chronos-2046.onrender.com
+```
 
 Les œuvres jusqu'à 2021 sont réelles. Celles de 2029 à 2046 sont imaginées :
 le musée est présenté comme une collection rapportée de 2046.
