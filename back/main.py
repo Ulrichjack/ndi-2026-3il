@@ -14,7 +14,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import curl_view, data, logs
@@ -174,6 +174,124 @@ if PINGOUIN_DIR.is_dir():
         return RedirectResponse("/pingouin/", status_code=308)
 
     app.mount("/pingouin", StaticFiles(directory=PINGOUIN_DIR, html=True), name="pingouin")
+
+
+# En-tetes de securite appliques a toutes les reponses. La politique de
+# contenu autorise le style en ligne, que Vite et la console des erreurs
+# produisent, mais interdit tout script ou toute connexion vers l'exterieur.
+CSP = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data:; "
+    "font-src 'self' data:; "
+    "connect-src 'self'; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'; "
+    "frame-ancestors 'none'"
+)
+
+EN_TETES_SECURITE = {
+    "Content-Security-Policy": CSP,
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
+}
+
+
+@app.middleware("http")
+async def entetes_de_securite(request: Request, call_next):
+    """Durcit chaque reponse : pas de script externe, pas d'inclusion en
+    cadre, pas de deduction de type de contenu, HTTPS obligatoire."""
+    reponse = await call_next(request)
+    for nom, valeur in EN_TETES_SECURITE.items():
+        reponse.headers.setdefault(nom, valeur)
+    return reponse
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots(request: Request) -> PlainTextResponse:
+    """Sans cette route, le repli SPA renvoyait la page d'accueil aux
+    robots d'indexation, qui lisaient du texte au lieu de directives."""
+    return PlainTextResponse(
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin/\n"
+        "Disallow: /api/demo/\n"
+        "\n"
+        f"Sitemap: {str(request.base_url).rstrip('/')}/sitemap.xml\n",
+        media_type="text/plain; charset=utf-8",
+    )
+
+
+@app.get("/llms.txt", include_in_schema=False)
+def llms() -> PlainTextResponse:
+    """Presentation du musee pour les agents automatiques.
+
+    Meme principe que la vue curl : le musee doit rester consultable sans
+    navigateur, y compris par un programme.
+    """
+    cat = data.catalogue()
+    salles = "\n".join(
+        f"- [{s.nom}](/salles/{s.id}) : {s.description}" for s in cat.salles()
+    )
+    return PlainTextResponse(
+        f"""# {cat.musee.nom}
+
+> {cat.musee.accroche} Musee en ligne des inventions, decouvertes et
+> aventures humaines de 2006 a 2046, realise pendant la Nuit de l'Info 2026
+> par l'equipe Les Spectres d'Hades (3iL Ingenieurs).
+
+Le musee compte {len(cat.salles())} salles, {len(cat.oeuvres())} oeuvres et une
+visite guidee de {len(cat.parcours())} etapes. Les oeuvres jusqu'a 2021 sont
+reelles ; les suivantes sont imaginees a partir des recherches en cours.
+
+Toutes les adresses ci-dessous repondent en texte brut a un client sans
+navigateur (curl, wget, agent automatique) et en HTML a un navigateur.
+
+## Salles
+
+{salles}
+
+## Parcours
+
+- [Visite guidee](/visite) : les {len(cat.parcours())} etapes dans l'ordre du temps
+- [Une oeuvre au hasard](/aleatoire)
+
+## Donnees structurees (JSON)
+
+- [Tout le musee](/api/musee)
+- [Les salles](/api/salles)
+- [Les oeuvres](/api/oeuvres)
+- [La visite guidee](/api/parcours)
+- [Documentation de l'API](/docs)
+
+## Licence
+
+MIT. Code et contenu librement reutilisables.
+Depot : https://github.com/Ulrichjack/ndi-2026-3il
+""",
+        media_type="text/plain; charset=utf-8",
+    )
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap(request: Request) -> PlainTextResponse:
+    cat = data.catalogue()
+    base = str(request.base_url).rstrip("/")
+    adresses = ["/", "/visite"]
+    adresses += [f"/salles/{s.id}" for s in cat.salles()]
+    adresses += [f"/oeuvres/{o.id}" for o in cat.oeuvres()]
+    entrees = "".join(f"<url><loc>{base}{a}</loc></url>" for a in adresses)
+    return PlainTextResponse(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"{entrees}</urlset>",
+        media_type="application/xml",
+    )
 
 
 @app.get("/{chemin:path}", include_in_schema=False)
