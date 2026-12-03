@@ -1,0 +1,221 @@
+{
+  "musee": {
+    "nom": "Chronos 2046",
+    "accroche": "Le futur se construit avec les victoires du passé."
+  },
+  "salles": [
+    {
+      "id": "energie",
+      "nom": "Énergie & Climat",
+      "description": "Comment l'Humanité a réinventé son énergie et préservé ses ressources.",
+      "emoji": "⚡",
+      "couleur": "#F2A93B"
+    },
+    {
+      "id": "sante",
+      "nom": "Santé & Vivant",
+      "description": "Les percées médicales qui ont sauvé des millions de vies.",
+      "emoji": "🧬",
+      "couleur": "#3BB273"
+    },
+    {
+      "id": "espace",
+      "nom": "Espace & Horizon",
+      "description": "De la première photo d'un trou noir aux nouveaux horizons spatiaux.",
+      "emoji": "🚀",
+      "couleur": "#4D6CFA"
+    },
+    {
+      "id": "quotidien",
+      "nom": "IA & Vie quotidienne",
+      "description": "Les innovations qui ont rendu le quotidien plus simple, solidaire et humain.",
+      "emoji": "🤖",
+      "couleur": "#E05A9F"
+    },
+    {
+      "id": "hasards",
+      "nom": "Les Hasards Heureux",
+      "description": "Ces découvertes géniales nées d'une erreur ou d'un coup de folie.",
+      "emoji": "🍀",
+      "couleur": "#9B5DE5"
+    }
+  ],
+  "oeuvres": [
+    {
+      "id": "graphene-2010",
+      "salle": "hasards",
+      "titre": "Le graphène, né d'un ruban adhésif",
+      "annee": 2010,
+      "inventeur": "Andre Geim et Konstantin Novoselov",
+      "resume": "Le matériau le plus fin du monde, isolé un vendredi soir avec du scotch et un crayon.",
+      "histoire": "Dans leur laboratoire de Manchester, deux physiciens consacraient leurs vendredis soirs à des expériences farfelues, sans but précis. L'un d'eux arrache un morceau de mine de crayon avec du ruban adhésif et obtient une feuille de carbone d'un seul atome d'épaisseur, que la théorie jugeait impossible. Ce graphène est deux cents fois plus résistant que l'acier et conduit l'électricité mieux que le cuivre. Le prix Nobel de physique 2010 a récompensé une découverte née d'un jeu.",
+      "image": "graphene.webp",
+      "alt": "Feuille de graphène représentée comme un grillage hexagonal d'atomes de carbone"
+    },
+    {
+      "id": "crispr-2012",
+      "salle": "sante",
+      "titre": "CRISPR-Cas9, les ciseaux génétiques",
+      "annee": 2012,
+      "inventeur": "Emmanuelle Charpentier et Jennifer Doudna",
+      "resume": "Une méthode simple et précise pour couper et corriger l'ADN.",
+      "histoire": "En étudiant la façon dont une bactérie se défend contre les virus, deux chercheuses comprennent qu'elles tiennent un outil programmable. CRISPR-Cas9 permet de viser une séquence précise du génome et de la modifier là où il fallait auparavant des années de travail. En dix ans, la technique passe du laboratoire aux premiers traitements autorisés contre la drépanocytose. Elle vaut à ses inventrices le prix Nobel de chimie en 2020.",
+      "image": "crispr.webp",
+      "alt": "Représentation schématique d'une double hélice d'ADN coupée par une enzyme"
+    },
+    {
+      "id": "enzyme-plastique-2016",
+      "salle": "hasards",
+      "titre": "La bactérie qui mange le plastique",
+      "annee": 2016,
+      "inventeur": "Kohei Oda, Shosuke Yoshida et leur équipe",
+      "resume": "Trouvée par hasard dans une déchetterie japonaise, elle digère les bouteilles en PET.",
+      "histoire": "Des chercheurs japonais fouillaient les sols d'un centre de recyclage d'Osaka, persuadés que quelque chose finissait par se nourrir de tout ce plastique. Ils isolent en 2016 une bactérie inconnue, Ideonella sakaiensis, capable de décomposer le PET grâce à deux enzymes qu'elle a développées en quelques décennies à peine. Des versions améliorées de ces enzymes dégradent aujourd'hui une bouteille en quelques heures. L'évolution avait trouvé la solution avant nous, il fallait juste regarder dans les poubelles.",
+      "image": "enzyme-plastique.webp",
+      "alt": "Bouteille en plastique partiellement dégradée observée au microscope avec des bactéries"
+    },
+    {
+      "id": "vaccin-paludisme-2016",
+      "salle": "sante",
+      "titre": "Le premier vaccin contre le paludisme (RTS,S)",
+      "annee": 2016,
+      "inventeur": "Équipes de recherche internationales & OMS",
+      "resume": "Après des décennies de recherche, l'Humanité déploie enfin un vaccin contre le paludisme.",
+      "histoire": "Pendant plus de 30 ans, les scientifiques ont cherché à protéger les enfants d'un parasite redoutable. En 2016, l'OMS lance les premiers grands programmes pilotes en Afrique après l'homologation du vaccin RTS,S. Cette victoire collective prouve que la persévérance finit par faire reculer les maladies les plus anciennes.",
+      "image": "vaccin-paludisme.webp",
+      "alt": "Une fiole de vaccin contre le paludisme tenue par une main gantée dans un laboratoire lumineux"
+    },
+    {
+      "id": "trou-noir-2019",
+      "salle": "espace",
+      "titre": "La première image d'un trou noir",
+      "annee": 2019,
+      "inventeur": "Collaboration Event Horizon Telescope",
+      "resume": "Huit radiotélescopes reliés pour photographier l'invisible.",
+      "histoire": "Pour voir un objet dont rien ne s'échappe, il fallait un télescope de la taille de la Terre. Deux cents chercheurs ont donc synchronisé huit observatoires répartis sur quatre continents, du Chili au pôle Sud, et combiné leurs signaux. Le résultat, publié en avril 2019, montre l'anneau de lumière autour du trou noir de la galaxie M87, à cinquante-cinq millions d'années-lumière. Katie Bouman, qui a co-écrit les algorithmes de reconstruction, est devenue le visage de ce travail collectif.",
+      "image": "trou-noir.webp",
+      "alt": "Anneau orange flou entourant un disque noir sur fond sombre"
+    },
+    {
+      "id": "arn-2020",
+      "salle": "sante",
+      "titre": "Les vaccins à ARN messager",
+      "annee": 2020,
+      "inventeur": "Katalin Karikó et Drew Weissman",
+      "resume": "Un vaccin conçu en quelques jours au lieu de plusieurs années.",
+      "histoire": "Pendant vingt ans, Katalin Karikó s'obstine sur une molécule que personne ne croit utilisable : l'ARN messager. Avec Drew Weissman, elle trouve comment la modifier pour qu'elle n'enflamme pas l'organisme. Quand la pandémie arrive en 2020, cette recherche patiente permet de produire un vaccin en moins d'un an, du jamais vu dans l'histoire de la médecine. La plateforme sert depuis à attaquer la grippe, le paludisme et certains cancers.",
+      "image": "arn.webp",
+      "alt": "Flacon de vaccin posé devant un brin d'ARN messager stylisé"
+    },
+    {
+      "id": "alphafold-2021",
+      "salle": "quotidien",
+      "titre": "AlphaFold et la forme des protéines",
+      "annee": 2021,
+      "inventeur": "John Jumper et Demis Hassabis",
+      "resume": "Cinquante ans de problème ouvert résolus, puis offerts gratuitement à tous.",
+      "histoire": "Prédire la forme qu'une protéine prend en se repliant était l'un des grands problèmes non résolus de la biologie. En 2021, une intelligence artificielle y parvient avec une précision comparable à l'expérience, et ses auteurs publient la structure de deux cents millions de protéines en accès libre. Des laboratoires du monde entier s'en servent pour concevoir des médicaments et des enzymes qui digèrent le plastique. Le choix de tout ouvrir compte autant que la découverte elle-même.",
+      "image": "alphafold.webp",
+      "alt": "Modèle tridimensionnel d'une protéine repliée en rubans colorés"
+    },
+    {
+      "id": "ingenuity-2021",
+      "salle": "espace",
+      "titre": "Ingenuity, premier vol sur une autre planète",
+      "annee": 2021,
+      "inventeur": "Équipe Ingenuity, NASA JPL",
+      "resume": "Un hélicoptère d'1,8 kg décolle du sol de Mars.",
+      "histoire": "L'air martien est cent fois plus ténu que le nôtre : y voler semblait impossible. Le 19 avril 2021, Ingenuity s'élève pourtant de trois mètres au-dessus du cratère Jezero et tient quarante secondes. Conçu pour cinq vols de démonstration, l'appareil en réalisera soixante-douze en trois ans et servira d'éclaireur au rover Perseverance. Il a prouvé qu'une autre planète pouvait s'explorer depuis les airs.",
+      "image": "ingenuity.webp",
+      "alt": "Petit hélicoptère à deux rotors en vol au-dessus d'un sol rouge et rocailleux"
+    },
+    {
+      "id": "solaire-2029",
+      "salle": "energie",
+      "titre": "Le solaire imprimé au rouleau",
+      "annee": 2029,
+      "inventeur": "Consortium Pérovskite Ouvert",
+      "resume": "Des panneaux souples imprimés comme un journal.",
+      "histoire": "Les cellules à pérovskite promettaient depuis les années 2010 un solaire bon marché, mais elles se dégradaient en quelques mois. Le verrou tombe en 2029 avec un procédé d'encapsulation publié sans brevet, qui porte leur durée de vie à vingt-cinq ans. Les panneaux se déroulent alors sur les toits, les façades et les toiles de tente, à un dixième du coût du silicium. Trois ans plus tard, le solaire devient la première source d'électricité de la planète.",
+      "image": "solaire.webp",
+      "alt": "Rouleau de film photovoltaïque souple sortant d'une presse d'impression"
+    },
+    {
+      "id": "fusion-2034",
+      "salle": "energie",
+      "titre": "La fusion raccordée au réseau",
+      "annee": 2034,
+      "inventeur": "Consortium international de Cadarache",
+      "resume": "La première centrale à fusion qui rend plus d'énergie qu'elle n'en consomme.",
+      "histoire": "Reproduire la réaction du Soleil dans une machine a demandé soixante ans de recherche et la coopération de trente-cinq pays. En 2034, le réacteur de Cadarache maintient un plasma pendant six heures et injecte pour la première fois de l'électricité de fusion sur un réseau public. Le combustible tient dans un verre d'eau de mer et la réaction s'arrête d'elle-même en cas d'incident. Ce jour-là, l'Humanité cesse de choisir entre son énergie et son climat.",
+      "image": "fusion.webp",
+      "alt": "Intérieur toroïdal d'un réacteur à fusion traversé par un plasma bleu"
+    },
+    {
+      "id": "pierre-carbone-2035",
+      "salle": "hasards",
+      "titre": "La pierre qui respire le carbone",
+      "annee": 2035,
+      "inventeur": "Atelier matériaux de l'Université de Limoges",
+      "resume": "Un béton né d'une erreur de dosage qui absorbe le CO2 en durcissant.",
+      "histoire": "Une étudiante se trompe de four et laisse un mélange de ciment cuire toute une nuit à basse température. Au matin, le bloc a gagné du poids : il a capté le dioxyde de carbone de l'air en durcissant. L'équipe met trois ans à comprendre la réaction, puis publie le procédé en 2035 sans le breveter. Chaque immeuble construit avec ce béton stocke désormais plus de carbone que sa fabrication n'en a émis.",
+      "image": "pierre-carbone.webp",
+      "alt": "Bloc de béton clair poreux posé sur un plan de travail de laboratoire"
+    },
+    {
+      "id": "passeport-sante-2037",
+      "salle": "quotidien",
+      "titre": "Le Passeport Santé Universel",
+      "annee": 2037,
+      "inventeur": "Collectif Médecins Sans Frontières Numériques",
+      "resume": "Un dossier médical sécurisé et traduit automatiquement qui fonctionne partout, même hors ligne.",
+      "histoire": "En voyage ou en situation d'urgence, ne pas comprendre les antécédents médicaux d'un patient coûtait des vies. En 2037, une coalition d'ingénieurs et de soignants crée un badge chiffré lisible par n'importe quel hôpital, dans n'importe quelle langue, sans avoir besoin d'internet. Chaque être humain garde ainsi le contrôle total de sa santé, partout sur Terre.",
+      "image": "passeport-sante.webp",
+      "alt": "Une petite carte transparente affichant des symboles médicaux traduits dans plusieurs langues"
+    },
+    {
+      "id": "mars-2039",
+      "salle": "espace",
+      "titre": "Les premiers pas sur Mars",
+      "annee": 2039,
+      "inventeur": "Équipage international Ares I",
+      "resume": "Six personnes de cinq pays posent le pied sur une autre planète.",
+      "histoire": "Après deux décennies de robots éclaireurs, six astronautes passent sept mois dans un vaisseau partagé avant de descendre vers la plaine d'Utopia Planitia. Le 4 juillet 2039, la commandante Amara Diallo pose le pied sur Mars et décrit à voix haute une lumière rose que personne n'avait vue autrement qu'en photo. L'équipage y restera cinq cents jours, à cultiver sous serre et à forer la glace du sous-sol. Pour la première fois, l'Humanité vit sur deux planètes à la fois.",
+      "image": "mars.webp",
+      "alt": "Astronaute en combinaison blanche debout sur une plaine martienne rougeâtre"
+    },
+    {
+      "id": "langues-2042",
+      "salle": "quotidien",
+      "titre": "La traduction vivante des langues rares",
+      "annee": 2042,
+      "inventeur": "Réseau des locuteurs et Archive Ouverte des Langues",
+      "resume": "Sept mille langues documentées, traduites et rendues à leurs locuteurs.",
+      "histoire": "Une langue disparaissait toutes les deux semaines, et avec elle une façon de penser le monde. À partir de 2036, des communautés du Pacifique, d'Amazonie et du Caucase enregistrent elles-mêmes leur langue et gardent la propriété des archives. En 2042, le réseau couvre sept mille langues et permet une traduction orale immédiate entre deux d'entre elles, même sans connexion. Des enfants réapprennent la langue de leurs grands-parents à partir de ces enregistrements.",
+      "image": "langues.webp",
+      "alt": "Carte du monde où des points lumineux reliés représentent des langues"
+    },
+    {
+      "id": "nuages-reservoirs-2043",
+      "salle": "energie",
+      "titre": "Les nuages-réservoirs",
+      "annee": 2043,
+      "inventeur": "Atelier Hydro-Climat de Dakar & Lima",
+      "resume": "Des stations inspirées de la nature qui captent la brume et la rosée pour produire de l'eau potable.",
+      "histoire": "Dans les régions arides où la pluie se faisait rare, des habitants observaient chaque matin l'humidité suspendue dans l'air. En 2043, des architectes et physiciens mettent au point de grands voiles biomimétiques capables de transformer la brume en milliers de litres d'eau pure chaque jour. Des villages entiers ont ainsi retrouvé des cultures vertes sans puiser dans les nappes souterraines.",
+      "image": "nuages-reservoirs.webp",
+      "alt": "De grandes structures en voiles tendues dans une région aride captant la brume matinale au lever du soleil"
+    }
+  ],
+  "parcours": [
+    "graphene-2010",
+    "crispr-2012",
+    "vaccin-paludisme-2016",
+    "trou-noir-2019",
+    "alphafold-2021",
+    "solaire-2029",
+    "passeport-sante-2037",
+    "mars-2039",
+    "nuages-reservoirs-2043"
+  ]
+}

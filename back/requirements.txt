@@ -1,0 +1,4 @@
+# Dependances de production (image Docker)
+fastapi>=0.120
+uvicorn[standard]>=0.38
+pydantic>=2.12

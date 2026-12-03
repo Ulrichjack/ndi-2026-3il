@@ -1,0 +1,15 @@
+# Jamais dans l'image : lourd, inutile, ou reconstruit a l'interieur
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/*.pyc
+.git
+.github
+docs
+back/tests
+back/data/logs.db
+.coverage
+htmlcov
+*.md
+!README.md

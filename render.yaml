@@ -1,0 +1,12 @@
+# Deploiement Render : un seul service Docker, branche sur main.
+# Render relit ce fichier a chaque push et redeploie automatiquement.
+services:
+  - type: web
+    name: chronos-2046
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/salles
+    autoDeploy: true
