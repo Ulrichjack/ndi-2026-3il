@@ -21,7 +21,7 @@
     {
       "id": "espace",
       "nom": "Espace & Horizon",
-      "description": "De la première photo d'un trou noir aux nouveaux horizons spatiaux.",
+      "description": "Après avoir regardé le ciel, l'humanité apprend à l'habiter.",
       "emoji": "🚀",
       "couleur": "#4D6CFA"
     },
@@ -35,7 +35,7 @@
     {
       "id": "hasards",
       "nom": "Les Hasards Heureux",
-      "description": "Ces découvertes géniales nées d'une erreur ou d'un coup de folie.",
+      "description": "Parfois, l'avenir naît d'une erreur : ces découvertes géniales sont nées d'un accident ou d'un coup de folie.",
       "emoji": "🍀",
       "couleur": "#9B5DE5"
     }
@@ -73,6 +73,94 @@
       "histoire": "Dans les régions arides où la pluie se faisait rare, des habitants observaient chaque matin l'humidité suspendue dans l'air. En 2043, des architectes et physiciens mettent au point de grands voiles biomimétiques capables de transformer la brume en milliers de litres d'eau pure chaque jour. Des villages entiers ont ainsi retrouvé des cultures vertes sans puiser dans les nappes souterraines.",
       "image": "nuages-reservoirs.webp",
       "alt": "De grandes structures en voiles tendues dans une région aride captant la brume matinale au lever du soleil"
+    },
+    {
+      "id": "enzyme-plastique-2018",
+      "salle": "hasards",
+      "titre": "L'enzyme mangeuse de plastique améliorée par hasard",
+      "annee": 2018,
+      "inventeur": "Équipe de l'Université de Portsmouth & NREL",
+      "resume": "En étudiant une bactérie au microscope, des chercheurs l'ont rendue sans le vouloir plus efficace pour dégrader le plastique.",
+      "histoire": "En 2016, une bactérie capable de digérer les bouteilles en plastique avait été repérée au Japon. Deux ans plus tard, des chercheurs voulaient simplement observer la structure 3D de son enzyme. Une petite modification de routine a provoqué l'effet inverse de celui attendu : l'enzyme est devenue encore plus rapide pour décomposer le plastique !",
+      "image": "enzyme-plastique.webp",
+      "alt": "Des scientifiques observant au microscope une enzyme bleue qui décompose des fragments de plastique"
+    },
+    {
+      "id": "brique-qui-respire-2029",
+      "salle": "hasards",
+      "titre": "La brique qui respire",
+      "annee": 2029,
+      "inventeur": "Léo Martin (apprenti maçon) & Atelier Bâti-Vivant",
+      "resume": "Un sac de mycélium oublié dans une bétonnière donne naissance à un béton vivant qui filtre l'air et se répare tout seul.",
+      "histoire": "Un vendredi soir, un apprenti maçon oublie un sac de mycélium dans sa bétonnière humide pour tout le week-end. Le lundi matin, le mélange a durci en un matériau poreux étonnamment solide qui absorbe la pollution et rebouche ses propres microfissures. Trois ans plus tard, les premiers immeubles qui respirent sortent de terre.",
+      "image": "brique-respire.webp",
+      "alt": "Une brique écologique poreuse avec de fines veines blanches naturelles intégrée dans un mur ensoleillé"
+    },
+    {
+      "id": "essaims-semeurs-2035",
+      "salle": "hasards",
+      "titre": "Les essaims-semeurs",
+      "annee": 2035,
+      "inventeur": "Collectif Reforest'Bot",
+      "resume": "Un bug fait tourner un robot jardinier sur lui-même et invente par hasard le semis en spirale.",
+      "histoire": "Lors d'un essai sur une forêt brûlée, un robot jardinier souffre d'un bug de trajectoire et lâche toutes ses graines d'un seul coup en tournoyant. Quelques mois plus tard, les ingénieurs découvrent un cercle de jeunes pousses bien plus dense et résistant que les rangées droites habituelles. Ce semis en spirale permet désormais de reboiser dix fois plus vite.",
+      "image": "essaims-semeurs.webp",
+      "alt": "Un petit robot tout-terrain traçant une spirale de jeunes pousses vertes sur une terre sombre"
+    },
+    {
+      "id": "lampe-plantes-2041",
+      "salle": "hasards",
+      "titre": "La lampe qui parle aux plantes",
+      "annee": 2041,
+      "inventeur": "Dr Frankline KAMDEM",
+      "resume": "Une erreur de réglage lumineux révèle que des flashs rythmés permettent de cultiver du blé avec 30 % d'eau en moins.",
+      "histoire": "Une doctorante se trompe de fréquence en programmant une lampe de laboratoire et éclaire sa serre par pulsations irrégulières. Contre toute attente, ses plants de blé s'adaptent à ce rythme et poussent normalement en consommant 30 % d'eau en moins. Cette lumière rythmée devient vite une clé de l'agriculture en zones arides.",
+      "image": "lampe-plantes.webp",
+      "alt": "Une serre de nuit où une lampe diffuse des pulsations violettes et bleues. Des plants de blé se penchent vers elle, leurs feuilles bordées d'un halo lumineux."
+    },
+    {
+      "id": "trou-noir-2019",
+      "salle": "espace",
+      "titre": "La première photo d'un trou noir",
+      "annee": 2019,
+      "inventeur": "Collaboration Event Horizon Telescope (EHT)",
+      "resume": "Huit radiotélescopes répartis sur Terre s'unissent pour photographier pour la première fois l'ombre d'un trou noir.",
+      "histoire": "Longtemps, on a cru impossible de voir un trou noir tant sa gravité piège même la lumière. En synchronisant des télescopes de l'Antarctique jusqu'à l'Espagne, plus de 200 scientifiques ont formé un œil virtuel de la taille de la Terre. En avril 2019, le monde découvre enfin l'anneau de feu orangé du trou noir M87*.",
+      "image": "trou-noir.webp",
+      "alt": "Un anneau lumineux orangé asymétrique entourant un cercle noir profond sur fond sombre"
+    },
+    {
+      "id": "james-webb-2022",
+      "salle": "espace",
+      "titre": "Les premières images du télescope James Webb",
+      "annee": 2022,
+      "inventeur": "NASA, ESA & ASC (équipes internationales)",
+      "resume": "Un immense miroir doré déployé dans l'espace révèle les toutes premières galaxies de l'Univers.",
+      "histoire": "Après plus de vingt ans de préparation et un voyage périlleux à 1,5 million de kilomètres de la Terre, le télescope James Webb déplie ses 18 miroirs hexagonaux recouverts d'or. En juillet 2022, ses premières images infrarouges montrent des pouponnières d'étoiles et des galaxies nées juste après le Big Bang. L'Humanité gagne un nouveau regard sur ses origines.",
+      "image": "james-webb.webp",
+      "alt": "Le télescope spatial avec son grand miroir hexagonal doré brillant devant un champ d'étoiles"
+    },
+    {
+      "id": "ascenseur-lunaire-2034",
+      "salle": "espace",
+      "titre": "L'ascenseur lunaire de Shackleton",
+      "annee": 2034,
+      "inventeur": "Consortium Séléné-Orbital",
+      "resume": "Un câble ultra-résistant relie l'orbite lunaire au cratère Shackleton pour transporter équipages et matériel sans fusée.",
+      "histoire": "Atterrir sur la Lune coûtait des tonnes de carburant à chaque voyage. En 2034, des ingénieurs ancrent un ruban de nanotubes de carbone au bord du cratère Shackleton, riche en glace d'eau. Des nacelles électriques y grimpent silencieusement et divisent par dix le coût des missions lunaires.",
+      "image": "ascenseur-lunaire.webp",
+      "alt": "Un câble lumineux tendu depuis un cratère lunaire vers une station en orbite dans le ciel noir"
+    },
+    {
+      "id": "telescope-exo-vision-2044",
+      "salle": "espace",
+      "titre": "Le télescope-essaim Exo-Vision",
+      "annee": 2044,
+      "inventeur": "Observatoire Spatial Coopératif",
+      "resume": "Des milliers de mini-satellites volent en formation pour photographier les océans et les nuages d'exoplanètes lointaines.",
+      "histoire": "Au lieu de construire un télescope géant toujours plus lourd, les astronomes lancent en 2044 un essaim de 4 000 nanosatellites pilotés par IA. En se plaçant au millimètre près, ils forment un miroir virtuel large de plusieurs kilomètres. Pour la première fois, on ne voit plus des points flous mais les continents, les nuages et les océans d'autres mondes.",
+      "image": "exo-vision.webp",
+      "alt": "Un essaim ordonné de petits satellites brillants observant une exoplanète bleue aux nuages blancs"
     }
   ],
   "parcours": [
