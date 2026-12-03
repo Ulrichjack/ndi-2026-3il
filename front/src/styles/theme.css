@@ -103,3 +103,7 @@ img {
   color: var(--primaire);
   border-color: var(--primaire);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton { transition: none; }
+}

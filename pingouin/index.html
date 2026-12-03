@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pingu et les cartels perdus — Chronos 2046</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./game.js" defer></script>
+  </head>
+  <body>
+    <a class="evitement" href="#jeu">Aller au jeu</a>
+    <header class="en-tete">
+      <a href="/">Chronos 2046</a>
+    </header>
+
+    <main id="jeu" class="jeu" data-jeu-pingouin tabindex="-1">
+      <h1>Pingu et les cartels perdus</h1>
+      <p class="introduction">Le musée ferme et ses cartels se sont dispersés. Ramasse-les, actionne le bouton pour ouvrir la porte et utilise le curseur-trampoline pour rejoindre la sortie.</p>
+      <p id="instructions" class="instructions">Sélectionne le niveau. Utilise ← et → pour avancer, puis ↑ ou Espace pour sauter. Sur écran tactile, utilise les trois boutons sous le niveau.</p>
+
+      <div class="compteurs" role="group" aria-label="État de la partie">
+        <p>Score <output data-score>0</output></p>
+        <p>Temps <span data-temps>00:00</span></p>
+      </div>
+
+      <section class="niveau" data-niveau tabindex="0" aria-label="Niveau de Pingu" aria-describedby="instructions">
+        <img class="joueur" data-pingu src="./pingu-kps.png" width="40" height="40" alt="Pingouin du logo officiel de KPS">
+        <span class="depart" data-depart aria-hidden="true"></span>
+
+        <h2 class="affiche" data-plateforme>Galerie des inventions</h2>
+        <p class="sol" data-plateforme>Le sol de la galerie</p>
+        <span class="cartel cartel-bas" data-objet="5" title="Cartel de la galerie">+5</span>
+        <span class="cartel cartel-haut" data-objet="10" title="Cartel des archives">+10</span>
+
+        <button class="interrupteur" type="button" data-interrupteur="porte">Ouvrir</button>
+        <div class="danger" data-danger>Flaque</div>
+        <form class="porte" id="porte" data-mur aria-label="Porte des archives">
+          <span>Porte</span>
+        </form>
+
+        <ul class="escalier" aria-label="Marches d’archives">
+          <li class="marche marche-basse" data-plateforme>Archives</li>
+          <li class="marche marche-haute" data-plateforme>Vitrine</li>
+        </ul>
+        <input class="trampoline" type="range" min="1" max="10" value="6" data-trampoline aria-label="Puissance du trampoline">
+        <p class="tremplin" data-plateforme>Passerelle</p>
+        <div class="sortie" data-sortie>Sortie</div>
+      </section>
+
+      <div class="commandes" role="group" aria-label="Commandes tactiles">
+        <button type="button" data-commande="gauche">← Gauche</button>
+        <button type="button" data-commande="droite">Droite →</button>
+        <button type="button" data-commande="saut">↑ Sauter</button>
+      </div>
+
+      <section class="fin" data-fin hidden tabindex="-1" aria-labelledby="titre-fin">
+        <h2 id="titre-fin">Pingu a retrouvé la sortie !</h2>
+        <p>Score <strong data-score-final></strong> · Temps <strong data-temps-final></strong></p>
+        <button type="button" data-rejouer>Rejouer</button>
+        <a href="/plan">Retour aux salles</a>
+      </section>
+    </main>
+  </body>
+</html>

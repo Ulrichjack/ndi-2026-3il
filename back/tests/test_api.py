@@ -86,6 +86,18 @@ def test_les_ids_du_parcours_existent_tous(client):
 
 # --- Repli SPA --------------------------------------------------------------
 
+def test_salle_des_jeux(client):
+    redirection = client.get("/pingouin", follow_redirects=False)
+    assert redirection.status_code == 308
+    assert redirection.headers["location"] == "/pingouin/"
+
+    niveau = client.get("/pingouin/")
+    assert niveau.status_code == 200
+    assert 'src="./game.js"' in niveau.text
+    assert client.get("/pingouin/game.js").status_code == 200
+    assert client.get("/pingouin/pingu-kps.png").status_code == 200
+
+
 
 @pytest.mark.parametrize(
     "chemin",

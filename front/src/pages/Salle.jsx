@@ -1,33 +1,18 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { getMusee, getSalle } from '../lib/api';
+import { getSalle } from '../lib/api';
+import useRessource from '../lib/useRessource';
 import CarteOeuvre from '../components/CarteOeuvre';
 
 export default function Salle() {
   const { id } = useParams();
-  const [donnees, setDonnees] = useState(null);
-  const [erreur, setErreur] = useState(null);
-
-  useEffect(() => {
-    setDonnees(null);
-    setErreur(null);
-
-    Promise.all([getSalle(id), getMusee()])
-      .then(([resSalle, musee]) => {
-        const salle = resSalle.salle ?? resSalle;
-        const oeuvres =
-          resSalle.oeuvres ??
-          (musee.oeuvres || []).filter((o) => o.salle === salle.id);
-        setDonnees({ salle, oeuvres });
-      })
-      .catch((err) => setErreur(err.message));
-  }, [id]);
+  const { donnees: salle, erreur } = useRessource(getSalle, id);
+  const oeuvres = salle?.oeuvres ?? [];
 
   if (erreur) {
     return (
-      <section>
-        <p role="alert">Impossible d&apos;ouvrir cette salle : {erreur}</p>
+      <section data-salle={id}>
+        <p role="alert">Cette salle est introuvable ou momentanément indisponible.</p>
         <Link to="/plan" className="bouton bouton-secondaire">
           <ArrowLeft size={17} aria-hidden="true" />
           <span>Retour au plan</span>
@@ -36,14 +21,12 @@ export default function Salle() {
     );
   }
 
-  if (!donnees) {
-    return <p aria-live="polite">Ouverture de la salle…</p>;
+  if (!salle) {
+    return <p role="status">Chargement des œuvres…</p>;
   }
 
-  const { salle, oeuvres } = donnees;
-
   return (
-    <section aria-labelledby="titre-salle">
+    <section data-salle={id} aria-labelledby="titre-salle">
       <Link
         to="/plan"
         style={{
@@ -57,7 +40,7 @@ export default function Salle() {
         }}
       >
         <ArrowLeft size={17} aria-hidden="true" />
-        <span>Retour au plan des salles</span>
+        <span>Toutes les salles</span>
       </Link>
 
       <header
@@ -83,7 +66,7 @@ export default function Salle() {
 
       {oeuvres.length === 0 ? (
         <p style={{ marginTop: '2rem', color: 'var(--texte-leger)' }}>
-          Aucune œuvre exposée dans cette salle pour le moment.
+          Cette salle ne présente encore aucune œuvre.
         </p>
       ) : (
         <div className="grille-cartes">

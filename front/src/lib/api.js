@@ -1,6 +1,6 @@
 const DONNEES_DEMO = {
   musee: {
-    nom: 'La Galerie Demain',
+    nom: 'Chronos 2046',
     accroche: "En 2046, regardons ce que l'Humanité a accompli de mieux depuis 2006."
   },
   salles: [
@@ -57,18 +57,19 @@ const DONNEES_DEMO = {
   parcours: ['fusion-2034', 'dessalement-solaire-2029', 'vaccin-universel-2031']
 };
 
-async function fetchJson(url) {
-  const reponse = await fetch(url);
+async function fetchJson(url, signal) {
+  const reponse = await fetch(url, { signal });
   if (!reponse.ok) {
     throw new Error(`Erreur API (${reponse.status}) sur ${url}`);
   }
   return reponse.json();
 }
 
-export async function getMusee() {
+export async function getMusee({ signal, demo = true } = {}) {
   try {
-    return await fetchJson('/api/musee');
-  } catch {
+    return await fetchJson('/api/musee', signal);
+  } catch (erreur) {
+    if (!demo || signal?.aborted) throw erreur;
     console.warn('[API] Back indisponible, utilisation des données de démo.');
     return DONNEES_DEMO;
   }

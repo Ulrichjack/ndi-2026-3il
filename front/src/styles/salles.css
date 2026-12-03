@@ -1,0 +1,113 @@
+.collection {
+  --salle-couleur: var(--primaire);
+  --salle-fond: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.collection[data-salle='energie'], .carte-salle[data-salle='energie'] {
+  --salle-couleur: #a8610c;
+  --salle-fond: #fff3df;
+}
+
+.collection[data-salle='sante'], .carte-salle[data-salle='sante'] {
+  --salle-couleur: #287653;
+  --salle-fond: #edf9f1;
+}
+
+.collection[data-salle='espace'], .carte-salle[data-salle='espace'] {
+  --salle-couleur: #4359a6;
+  --salle-fond: #edf1ff;
+}
+
+.collection[data-salle='quotidien'], .carte-salle[data-salle='quotidien'] {
+  --salle-couleur: #9c3d66;
+  --salle-fond: #fff0f5;
+}
+
+.collection[data-salle='hasards'], .carte-salle[data-salle='hasards'] {
+  --salle-couleur: #714494;
+  --salle-fond: #f5eefc;
+}
+
+.collection-entete {
+  margin-block-end: 1.5rem;
+}
+
+.collection-entete h1 {
+  margin-block-end: 0.5rem;
+  color: var(--primaire);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.collection-entete p, .carte-salle p, .carte-oeuvre p {
+  margin: 0;
+  color: var(--texte-leger);
+}
+
+.collection-entete-salle {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-inline-start: 4px solid var(--salle-couleur);
+  border-radius: var(--rayon);
+  background: var(--salle-fond);
+}
+
+.collection-retour {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block-end: 0.75rem;
+  color: var(--primaire);
+}
+
+.collection-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte-salle, .carte-oeuvre {
+  padding: 1.25rem;
+  border: 1px solid var(--bordure);
+  border-block-start: 4px solid var(--salle-couleur);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+.salle-emoji {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-block-end: 0.5rem;
+  border-radius: 0.7rem;
+  background: var(--salle-fond);
+}
+
+.collection-grille h2 {
+  margin-block-end: 0.4rem;
+  font-size: 1.3rem;
+}
+
+.collection-grille a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  color: var(--primaire);
+  text-underline-offset: 0.15em;
+}
+
+.collection-annee { font-weight: 700; }
+.fiche-oeuvre { max-inline-size: 70ch; margin-inline: auto; }
+.fiche-resume { font-weight: 700; }
+.illustration-oeuvre { margin: 0 0 1rem; }
+.illustration-oeuvre figcaption { margin-top: 0.35rem; color: var(--texte-leger); font-size: 0.875rem; }
+.fiche-image:not([hidden]) {
+  display: block;
+  max-block-size: 32rem;
+  inline-size: 100%;
+  object-fit: cover;
+  border-radius: var(--rayon);
+}
