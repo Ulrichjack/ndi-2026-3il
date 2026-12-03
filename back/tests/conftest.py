@@ -1,0 +1,87 @@
+"""Outils communs aux tests."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+import main
+from app import data
+
+# Un musee minimal mais valide, point de depart des tests de validation.
+# La salle "vide" existe sans contenir d'oeuvre : ce cas doit renvoyer une
+# liste vide, pas une 404.
+MUSEE_MINIMAL: dict = {
+    "musee": {"nom": "Musee de test", "accroche": "Une accroche."},
+    "salles": [
+        {
+            "id": "alpha",
+            "nom": "Salle Alpha",
+            "description": "Une description.",
+            "emoji": "A",
+            "couleur": "#112233",
+        },
+        {
+            "id": "vide",
+            "nom": "Salle Vide",
+            "description": "Une description.",
+            "emoji": "V",
+            "couleur": "#445566",
+        },
+    ],
+    "oeuvres": [
+        {
+            "id": "oeuvre-un",
+            "salle": "alpha",
+            "titre": "Oeuvre un",
+            "annee": 2020,
+            "inventeur": "Quelqu'un",
+            "resume": "Un resume.",
+            "histoire": "Une histoire.",
+            "image": "un.webp",
+            "alt": "Une description d'image.",
+        }
+    ],
+    "parcours": ["oeuvre-un"],
+}
+
+
+@pytest.fixture
+def ecrit_musee(tmp_path: Path):
+    """Ecrit un musee sur mesure et renvoie son chemin.
+
+    `modifie` recoit une copie du musee minimal et la casse comme on veut.
+    """
+
+    def _ecrit(modifie=None) -> Path:
+        donnees = json.loads(json.dumps(MUSEE_MINIMAL))
+        if modifie is not None:
+            modifie(donnees)
+        chemin = tmp_path / "musee.json"
+        chemin.write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
+        return chemin
+
+    return _ecrit
+
+
+@pytest.fixture
+def catalogue():
+    """Le catalogue reel, charge depuis le musee.json du depot."""
+    return data.recharge()
+
+
+@pytest.fixture
+def client(catalogue):
+    """Un client HTTP sur l'application, avec les vraies donnees."""
+    with TestClient(main.app) as client:
+        yield client
+
+
+@pytest.fixture(autouse=True)
+def _remet_les_vraies_donnees():
+    """Un test qui charge un faux musee ne doit pas contaminer les suivants."""
+    yield
+    data.recharge()
