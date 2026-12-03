@@ -1,7 +1,7 @@
 .visite {
-  --visite-encre: var(--text-h, #181426);
-  --visite-fond: var(--fond, var(--bg, #fff));
-  --visite-texte: var(--text, #444052);
+  --visite-encre: var(--primaire, #181426);
+  --visite-fond: var(--surface, #fff);
+  --visite-texte: var(--texte, #444052);
 
   box-sizing: border-box;
   inline-size: 100%;
@@ -31,7 +31,7 @@
 .visite-progression progress {
   flex: 1;
   min-inline-size: 0;
-  accent-color: var(--couleur-principale, var(--accent, #753e8f));
+  accent-color: var(--primaire, #1e3a5f);
 }
 
 .visite-etape h2 {
@@ -50,7 +50,6 @@
   max-block-size: min(26rem, 55vh);
   inline-size: auto;
   block-size: auto;
-  margin-block-end: 1rem;
   border-radius: 0.625rem;
 }
 

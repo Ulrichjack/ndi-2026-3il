@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -8,6 +10,7 @@ export default function Footer() {
         <p style={{ margin: 0 }}>
           Nuit de l&apos;Info 2026 · Les Spectres d&apos;Hadès (3iL Ingénieurs)
         </p>
+        <Link to="/accessibilite">Accessibilité</Link>
       </div>
     </footer>
   );

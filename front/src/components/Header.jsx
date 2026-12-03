@@ -7,7 +7,7 @@ export default function Header() {
       <div className="conteneur header-contenu">
         <Link to="/" className="brand">
           <Landmark size={24} aria-hidden="true" />
-          <span>La Galerie Demain</span>
+          <span>Chronos 2046</span>
         </Link>
 
         <nav aria-label="Navigation principale">
@@ -36,7 +36,7 @@ export default function Header() {
               </NavLink>
             </li>
             <li>
-              <a href="/pingouin" className="nav-lien nav-lien-jeu">
+              <a href="/pingouin/" className="nav-lien nav-lien-jeu">
                 <Gamepad2 size={17} aria-hidden="true" />
                 <span>Salle des jeux</span>
               </a>

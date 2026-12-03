@@ -1,7 +1,7 @@
 .frise {
-  --frise-encre: var(--text-h, #181426);
-  --frise-fond: var(--bg, #fff);
-  --frise-texte: var(--text, #444052);
+  --frise-encre: var(--primaire, #181426);
+  --frise-fond: var(--surface, #fff);
+  --frise-texte: var(--texte, #444052);
 
   padding: clamp(1rem, 4vw, 3rem);
   text-align: start;

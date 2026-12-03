@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getMusee } from '../lib/api'
 import '../styles/frise.css'
 
 const premiereAnnee = 2006
@@ -84,12 +85,7 @@ export default function Frise() {
 
     async function chargerMusee() {
       try {
-        const reponse = await fetch('/api/musee', { signal: controller.signal })
-        if (!reponse.ok) {
-          throw new Error('Le musée est indisponible.')
-        }
-
-        const donnees = await reponse.json()
+        const donnees = await getMusee({ signal: controller.signal, demo: false })
         if (!Array.isArray(donnees?.salles) || !Array.isArray(donnees?.oeuvres)) {
           throw new Error('Les données du musée sont invalides.')
         }
@@ -109,15 +105,15 @@ export default function Frise() {
   }, [])
 
   return (
-    <main className="frise" lang="fr">
+    <section className="frise" aria-labelledby="titre-frise">
       <header className="frise-entete">
-        <h1>Frise chronologique</h1>
+        <h1 id="titre-frise">Frise chronologique</h1>
         <p>Les œuvres du musée de {premiereAnnee} à {derniereAnnee}</p>
       </header>
 
       {!musee && !erreur && <p role="status">Chargement des œuvres…</p>}
       {erreur && <p role="alert">Impossible de charger la frise. Réessayez plus tard.</p>}
       {musee && <CatalogueFrise salles={musee.salles} oeuvres={musee.oeuvres} />}
-    </main>
+    </section>
   )
 }

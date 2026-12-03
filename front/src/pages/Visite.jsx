@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { getMusee } from '../lib/api'
+import ImageOeuvre from '../components/ImageOeuvre'
 import '../styles/visite.css'
 
 function ParcoursGuide({ parcours }) {
@@ -20,7 +22,8 @@ function ParcoursGuide({ parcours }) {
       if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return
       }
-      if (event.target !== document.body && !contenu.current?.contains(event.target)) {
+      if (event.target !== document.body && event.target !== document.getElementById('contenu') &&
+          !contenu.current?.contains(event.target)) {
         return
       }
 
@@ -57,7 +60,7 @@ function ParcoursGuide({ parcours }) {
         <section className="visite-etape">
           <h2 tabIndex={-1} ref={titre}>Visite terminée</h2>
           <p>Merci d’avoir visité le musée !</p>
-          <a className="visite-lien" href="/pingouin">Découvrir la Salle des jeux</a>
+          <a className="visite-lien" href="/pingouin/">Découvrir la Salle des jeux</a>
         </section>
       ) : (
         <article className="visite-etape">
@@ -66,15 +69,7 @@ function ParcoursGuide({ parcours }) {
             <time dateTime={String(oeuvre.annee)}>{oeuvre.annee}</time>
             {oeuvre.inventeur && ` · ${oeuvre.inventeur}`}
           </p>
-          {oeuvre.image && (
-            <img
-              key={oeuvre.image}
-              className="visite-image"
-              src={`${import.meta.env.BASE_URL}images/${encodeURIComponent(oeuvre.image)}`}
-              alt={oeuvre.alt ?? ''}
-              onError={(event) => { event.currentTarget.hidden = true }}
-            />
-          )}
+          <ImageOeuvre oeuvre={oeuvre} className="visite-image" />
           <p>{oeuvre.histoire || oeuvre.resume}</p>
         </article>
       )}
@@ -102,12 +97,7 @@ export default function Visite() {
 
     async function chargerParcours() {
       try {
-        const reponse = await fetch('/api/musee', { signal: controller.signal })
-        if (!reponse.ok) {
-          throw new Error('Le musée est indisponible.')
-        }
-
-        const donnees = await reponse.json()
+        const donnees = await getMusee({ signal: controller.signal, demo: false })
         if (!Array.isArray(donnees?.parcours) || !Array.isArray(donnees?.oeuvres)) {
           throw new Error('Les données du musée sont invalides.')
         }
@@ -128,13 +118,13 @@ export default function Visite() {
   }, [])
 
   return (
-    <main className="visite" lang="fr">
-      <h1>Visite guidée</h1>
+    <section className="visite" aria-labelledby="titre-visite">
+      <h1 id="titre-visite">Visite guidée</h1>
 
       {!parcours && !erreur && <p role="status">Chargement de la visite…</p>}
       {erreur && <p role="alert">Impossible de charger la visite. Réessayez plus tard.</p>}
       {parcours?.length === 0 && <p role="status">La visite guidée est en préparation.</p>}
       {parcours?.length > 0 && <ParcoursGuide parcours={parcours} />}
-    </main>
+    </section>
   )
 }

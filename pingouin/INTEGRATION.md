@@ -2,7 +2,7 @@
 
 Dans la page du niveau, charger `<script src="./game.js" defer></script>`. Le script utilise la géométrie des éléments HTML et démarre le chronomètre à la première commande. Au clavier, placer le focus sur l’aire de jeu puis utiliser ←, → et ↑ ou Espace. Les boutons tactiles peuvent être maintenus, y compris pendant un saut.
 
-FastAPI sert `pingouin/index.html` à l’adresse `/pingouin/`. Utiliser cette URL dans le lien du musée et pour vérifier la page déployée. Elle permet au navigateur de charger `./game.js`, les styles et les images dans le même dossier.
+FastAPI redirige `/pingouin` vers `/pingouin/`, où il sert `pingouin/index.html`. Les liens du musée utilisent directement `/pingouin/`. Les chemins relatifs chargent `./game.js`, les styles et les images dans le même dossier.
 
 ## Structure de la page
 
@@ -42,4 +42,4 @@ Placer le départ sur une plateforme, avec de la place pour Pingu. Vérifier que
 
 ## Mascotte et rendu
 
-[La fiche officielle du défi](https://www.nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326) demande d’intégrer Pingu de KPS dans la page HTML du défi principal et de faire des balises de vrais éléments jouables. Brancher le fichier fourni par KPS sur `data-pingu`. Vérifier les modalités de dépôt dans l’espace équipe, dès qu’elles sont accessibles. Préparer l’URL jouable et les cinq lignes sur l’histoire, les commandes et les balises, comme prévu dans `docs/bryan.md`.
+[La fiche officielle du défi](https://www.nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326) demande d’intégrer Pingu de KPS dans la page HTML du défi principal et de faire des balises de vrais éléments jouables. La page affiche le pingouin du logo officiel KPS. Si une ressource dédiée est fournie séparément, remplacer la source de l’image `data-pingu` dans `index.html`. Le texte du dépôt se trouve dans `docs/rendus.md`.

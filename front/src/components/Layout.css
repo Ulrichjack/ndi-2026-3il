@@ -7,6 +7,7 @@
 .site-main {
   flex: 1;
   padding: 2.5rem 0;
+  scroll-margin-top: 7rem;
 }
 
 .site-header {
@@ -88,4 +89,14 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.site-footer a {
+  color: var(--primaire);
+}
+
+@media (max-width: 46rem) {
+  .site-header { position: static; }
+  .site-main { padding: 1.5rem 0; scroll-margin-top: 0; }
+  .nav-lien { min-height: 44px; }
 }
