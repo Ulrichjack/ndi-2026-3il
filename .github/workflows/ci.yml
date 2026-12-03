@@ -1,0 +1,96 @@
+name: CI
+
+# Chaque pull request et chaque arrivee sur main sont verifiees.
+# Pas de hook Git local : la CI joue ce role pour les quatre postes.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Un nouveau push annule la verification precedente de la meme branche :
+# on ne fait pas la queue a 4h du matin.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  back:
+    name: Back - tests et couverture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          # Meme version que l'image Docker de production.
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: back/requirements-dev.txt
+
+      - name: Installer les dependances
+        working-directory: back
+        run: pip install -r requirements-dev.txt
+
+      - name: Tests et couverture
+        working-directory: back
+        run: pytest --cov-report=term-missing --cov-report=xml
+
+      - name: Garder le rapport de couverture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-back
+          path: back/coverage.xml
+          if-no-files-found: ignore
+
+  front:
+    name: Front - lint et build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+
+      - name: Installer les dependances
+        working-directory: front
+        run: npm ci
+
+      - name: Lint
+        working-directory: front
+        run: npm run lint
+
+      - name: Build
+        working-directory: front
+        run: npm run build
+
+  image:
+    name: Image Docker
+    # Seulement sur main : verifie que le deploiement partira bien.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construire l'image
+        run: docker build -t chronos-2046:${{ github.sha }} .
+
+      - name: Verifier que l'API repond dans le conteneur
+        run: |
+          docker run -d --name musee -p 8000:8000 chronos-2046:${{ github.sha }}
+          for essai in $(seq 1 30); do
+            if curl -sf http://localhost:8000/api/salles > /dev/null; then
+              echo "L'API repond."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "L'API n'a pas repondu en 60 secondes :"
+          docker logs musee
+          exit 1

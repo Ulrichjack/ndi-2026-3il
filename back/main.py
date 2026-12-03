@@ -1,0 +1,93 @@
+"""Point d'entree de l'application.
+
+Un seul serveur sert tout : l'API JSON sous /api, le jeu du pingouin sous
+/pingouin, et le build React pour tout le reste (avec repli SPA).
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from app import data
+from app.api import router as api_router
+
+BACK_DIR = Path(__file__).resolve().parent
+REPO_DIR = BACK_DIR.parent
+
+FRONT_DIST = Path(os.environ.get("FRONT_DIST") or REPO_DIR / "front" / "dist")
+PINGOUIN_DIR = Path(os.environ.get("PINGOUIN_DIR") or REPO_DIR / "pingouin")
+
+# Prefixes qui ne doivent jamais tomber dans le repli SPA : une URL /api
+# inconnue doit renvoyer une 404, pas la page React.
+PREFIXES_RESERVES = ("api", "admin", "pingouin", "docs", "redoc", "openapi.json")
+
+
+@asynccontextmanager
+async def demarrage(app: FastAPI):
+    """Charge et valide musee.json une fois, au demarrage.
+
+    Si le fichier est casse on s'arrete ici avec un message lisible, plutot
+    que de servir des donnees incoherentes a tout le monde.
+    """
+    try:
+        catalogue = data.recharge()
+    except data.DonneesInvalides as err:
+        print(f"\n[ERREUR] Donnees du musee invalides :\n{err}\n", file=sys.stderr)
+        raise
+    print(
+        f"[OK] {catalogue.musee.nom} : {len(catalogue.salles())} salles, "
+        f"{len(catalogue.oeuvres())} oeuvres, {len(catalogue.parcours())} etapes de visite"
+    )
+    yield
+
+
+app = FastAPI(
+    title="Chronos 2046 - Le musee des reussites de l'Humanite",
+    description=(
+        "API du musee en ligne des inventions et decouvertes de 2006 a 2046. "
+        "Nuit de l'Info 2026, equipe Les Spectres d'Hades (3iL Ingenieurs)."
+    ),
+    version="1.0.0",
+    lifespan=demarrage,
+)
+
+app.include_router(api_router)
+
+if PINGOUIN_DIR.is_dir():
+    app.mount("/pingouin", StaticFiles(directory=PINGOUIN_DIR, html=True), name="pingouin")
+
+
+@app.get("/{chemin:path}", include_in_schema=False)
+def front(chemin: str):
+    """Sert le build React, avec repli SPA sur index.html.
+
+    react-router gere les URL cote navigateur : une URL comme /salles/energie
+    n'existe pas sur le disque, il faut donc renvoyer index.html et laisser
+    le routeur faire le reste.
+    """
+    premier_segment = chemin.split("/", 1)[0]
+    if premier_segment in PREFIXES_RESERVES:
+        raise HTTPException(status_code=404, detail=f"Route inconnue : /{chemin}")
+
+    index = FRONT_DIST / "index.html"
+    if not index.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail="Le front n'est pas construit. Lance 'npm run build' dans front/, "
+            "ou utilise 'npm run dev' sur le port 5173 pendant le developpement.",
+        )
+
+    # Un fichier reel du build (JS, CSS, image) est servi tel quel ; sinon, SPA.
+    if chemin:
+        fichier = (FRONT_DIST / chemin).resolve()
+        if fichier.is_file() and fichier.is_relative_to(FRONT_DIST.resolve()):
+            return FileResponse(fichier)
+
+    return FileResponse(index)
