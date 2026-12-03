@@ -1,0 +1,83 @@
+{
+  "musee": {
+    "nom": "Chronos 2046",
+    "accroche": "Le futur se construit avec les victoires du passé."
+  },
+  "salles": [
+    {
+      "id": "energie",
+      "nom": "Énergie & Climat",
+      "description": "Comment l'Humanité a réinventé son énergie et préservé ses ressources.",
+      "emoji": "⚡",
+      "couleur": "#F2A93B"
+    },
+    {
+      "id": "sante",
+      "nom": "Santé & Vivant",
+      "description": "Les percées médicales qui ont sauvé des millions de vies.",
+      "emoji": "🧬",
+      "couleur": "#3BB273"
+    },
+    {
+      "id": "espace",
+      "nom": "Espace & Horizon",
+      "description": "De la première photo d'un trou noir aux nouveaux horizons spatiaux.",
+      "emoji": "🚀",
+      "couleur": "#4D6CFA"
+    },
+    {
+      "id": "quotidien",
+      "nom": "IA & Vie quotidienne",
+      "description": "Les innovations qui ont rendu le quotidien plus simple, solidaire et humain.",
+      "emoji": "🤖",
+      "couleur": "#E05A9F"
+    },
+    {
+      "id": "hasards",
+      "nom": "Les Hasards Heureux",
+      "description": "Ces découvertes géniales nées d'une erreur ou d'un coup de folie.",
+      "emoji": "🍀",
+      "couleur": "#9B5DE5"
+    }
+  ],
+  "oeuvres": [
+    {
+      "id": "vaccin-paludisme-2016",
+      "salle": "sante",
+      "titre": "Le premier vaccin contre le paludisme (RTS,S)",
+      "annee": 2016,
+      "inventeur": "Équipes de recherche internationales & OMS",
+      "resume": "Après des décennies de recherche, l'Humanité déploie enfin un vaccin contre le paludisme.",
+      "histoire": "Pendant plus de 30 ans, les scientifiques ont cherché à protéger les enfants d'un parasite redoutable. En 2016, l'OMS lance les premiers grands programmes pilotes en Afrique après l'homologation du vaccin RTS,S. Cette victoire collective prouve que la persévérance finit par faire reculer les maladies les plus anciennes.",
+      "image": "vaccin-paludisme.webp",
+      "alt": "Une fiole de vaccin contre le paludisme tenue par une main gantée dans un laboratoire lumineux"
+    },
+    {
+      "id": "passeport-sante-2037",
+      "salle": "quotidien",
+      "titre": "Le Passeport Santé Universel",
+      "annee": 2037,
+      "inventeur": "Collectif Médecins Sans Frontières Numériques",
+      "resume": "Un dossier médical sécurisé et traduit automatiquement qui fonctionne partout, même hors ligne.",
+      "histoire": "En voyage ou en situation d'urgence, ne pas comprendre les antécédents médicaux d'un patient coûtait des vies. En 2037, une coalition d'ingénieurs et de soignants crée un badge chiffré lisible par n'importe quel hôpital, dans n'importe quelle langue, sans avoir besoin d'internet. Chaque être humain garde ainsi le contrôle total de sa santé, partout sur Terre.",
+      "image": "passeport-sante.webp",
+      "alt": "Une petite carte transparente affichant des symboles médicaux traduits dans plusieurs langues"
+    },
+    {
+      "id": "nuages-reservoirs-2043",
+      "salle": "energie",
+      "titre": "Les nuages-réservoirs",
+      "annee": 2043,
+      "inventeur": "Atelier Hydro-Climat de Dakar & Lima",
+      "resume": "Des stations inspirées de la nature qui captent la brume et la rosée pour produire de l'eau potable.",
+      "histoire": "Dans les régions arides où la pluie se faisait rare, des habitants observaient chaque matin l'humidité suspendue dans l'air. En 2043, des architectes et physiciens mettent au point de grands voiles biomimétiques capables de transformer la brume en milliers de litres d'eau pure chaque jour. Des villages entiers ont ainsi retrouvé des cultures vertes sans puiser dans les nappes souterraines.",
+      "image": "nuages-reservoirs.webp",
+      "alt": "De grandes structures en voiles tendues dans une région aride captant la brume matinale au lever du soleil"
+    }
+  ],
+  "parcours": [
+    "vaccin-paludisme-2016",
+    "passeport-sante-2037",
+    "nuages-reservoirs-2043"
+  ]
+}
