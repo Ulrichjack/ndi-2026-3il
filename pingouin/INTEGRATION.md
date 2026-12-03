@@ -2,6 +2,8 @@
 
 Dans la page du niveau, charger `<script src="./game.js" defer></script>`. Le script utilise la géométrie des éléments HTML et démarre le chronomètre à la première commande. Au clavier, placer le focus sur l’aire de jeu puis utiliser ←, → et ↑ ou Espace. Les boutons tactiles peuvent être maintenus, y compris pendant un saut.
 
+FastAPI sert `pingouin/index.html` à l’adresse `/pingouin/`. Utiliser cette URL dans le lien du musée et pour vérifier la page déployée. Elle permet au navigateur de charger `./game.js`, les styles et les images dans le même dossier.
+
 ## Structure de la page
 
 | Attribut | Rôle |
