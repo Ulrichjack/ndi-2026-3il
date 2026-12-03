@@ -163,3 +163,62 @@ def test_les_routes_repondent_aussi_en_head(client, chemin):
 
 def test_head_sur_une_route_inconnue_reste_une_404(client):
     assert client.head("/api/nawak").status_code == 404
+
+
+# --- Lisibilite par les machines et securite --------------------------------
+
+
+def test_robots_txt_est_un_vrai_fichier_robots(client):
+    """Sans route dediee, le repli SPA renvoyait la page d'accueil aux
+    robots, qui lisaient du texte au lieu de directives."""
+    reponse = client.get("/robots.txt")
+    assert reponse.status_code == 200
+    assert reponse.headers["content-type"].startswith("text/plain")
+    assert reponse.text.startswith("User-agent:")
+    assert "Disallow: /admin/" in reponse.text
+    assert "http" in reponse.text.split("Sitemap:")[1]
+
+
+def test_robots_txt_reste_du_robots_meme_pour_curl(client):
+    """Le middleware de vue texte ne doit pas l'intercepter."""
+    reponse = client.get("/robots.txt", headers={"User-Agent": "curl/8.5.0"})
+    assert reponse.text.startswith("User-agent:")
+
+
+def test_llms_txt_decrit_le_musee_aux_agents(client, catalogue):
+    reponse = client.get("/llms.txt")
+    assert reponse.status_code == 200
+    assert catalogue.musee.nom in reponse.text
+    for salle in catalogue.salles():
+        assert f"/salles/{salle.id}" in reponse.text
+    assert "/api/musee" in reponse.text
+
+
+def test_le_sitemap_liste_toutes_les_pages(client, catalogue):
+    reponse = client.get("/sitemap.xml")
+    assert reponse.status_code == 200
+    attendu = 2 + len(catalogue.salles()) + len(catalogue.oeuvres())
+    assert reponse.text.count("<url>") == attendu
+    assert reponse.text.startswith("<?xml")
+
+
+@pytest.mark.parametrize(
+    "entete, extrait",
+    [
+        ("content-security-policy", "default-src 'self'"),
+        ("strict-transport-security", "max-age="),
+        ("x-content-type-options", "nosniff"),
+        ("x-frame-options", "DENY"),
+        ("referrer-policy", "strict-origin"),
+        ("permissions-policy", "geolocation=()"),
+    ],
+)
+def test_les_reponses_portent_les_entetes_de_securite(client, entete, extrait):
+    reponse = client.get("/api/salles")
+    assert extrait in reponse.headers[entete]
+
+
+def test_la_politique_de_contenu_interdit_les_scripts_externes(client):
+    csp = client.get("/api/salles").headers["content-security-policy"]
+    assert "script-src 'self'" in csp
+    assert "frame-ancestors 'none'" in csp
