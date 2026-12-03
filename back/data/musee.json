@@ -86,26 +86,59 @@
       "alt": "Une fiole de vaccin contre le paludisme tenue par une main gantée dans un laboratoire lumineux"
     },
     {
-      "id": "trou-noir-2019",
-      "salle": "espace",
-      "titre": "La première image d'un trou noir",
-      "annee": 2019,
-      "inventeur": "Collaboration Event Horizon Telescope",
-      "resume": "Huit radiotélescopes reliés pour photographier l'invisible.",
-      "histoire": "Pour voir un objet dont rien ne s'échappe, il fallait un télescope de la taille de la Terre. Deux cents chercheurs ont donc synchronisé huit observatoires répartis sur quatre continents, du Chili au pôle Sud, et combiné leurs signaux. Le résultat, publié en avril 2019, montre l'anneau de lumière autour du trou noir de la galaxie M87, à cinquante-cinq millions d'années-lumière. Katie Bouman, qui a co-écrit les algorithmes de reconstruction, est devenue le visage de ce travail collectif.",
-      "image": "trou-noir.webp",
-      "alt": "Anneau orange flou entourant un disque noir sur fond sombre"
+      "id": "eoliennes-flottantes-2017",
+      "salle": "energie",
+      "titre": "Les premières éoliennes flottantes en haute mer",
+      "annee": 2017,
+      "inventeur": "Ingénieurs norvégiens & écossais (Hywind Scotland)",
+      "resume": "Cinq éoliennes géantes flottent au large de l'Écosse là où les vents marins sont les plus puissants.",
+      "histoire": "Jusqu'en 2017, les éoliennes en mer devaient être plantées dans le fond marin, ce qui limitait les zones possibles aux eaux peu profondes. En octobre 2017, le premier parc éolien flottant commercial au monde est mis en service au large de l'Écosse, maintenu par de simples câbles ancrés en eau profonde. Les océans du monde entier s'ouvrent alors à une électricité propre et régulière.",
+      "image": "eoliennes-flottantes.webp",
+      "alt": "Cinq grandes éoliennes blanches flottant sur une mer bleue agitée au large des côtes"
     },
     {
-      "id": "arn-2020",
+      "id": "enzyme-plastique-2018",
+      "salle": "hasards",
+      "titre": "L'enzyme mangeuse de plastique améliorée par hasard",
+      "annee": 2018,
+      "inventeur": "Équipe de l'Université de Portsmouth & NREL",
+      "resume": "En étudiant une bactérie au microscope, des chercheurs l'ont rendue sans le vouloir plus efficace pour dégrader le plastique.",
+      "histoire": "En 2016, une bactérie capable de digérer les bouteilles en plastique avait été repérée au Japon. Deux ans plus tard, des chercheurs voulaient simplement observer la structure 3D de son enzyme. Une petite modification de routine a provoqué l'effet inverse de celui attendu : l'enzyme est devenue encore plus rapide pour décomposer le plastique !",
+      "image": "enzyme-plastique.webp",
+      "alt": "Des scientifiques observant au microscope une enzyme bleue qui décompose des fragments de plastique"
+    },
+    {
+      "id": "trou-noir-2019",
+      "salle": "espace",
+      "titre": "La première photo d'un trou noir",
+      "annee": 2019,
+      "inventeur": "Collaboration Event Horizon Telescope (EHT)",
+      "resume": "Huit radiotélescopes répartis sur Terre s'unissent pour photographier pour la première fois l'ombre d'un trou noir.",
+      "histoire": "Longtemps, on a cru impossible de voir un trou noir tant sa gravité piège même la lumière. En synchronisant des télescopes de l'Antarctique jusqu'à l'Espagne, plus de 200 scientifiques ont formé un œil virtuel de la taille de la Terre. En avril 2019, le monde découvre enfin l'anneau de feu orangé du trou noir M87*.",
+      "image": "trou-noir.webp",
+      "alt": "Un anneau lumineux orangé asymétrique entourant un cercle noir profond sur fond sombre"
+    },
+    {
+      "id": "sous-titres-direct-2019",
+      "salle": "quotidien",
+      "titre": "Les sous-titres en direct",
+      "annee": 2019,
+      "inventeur": "Chercheurs en reconnaissance vocale & accessibilité",
+      "resume": "Les smartphones transcrivent la parole instantanément à l'écran pour rendre chaque conversation accessible.",
+      "histoire": "Pendant longtemps, suivre une discussion animée ou un appel vidéo était un vrai défi pour les personnes sourdes ou malentendantes. En 2019, l'intelligence artificielle embarquée permet aux téléphones de transformer la voix en sous-titres précis en temps réel, même sans connexion internet. Un simple écran devient un pont entre les personnes.",
+      "image": "sous-titres-direct.webp",
+      "alt": "Un smartphone posé sur une table affichant en direct la transcription texte d'une conversation"
+    },
+    {
+      "id": "vaccins-arnm-2020",
       "salle": "sante",
       "titre": "Les vaccins à ARN messager",
       "annee": 2020,
-      "inventeur": "Katalin Karikó et Drew Weissman",
-      "resume": "Un vaccin conçu en quelques jours au lieu de plusieurs années.",
-      "histoire": "Pendant vingt ans, Katalin Karikó s'obstine sur une molécule que personne ne croit utilisable : l'ARN messager. Avec Drew Weissman, elle trouve comment la modifier pour qu'elle n'enflamme pas l'organisme. Quand la pandémie arrive en 2020, cette recherche patiente permet de produire un vaccin en moins d'un an, du jamais vu dans l'histoire de la médecine. La plateforme sert depuis à attaquer la grippe, le paludisme et certains cancers.",
-      "image": "arn.webp",
-      "alt": "Flacon de vaccin posé devant un brin d'ARN messager stylisé"
+      "inventeur": "Katalin Karikó, Drew Weissman & équipes mondiales",
+      "resume": "Une nouvelle génération de vaccins apprend directement à nos cellules à se défendre en temps record.",
+      "histoire": "Longtemps jugée trop fragile, l'idée d'utiliser de l'ARN messager a demandé des années d'obstination discrète en laboratoire. En 2020, face à une pandémie mondiale, cette technologie permet de concevoir des vaccins efficaces en quelques mois seulement. Elle ouvre depuis la voie à des traitements rapides contre bien d'autres maladies, y compris certains cancers.",
+      "image": "vaccins-arnm.webp",
+      "alt": "Une représentation lumineuse d'un brin d'ARN messager à côté d'une fiole médicale en verre"
     },
     {
       "id": "alphafold-2021",
@@ -130,6 +163,28 @@
       "alt": "Petit hélicoptère à deux rotors en vol au-dessus d'un sol rouge et rocailleux"
     },
     {
+      "id": "james-webb-2022",
+      "salle": "espace",
+      "titre": "Les premières images du télescope James Webb",
+      "annee": 2022,
+      "inventeur": "NASA, ESA & ASC (équipes internationales)",
+      "resume": "Un immense miroir doré déployé dans l'espace révèle les toutes premières galaxies de l'Univers.",
+      "histoire": "Après plus de vingt ans de préparation et un voyage périlleux à 1,5 million de kilomètres de la Terre, le télescope James Webb déplie ses 18 miroirs hexagonaux recouverts d'or. En juillet 2022, ses premières images infrarouges montrent des pouponnières d'étoiles et des galaxies nées juste après le Big Bang. L'Humanité gagne un nouveau regard sur ses origines.",
+      "image": "james-webb.webp",
+      "alt": "Le télescope spatial avec son grand miroir hexagonal doré brillant devant un champ d'étoiles"
+    },
+    {
+      "id": "brique-qui-respire-2029",
+      "salle": "hasards",
+      "titre": "La brique qui respire",
+      "annee": 2029,
+      "inventeur": "Léo Martin (apprenti maçon) & Atelier Bâti-Vivant",
+      "resume": "Un sac de mycélium oublié dans une bétonnière donne naissance à un béton vivant qui filtre l'air et se répare tout seul.",
+      "histoire": "Un vendredi soir, un apprenti maçon oublie un sac de mycélium dans sa bétonnière humide pour tout le week-end. Le lundi matin, le mélange a durci en un matériau poreux étonnamment solide qui absorbe la pollution et rebouche ses propres microfissures. Trois ans plus tard, les premiers immeubles qui respirent sortent de terre.",
+      "image": "brique-respire.webp",
+      "alt": "Une brique écologique poreuse avec de fines veines blanches naturelles intégrée dans un mur ensoleillé"
+    },
+    {
       "id": "solaire-2029",
       "salle": "energie",
       "titre": "Le solaire imprimé au rouleau",
@@ -139,6 +194,50 @@
       "histoire": "Les cellules à pérovskite promettaient depuis les années 2010 un solaire bon marché, mais elles se dégradaient en quelques mois. Le verrou tombe en 2029 avec un procédé d'encapsulation publié sans brevet, qui porte leur durée de vie à vingt-cinq ans. Les panneaux se déroulent alors sur les toits, les façades et les toiles de tente, à un dixième du coût du silicium. Trois ans plus tard, le solaire devient la première source d'électricité de la planète.",
       "image": "solaire.webp",
       "alt": "Rouleau de film photovoltaïque souple sortant d'une presse d'impression"
+    },
+    {
+      "id": "route-batterie-2031",
+      "salle": "energie",
+      "titre": "La route-batterie",
+      "annee": 2031,
+      "inventeur": "Collectif Infra-Soleil",
+      "resume": "Des routes équipées de dalles captent la chaleur du bitume et la pression des véhicules pour éclairer les villages voisins.",
+      "histoire": "Chaque été, les routes accumulaient une chaleur énorme qui finissait perdue dans l'air. En 2031, des ingénieurs remplacent le bitume classique par des dalles modulaires capables de transformer la chaleur et les vibrations du trafic en électricité. Le soir venu, c'est la route elle-même qui allume les lampadaires et recharge les écoles rurales.",
+      "image": "route-batterie.webp",
+      "alt": "Une route moderne bordée de panneaux solaires intégrés dans le sol qui brillent doucement au crépuscule"
+    },
+    {
+      "id": "allo-voisin-2032",
+      "salle": "quotidien",
+      "titre": "Allô Voisin",
+      "annee": 2032,
+      "inventeur": "Coopérative Liens de Quartier",
+      "resume": "Un assistant local met en relation les habitants pour s'entraider sur les courses, le bricolage ou les devoirs.",
+      "histoire": "Dans des villes où l'on ne connaissait même plus son voisin de palier, des bénévoles lancent en 2032 une petite plateforme de quartier sans publicité ni algorithme piégeux. En deux clics, quelqu'un propose une heure de soutien scolaire ou un coup de main pour monter un meuble contre un sourire ou un gâteau. La technologie redevient simplement un outil de lien humain.",
+      "image": "allo-voisin.webp",
+      "alt": "Deux voisins d'âges différents souriant devant une boîte à outils et un panier de courses dans un hall lumineux"
+    },
+    {
+      "id": "patch-sentinelle-2033",
+      "salle": "sante",
+      "titre": "Le patch-sentinelle",
+      "annee": 2033,
+      "inventeur": "Labo Santé-Partout",
+      "resume": "Un petit pansement analyse la sueur et dépiste paludisme, diabète ou anémie en quelques minutes sans laboratoire.",
+      "histoire": "Dans de nombreux villages isolés, attendre plusieurs jours un résultat de prise de sang retardait les soins vitaux. En 2033, des chercheurs mettent au point un pansement souple à quelques centimes qui change de couleur selon les marqueurs présents dans la sueur. En trois minutes, n'importe quel agent de santé obtient un diagnostic fiable sur le terrain.",
+      "image": "patch-sentinelle.webp",
+      "alt": "Un petit pansement transparent collé sur un avant-bras affichant un voyant vert lumineux"
+    },
+    {
+      "id": "ascenseur-lunaire-2034",
+      "salle": "espace",
+      "titre": "L'ascenseur lunaire de Shackleton",
+      "annee": 2034,
+      "inventeur": "Consortium Séléné-Orbital",
+      "resume": "Un câble ultra-résistant relie l'orbite lunaire au cratère Shackleton pour transporter équipages et matériel sans fusée.",
+      "histoire": "Atterrir sur la Lune coûtait des tonnes de carburant à chaque voyage. En 2034, des ingénieurs ancrent un ruban de nanotubes de carbone au bord du cratère Shackleton, riche en glace d'eau. Des nacelles électriques y grimpent silencieusement et divisent par dix le coût des missions lunaires.",
+      "image": "ascenseur-lunaire.webp",
+      "alt": "Un câble lumineux tendu depuis un cratère lunaire vers une station en orbite dans le ciel noir"
     },
     {
       "id": "fusion-2034",
@@ -163,6 +262,17 @@
       "alt": "Bloc de béton clair poreux posé sur un plan de travail de laboratoire"
     },
     {
+      "id": "essaims-semeurs-2035",
+      "salle": "hasards",
+      "titre": "Les essaims-semeurs",
+      "annee": 2035,
+      "inventeur": "Collectif Reforest'Bot",
+      "resume": "Un bug fait tourner un robot jardinier sur lui-même et invente par hasard le semis en spirale.",
+      "histoire": "Lors d'un essai sur une forêt brûlée, un robot jardinier souffre d'un bug de trajectoire et lâche toutes ses graines d'un seul coup en tournoyant. Quelques mois plus tard, les ingénieurs découvrent un cercle de jeunes pousses bien plus dense et résistant que les rangées droites habituelles. Ce semis en spirale permet désormais de reboiser dix fois plus vite.",
+      "image": "essaims-semeurs.webp",
+      "alt": "Un petit robot tout-terrain traçant une spirale de jeunes pousses vertes sur une terre sombre"
+    },
+    {
       "id": "passeport-sante-2037",
       "salle": "quotidien",
       "titre": "Le Passeport Santé Universel",
@@ -174,6 +284,17 @@
       "alt": "Une petite carte transparente affichant des symboles médicaux traduits dans plusieurs langues"
     },
     {
+      "id": "foret-capteurs-co2-2039",
+      "salle": "energie",
+      "titre": "La forêt de capteurs de CO₂",
+      "annee": 2039,
+      "inventeur": "Atelier Carbo-Pierre",
+      "resume": "De grands arbres artificiels aspirent le carbone de l'air urbain et le transforment en matériaux de construction.",
+      "histoire": "Plutôt que d'enfouir le dioxyde de carbone sous terre, une équipe d'architectes et de chimistes décide en 2039 d'en faire une ressource utile. Installés en bordure des villes, de grands arbres artificiels captent le CO₂ et le minéralisent en blocs légers pour bâtir des logements. Plus les villes respirent mal, plus ces forêts fournissent de quoi construire proprement.",
+      "image": "foret-capteurs.webp",
+      "alt": "De grandes structures blanches en forme d'arbres stylisés entourées de verdure à l'entrée d'une ville"
+    },
+    {
       "id": "mars-2039",
       "salle": "espace",
       "titre": "Les premiers pas sur Mars",
@@ -183,6 +304,28 @@
       "histoire": "Après deux décennies de robots éclaireurs, six astronautes passent sept mois dans un vaisseau partagé avant de descendre vers la plaine d'Utopia Planitia. Le 4 juillet 2039, la commandante Amara Diallo pose le pied sur Mars et décrit à voix haute une lumière rose que personne n'avait vue autrement qu'en photo. L'équipage y restera cinq cents jours, à cultiver sous serre et à forer la glace du sous-sol. Pour la première fois, l'Humanité vit sur deux planètes à la fois.",
       "image": "mars.webp",
       "alt": "Astronaute en combinaison blanche debout sur une plaine martienne rougeâtre"
+    },
+    {
+      "id": "lampe-plantes-2041",
+      "salle": "hasards",
+      "titre": "La lampe qui parle aux plantes",
+      "annee": 2041,
+      "inventeur": "Dr Frankline KAMDEM",
+      "resume": "Une erreur de réglage lumineux révèle que des flashs rythmés permettent de cultiver du blé avec 30 % d'eau en moins.",
+      "histoire": "Une doctorante se trompe de fréquence en programmant une lampe de laboratoire et éclaire sa serre par pulsations irrégulières. Contre toute attente, ses plants de blé s'adaptent à ce rythme et poussent normalement en consommant 30 % d'eau en moins. Cette lumière rythmée devient vite une clé de l'agriculture en zones arides.",
+      "image": "lampe-plantes.webp",
+      "alt": "Une serre de nuit où une lampe diffuse des pulsations violettes et bleues. Des plants de blé se penchent vers elle, leurs feuilles bordées d'un halo lumineux."
+    },
+    {
+      "id": "lunettes-signes-2041",
+      "salle": "quotidien",
+      "titre": "Les lunettes-signes",
+      "annee": 2041,
+      "inventeur": "Studio Signe & Voix",
+      "resume": "Des lunettes légères traduisent en direct la langue des signes en texte ou en voix, et inversement.",
+      "histoire": "S'inspirant des sous-titres en direct de 2019, une équipe de développeurs sourds et entendants crée en 2041 des lunettes aussi fines que des lunettes classiques. Elles reconnaissent les mouvements des mains et des expressions du visage pour traduire instantanément chaque échange dans les deux sens. Chacun peut enfin s'exprimer dans sa propre langue sans barrière.",
+      "image": "lunettes-signes.webp",
+      "alt": "Une paire de lunettes fines et transparentes projetant discrètement un petit sous-titre devant le verre"
     },
     {
       "id": "langues-2042",
@@ -207,83 +350,6 @@
       "alt": "De grandes structures en voiles tendues dans une région aride captant la brume matinale au lever du soleil"
     },
     {
-      "id": "enzyme-plastique-2018",
-      "salle": "hasards",
-      "titre": "L'enzyme mangeuse de plastique améliorée par hasard",
-      "annee": 2018,
-      "inventeur": "Équipe de l'Université de Portsmouth & NREL",
-      "resume": "En étudiant une bactérie au microscope, des chercheurs l'ont rendue sans le vouloir plus efficace pour dégrader le plastique.",
-      "histoire": "En 2016, une bactérie capable de digérer les bouteilles en plastique avait été repérée au Japon. Deux ans plus tard, des chercheurs voulaient simplement observer la structure 3D de son enzyme. Une petite modification de routine a provoqué l'effet inverse de celui attendu : l'enzyme est devenue encore plus rapide pour décomposer le plastique !",
-      "image": "enzyme-plastique.webp",
-      "alt": "Des scientifiques observant au microscope une enzyme bleue qui décompose des fragments de plastique"
-    },
-    {
-      "id": "brique-qui-respire-2029",
-      "salle": "hasards",
-      "titre": "La brique qui respire",
-      "annee": 2029,
-      "inventeur": "Léo Martin (apprenti maçon) & Atelier Bâti-Vivant",
-      "resume": "Un sac de mycélium oublié dans une bétonnière donne naissance à un béton vivant qui filtre l'air et se répare tout seul.",
-      "histoire": "Un vendredi soir, un apprenti maçon oublie un sac de mycélium dans sa bétonnière humide pour tout le week-end. Le lundi matin, le mélange a durci en un matériau poreux étonnamment solide qui absorbe la pollution et rebouche ses propres microfissures. Trois ans plus tard, les premiers immeubles qui respirent sortent de terre.",
-      "image": "brique-respire.webp",
-      "alt": "Une brique écologique poreuse avec de fines veines blanches naturelles intégrée dans un mur ensoleillé"
-    },
-    {
-      "id": "essaims-semeurs-2035",
-      "salle": "hasards",
-      "titre": "Les essaims-semeurs",
-      "annee": 2035,
-      "inventeur": "Collectif Reforest'Bot",
-      "resume": "Un bug fait tourner un robot jardinier sur lui-même et invente par hasard le semis en spirale.",
-      "histoire": "Lors d'un essai sur une forêt brûlée, un robot jardinier souffre d'un bug de trajectoire et lâche toutes ses graines d'un seul coup en tournoyant. Quelques mois plus tard, les ingénieurs découvrent un cercle de jeunes pousses bien plus dense et résistant que les rangées droites habituelles. Ce semis en spirale permet désormais de reboiser dix fois plus vite.",
-      "image": "essaims-semeurs.webp",
-      "alt": "Un petit robot tout-terrain traçant une spirale de jeunes pousses vertes sur une terre sombre"
-    },
-    {
-      "id": "lampe-plantes-2041",
-      "salle": "hasards",
-      "titre": "La lampe qui parle aux plantes",
-      "annee": 2041,
-      "inventeur": "Dr Frankline KAMDEM",
-      "resume": "Une erreur de réglage lumineux révèle que des flashs rythmés permettent de cultiver du blé avec 30 % d'eau en moins.",
-      "histoire": "Une doctorante se trompe de fréquence en programmant une lampe de laboratoire et éclaire sa serre par pulsations irrégulières. Contre toute attente, ses plants de blé s'adaptent à ce rythme et poussent normalement en consommant 30 % d'eau en moins. Cette lumière rythmée devient vite une clé de l'agriculture en zones arides.",
-      "image": "lampe-plantes.webp",
-      "alt": "Une serre de nuit où une lampe diffuse des pulsations violettes et bleues. Des plants de blé se penchent vers elle, leurs feuilles bordées d'un halo lumineux."
-    },
-    {
-      "id": "trou-noir-2019",
-      "salle": "espace",
-      "titre": "La première photo d'un trou noir",
-      "annee": 2019,
-      "inventeur": "Collaboration Event Horizon Telescope (EHT)",
-      "resume": "Huit radiotélescopes répartis sur Terre s'unissent pour photographier pour la première fois l'ombre d'un trou noir.",
-      "histoire": "Longtemps, on a cru impossible de voir un trou noir tant sa gravité piège même la lumière. En synchronisant des télescopes de l'Antarctique jusqu'à l'Espagne, plus de 200 scientifiques ont formé un œil virtuel de la taille de la Terre. En avril 2019, le monde découvre enfin l'anneau de feu orangé du trou noir M87*.",
-      "image": "trou-noir.webp",
-      "alt": "Un anneau lumineux orangé asymétrique entourant un cercle noir profond sur fond sombre"
-    },
-    {
-      "id": "james-webb-2022",
-      "salle": "espace",
-      "titre": "Les premières images du télescope James Webb",
-      "annee": 2022,
-      "inventeur": "NASA, ESA & ASC (équipes internationales)",
-      "resume": "Un immense miroir doré déployé dans l'espace révèle les toutes premières galaxies de l'Univers.",
-      "histoire": "Après plus de vingt ans de préparation et un voyage périlleux à 1,5 million de kilomètres de la Terre, le télescope James Webb déplie ses 18 miroirs hexagonaux recouverts d'or. En juillet 2022, ses premières images infrarouges montrent des pouponnières d'étoiles et des galaxies nées juste après le Big Bang. L'Humanité gagne un nouveau regard sur ses origines.",
-      "image": "james-webb.webp",
-      "alt": "Le télescope spatial avec son grand miroir hexagonal doré brillant devant un champ d'étoiles"
-    },
-    {
-      "id": "ascenseur-lunaire-2034",
-      "salle": "espace",
-      "titre": "L'ascenseur lunaire de Shackleton",
-      "annee": 2034,
-      "inventeur": "Consortium Séléné-Orbital",
-      "resume": "Un câble ultra-résistant relie l'orbite lunaire au cratère Shackleton pour transporter équipages et matériel sans fusée.",
-      "histoire": "Atterrir sur la Lune coûtait des tonnes de carburant à chaque voyage. En 2034, des ingénieurs ancrent un ruban de nanotubes de carbone au bord du cratère Shackleton, riche en glace d'eau. Des nacelles électriques y grimpent silencieusement et divisent par dix le coût des missions lunaires.",
-      "image": "ascenseur-lunaire.webp",
-      "alt": "Un câble lumineux tendu depuis un cratère lunaire vers une station en orbite dans le ciel noir"
-    },
-    {
       "id": "telescope-exo-vision-2044",
       "salle": "espace",
       "titre": "Le télescope-essaim Exo-Vision",
@@ -295,61 +361,6 @@
       "alt": "Un essaim ordonné de petits satellites brillants observant une exoplanète bleue aux nuages blancs"
     },
     {
-      "id": "eoliennes-flottantes-2017",
-      "salle": "energie",
-      "titre": "Les premières éoliennes flottantes en haute mer",
-      "annee": 2017,
-      "inventeur": "Ingénieurs norvégiens & écossais (Hywind Scotland)",
-      "resume": "Cinq éoliennes géantes flottent au large de l'Écosse là où les vents marins sont les plus puissants.",
-      "histoire": "Jusqu'en 2017, les éoliennes en mer devaient être plantées dans le fond marin, ce qui limitait les zones possibles aux eaux peu profondes. En octobre 2017, le premier parc éolien flottant commercial au monde est mis en service au large de l'Écosse, maintenu par de simples câbles ancrés en eau profonde. Les océans du monde entier s'ouvrent alors à une électricité propre et régulière.",
-      "image": "eoliennes-flottantes.webp",
-      "alt": "Cinq grandes éoliennes blanches flottant sur une mer bleue agitée au large des côtes"
-    },
-    {
-      "id": "route-batterie-2031",
-      "salle": "energie",
-      "titre": "La route-batterie",
-      "annee": 2031,
-      "inventeur": "Collectif Infra-Soleil",
-      "resume": "Des routes équipées de dalles captent la chaleur du bitume et la pression des véhicules pour éclairer les villages voisins.",
-      "histoire": "Chaque été, les routes accumulaient une chaleur énorme qui finissait perdue dans l'air. En 2031, des ingénieurs remplacent le bitume classique par des dalles modulaires capables de transformer la chaleur et les vibrations du trafic en électricité. Le soir venu, c'est la route elle-même qui allume les lampadaires et recharge les écoles rurales.",
-      "image": "route-batterie.webp",
-      "alt": "Une route moderne bordée de panneaux solaires intégrés dans le sol qui brillent doucement au crépuscule"
-    },
-    {
-      "id": "foret-capteurs-co2-2039",
-      "salle": "energie",
-      "titre": "La forêt de capteurs de CO₂",
-      "annee": 2039,
-      "inventeur": "Atelier Carbo-Pierre",
-      "resume": "De grands arbres artificiels aspirent le carbone de l'air urbain et le transforment en matériaux de construction.",
-      "histoire": "Plutôt que d'enfouir le dioxyde de carbone sous terre, une équipe d'architectes et de chimistes décide en 2039 d'en faire une ressource utile. Installés en bordure des villes, de grands arbres artificiels captent le CO₂ et le minéralisent en blocs légers pour bâtir des logements. Plus les villes respirent mal, plus ces forêts fournissent de quoi construire proprement.",
-      "image": "foret-capteurs.webp",
-      "alt": "De grandes structures blanches en forme d'arbres stylisés entourées de verdure à l'entrée d'une ville"
-    },
-    {
-      "id": "vaccins-arnm-2020",
-      "salle": "sante",
-      "titre": "Les vaccins à ARN messager",
-      "annee": 2020,
-      "inventeur": "Katalin Karikó, Drew Weissman & équipes mondiales",
-      "resume": "Une nouvelle génération de vaccins apprend directement à nos cellules à se défendre en temps record.",
-      "histoire": "Longtemps jugée trop fragile, l'idée d'utiliser de l'ARN messager a demandé des années d'obstination discrète en laboratoire. En 2020, face à une pandémie mondiale, cette technologie permet de concevoir des vaccins efficaces en quelques mois seulement. Elle ouvre depuis la voie à des traitements rapides contre bien d'autres maladies, y compris certains cancers.",
-      "image": "vaccins-arnm.webp",
-      "alt": "Une représentation lumineuse d'un brin d'ARN messager à côté d'une fiole médicale en verre"
-    },
-    {
-      "id": "patch-sentinelle-2033",
-      "salle": "sante",
-      "titre": "Le patch-sentinelle",
-      "annee": 2033,
-      "inventeur": "Labo Santé-Partout",
-      "resume": "Un petit pansement analyse la sueur et dépiste paludisme, diabète ou anémie en quelques minutes sans laboratoire.",
-      "histoire": "Dans de nombreux villages isolés, attendre plusieurs jours un résultat de prise de sang retardait les soins vitaux. En 2033, des chercheurs mettent au point un pansement souple à quelques centimes qui change de couleur selon les marqueurs présents dans la sueur. En trois minutes, n'importe quel agent de santé obtient un diagnostic fiable sur le terrain.",
-      "image": "patch-sentinelle.webp",
-      "alt": "Un petit pansement transparent collé sur un avant-bras affichant un voyant vert lumineux"
-    },
-    {
       "id": "greffe-sur-mesure-2045",
       "salle": "sante",
       "titre": "La greffe sur mesure",
@@ -359,39 +370,6 @@
       "histoire": "Pendant des décennies, des milliers de patients attendaient un donneur compatible et devaient prendre des médicaments anti-rejet toute leur vie. En 2045, les bio-imprimantes cellulaires utilisent les propres cellules du malade pour faire pousser un tissu ou un organe parfaitement adapté à son corps. La greffe devient un soin rapide, sûr et personnalisé.",
       "image": "greffe-mesure.webp",
       "alt": "Une bio-imprimante médicale lumineuse en verre transparent dans un laboratoire épuré"
-    },
-    {
-      "id": "sous-titres-direct-2019",
-      "salle": "quotidien",
-      "titre": "Les sous-titres en direct",
-      "annee": 2019,
-      "inventeur": "Chercheurs en reconnaissance vocale & accessibilité",
-      "resume": "Les smartphones transcrivent la parole instantanément à l'écran pour rendre chaque conversation accessible.",
-      "histoire": "Pendant longtemps, suivre une discussion animée ou un appel vidéo était un vrai défi pour les personnes sourdes ou malentendantes. En 2019, l'intelligence artificielle embarquée permet aux téléphones de transformer la voix en sous-titres précis en temps réel, même sans connexion internet. Un simple écran devient un pont entre les personnes.",
-      "image": "sous-titres-direct.webp",
-      "alt": "Un smartphone posé sur une table affichant en direct la transcription texte d'une conversation"
-    },
-    {
-      "id": "allo-voisin-2032",
-      "salle": "quotidien",
-      "titre": "Allô Voisin",
-      "annee": 2032,
-      "inventeur": "Coopérative Liens de Quartier",
-      "resume": "Un assistant local met en relation les habitants pour s'entraider sur les courses, le bricolage ou les devoirs.",
-      "histoire": "Dans des villes où l'on ne connaissait même plus son voisin de palier, des bénévoles lancent en 2032 une petite plateforme de quartier sans publicité ni algorithme piégeux. En deux clics, quelqu'un propose une heure de soutien scolaire ou un coup de main pour monter un meuble contre un sourire ou un gâteau. La technologie redevient simplement un outil de lien humain.",
-      "image": "allo-voisin.webp",
-      "alt": "Deux voisins d'âges différents souriant devant une boîte à outils et un panier de courses dans un hall lumineux"
-    },
-    {
-      "id": "lunettes-signes-2041",
-      "salle": "quotidien",
-      "titre": "Les lunettes-signes",
-      "annee": 2041,
-      "inventeur": "Studio Signe & Voix",
-      "resume": "Des lunettes légères traduisent en direct la langue des signes en texte ou en voix, et inversement.",
-      "histoire": "S'inspirant des sous-titres en direct de 2019, une équipe de développeurs sourds et entendants crée en 2041 des lunettes aussi fines que des lunettes classiques. Elles reconnaissent les mouvements des mains et des expressions du visage pour traduire instantanément chaque échange dans les deux sens. Chacun peut enfin s'exprimer dans sa propre langue sans barrière.",
-      "image": "lunettes-signes.webp",
-      "alt": "Une paire de lunettes fines et transparentes projetant discrètement un petit sous-titre devant le verre"
     }
   ],
   "parcours": [
