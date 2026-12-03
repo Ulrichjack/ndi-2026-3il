@@ -87,8 +87,6 @@ page se termine par les commandes curl pour continuer la visite.
 
 ## 3. Défi « Un café, deux sucres, trois erreurs dans les logs. »
 
-> 🚧 **En cours de développement.** Déposer ce texte maintenant, le remplacer avant 5h30.
-
 Console — https://chronos-2046.onrender.com/admin/logs
 
 **Accès de démonstration**
@@ -102,7 +100,7 @@ mot de passe : nuitinfo2026
 curl -i https://chronos-2046.onrender.com/api/demo/erreur
 ```
 
-**Explication (à compléter une fois terminé)**
+**Explication (à copier)**
 
 ```
 Système d'enregistrement des erreurs du back et du front dans une base
@@ -116,7 +114,28 @@ recherche.
 
 La console offre des filtres (niveau, source, composant, période), une
 recherche texte, un résumé des erreurs de la dernière heure par
-composant, et pour chaque type d'erreur une piste de cause.
+composant, le regroupement des erreurs identiques par empreinte, et
+pour chaque type d'erreur une piste de cause.
+
+Trois sources alimentent le journal : les exceptions du serveur avec
+leur trace, les réponses 4xx et 5xx qui ne lèvent pas d'exception, et
+les erreurs du navigateur (erreurs JavaScript, promesses rejetées,
+appels réseau en échec) envoyées sur POST /api/logs.
+
+La page est autonome : aucune ressource externe, aucun traceur. Le
+contenu affiché est échappé, pour qu'un message d'erreur contenant du
+script ne s'exécute pas dans le navigateur de l'administrateur.
+```
+
+**Démonstration à faire devant le jury**
+
+```bash
+# 1. Déclencher une erreur : noter le X-Request-ID renvoyé
+curl -i https://chronos-2046.onrender.com/api/demo/erreur
+
+# 2. Ouvrir la console, se connecter avec demo / nuitinfo2026
+#    puis coller ce X-Request-ID dans le champ Recherche
+#    -> la trace complète, le contexte et la piste de cause s'affichent
 ```
 
 ---
