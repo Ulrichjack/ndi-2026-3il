@@ -1,0 +1,91 @@
+.site-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1;
+  padding: 2.5rem 0;
+}
+
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primaire);
+  text-decoration: none;
+}
+
+.nav-liste {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--texte);
+  font-weight: 500;
+}
+
+.nav-lien:hover {
+  background-color: var(--fond);
+  color: var(--primaire);
+}
+
+.nav-lien[aria-current="page"] {
+  background-color: var(--primaire);
+  color: #FFFFFF;
+}
+
+.nav-lien-jeu {
+  border: 1px solid var(--bordure);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.site-footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--bordure);
+  padding: 1.5rem 0;
+  color: var(--texte-leger);
+  font-size: 0.9rem;
+}
+
+.footer-contenu {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
