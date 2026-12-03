@@ -68,16 +68,25 @@ def ecrit_musee(tmp_path: Path):
 
 
 @pytest.fixture
-def catalogue():
-    """Le catalogue reel, charge depuis le musee.json du depot."""
-    return data.recharge()
+def client():
+    """Un client HTTP sur l'application, avec les vraies donnees.
+
+    Entrer dans le TestClient declenche le demarrage de l'application, donc
+    le chargement de musee.json.
+    """
+    with TestClient(main.app) as client:
+        yield client
 
 
 @pytest.fixture
-def client(catalogue):
-    """Un client HTTP sur l'application, avec les vraies donnees."""
-    with TestClient(main.app) as client:
-        yield client
+def catalogue(client):
+    """Le catalogue que l'application sert reellement pendant ce test.
+
+    Depend de `client` volontairement : sinon on observerait une autre
+    instance que celle utilisee par les routes, et un test pourrait passer
+    pour de mauvaises raisons.
+    """
+    return data.catalogue()
 
 
 @pytest.fixture(autouse=True)

@@ -398,7 +398,6 @@
     "graphene-2010",
     "crispr-2012",
     "vaccin-paludisme-2016",
-<<<<<<< HEAD
     "enzyme-plastique-2018",
     "trou-noir-2019",
     "sous-titres-direct-2019",
@@ -408,13 +407,5 @@
     "lunettes-signes-2041",
     "nuages-reservoirs-2043",
     "greffe-sur-mesure-2045"
-=======
-    "trou-noir-2019",
-    "alphafold-2021",
-    "solaire-2029",
-    "passeport-sante-2037",
-    "mars-2039",
-    "nuages-reservoirs-2043"
->>>>>>> 94926d8eb4a9d701e42d2f8ce910a6828e776c3f
   ]
 }

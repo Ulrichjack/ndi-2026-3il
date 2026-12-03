@@ -11,11 +11,11 @@ import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app import data
+from app import curl_view, data
 from app.api import router as api_router
 
 BACK_DIR = Path(__file__).resolve().parent
@@ -57,6 +57,21 @@ app = FastAPI(
     version="1.0.0",
     lifespan=demarrage,
 )
+
+@app.middleware("http")
+async def vue_selon_le_client(request: Request, call_next):
+    """Sert la version texte aux clients en ligne de commande.
+
+    curl, wget et HTTPie recoivent une page texte de 80 colonnes ; les
+    navigateurs continuent de recevoir le site React. Les prefixes /api,
+    /admin, /pingouin et /docs gardent leur comportement normal, pour que
+    l'API reponde toujours du JSON, meme a curl.
+    """
+    reponse_texte = curl_view.reponse(request)
+    if reponse_texte is not None:
+        return reponse_texte
+    return await call_next(request)
+
 
 app.include_router(api_router)
 
