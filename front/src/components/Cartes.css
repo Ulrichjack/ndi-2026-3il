@@ -1,0 +1,83 @@
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.carte {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carte:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(26, 29, 36, 0.1);
+}
+
+.carte-lien {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.carte-corps {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.carte-meta {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.carte-titre {
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--primaire);
+}
+
+.carte-description {
+  margin: 0;
+  color: var(--texte-leger);
+  font-size: 0.95rem;
+}
+
+.carte-action {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--primaire);
+}
+
+.carte-visuel {
+  height: 170px;
+  background-color: var(--fond);
+  border-bottom: 1px solid var(--bordure);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texte-leger);
+  overflow: hidden;
+}
+
+.carte-visuel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
