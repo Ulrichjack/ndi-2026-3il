@@ -8,14 +8,17 @@ from __future__ import annotations
 
 import os
 import sys
+import traceback
+import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from app import curl_view, data
+from app import curl_view, data, logs
+from app.admin import router as admin_router
 from app.api import router as api_router
 
 BACK_DIR = Path(__file__).resolve().parent
@@ -41,6 +44,7 @@ async def demarrage(app: FastAPI):
     except data.DonneesInvalides as err:
         print(f"\n[ERREUR] Donnees du musee invalides :\n{err}\n", file=sys.stderr)
         raise
+    logs.initialise()
     print(
         f"[OK] {catalogue.musee.nom} : {len(catalogue.salles())} salles, "
         f"{len(catalogue.oeuvres())} oeuvres, {len(catalogue.parcours())} etapes de visite"
@@ -57,6 +61,76 @@ app = FastAPI(
     version="1.0.0",
     lifespan=demarrage,
 )
+
+def _composant(chemin: str) -> str:
+    """Nomme la partie de l'application concernee, pour filtrer les erreurs.
+
+    /api/salles/pizza -> api.salles    /visite -> site.visite
+    """
+    morceaux = [m for m in chemin.strip("/").split("/") if m][:2]
+    if not morceaux:
+        return "site.accueil"
+    if morceaux[0] == "api":
+        return "api." + (morceaux[1] if len(morceaux) > 1 else "racine")
+    return "site." + morceaux[0]
+
+
+@app.middleware("http")
+async def journalise(request: Request, call_next):
+    """Donne un identifiant a chaque requete et enregistre ce qui echoue.
+
+    L'identifiant part dans l'en-tete X-Request-ID de la reponse et se
+    retrouve tel quel dans /admin/logs : en partant d'une erreur vue par un
+    utilisateur, on remonte a la trace complete en une recherche.
+    """
+    request_id = uuid.uuid4().hex[:12]
+    request.state.request_id = request_id
+    chemin = request.url.path
+
+    try:
+        reponse = await call_next(request)
+    except Exception as erreur:  # noqa: BLE001 - on journalise puis on repond proprement
+        logs.enregistre(
+            message=f"{type(erreur).__name__}: {erreur}",
+            niveau="erreur",
+            source="back",
+            composant=_composant(chemin),
+            route=chemin,
+            methode=request.method,
+            statut=500,
+            trace="".join(traceback.format_exception(erreur)),
+            user_agent=request.headers.get("user-agent"),
+            request_id=request_id,
+        )
+        return JSONResponse(
+            status_code=500,
+            content={
+                "detail": "Erreur interne du serveur.",
+                "request_id": request_id,
+                "aide": "Communiquez cet identifiant : il permet de retrouver "
+                        "la trace complete dans /admin/logs.",
+            },
+            headers={"X-Request-ID": request_id},
+        )
+
+    # Les erreurs geres (404, 422...) ne levent pas d'exception : on les
+    # reconnait a leur code de statut.
+    if reponse.status_code >= 400:
+        logs.enregistre(
+            message=f"HTTP {reponse.status_code} sur {chemin}",
+            niveau="erreur" if reponse.status_code >= 500 else "alerte",
+            source="back",
+            composant=_composant(chemin),
+            route=chemin,
+            methode=request.method,
+            statut=reponse.status_code,
+            user_agent=request.headers.get("user-agent"),
+            request_id=request_id,
+        )
+
+    reponse.headers["X-Request-ID"] = request_id
+    return reponse
+
 
 @app.middleware("http")
 async def repond_aux_requetes_head(request: Request, call_next):
@@ -92,6 +166,7 @@ async def vue_selon_le_client(request: Request, call_next):
 
 
 app.include_router(api_router)
+app.include_router(admin_router)
 
 if PINGOUIN_DIR.is_dir():
     @app.api_route("/pingouin", methods=["GET", "HEAD"], include_in_schema=False)
