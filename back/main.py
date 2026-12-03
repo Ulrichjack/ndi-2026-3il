@@ -59,6 +59,24 @@ app = FastAPI(
 )
 
 @app.middleware("http")
+async def repond_aux_requetes_head(request: Request, call_next):
+    """Traite une requete HEAD comme un GET.
+
+    FastAPI, contrairement a Starlette dont il derive, n'ajoute pas HEAD aux
+    routes declarees en GET. Or les superviseurs (UptimeRobot), les health
+    checkers et les robots d'indexation interrogent en HEAD : sans cela ils
+    recoivent un 405 et concluent que le site est hors ligne alors qu'il
+    repond parfaitement aux vrais visiteurs.
+
+    Enregistre apres le middleware de vue, donc execute avant lui : la
+    conversion a lieu en amont de tout le reste.
+    """
+    if request.method == "HEAD":
+        request.scope["method"] = "GET"
+    return await call_next(request)
+
+
+@app.middleware("http")
 async def vue_selon_le_client(request: Request, call_next):
     """Sert la version texte aux clients en ligne de commande.
 

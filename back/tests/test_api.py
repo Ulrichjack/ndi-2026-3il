@@ -131,3 +131,23 @@ def test_la_doc_interactive_est_en_ligne(client):
     """/docs sert a l'equipe et se montre bien au jury."""
     assert client.get("/docs").status_code == 200
     assert client.get("/openapi.json").status_code == 200
+
+
+# --- Supervision ------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "chemin",
+    ["/api/salles", "/api/oeuvres", "/api/musee", "/api/parcours"],
+)
+def test_les_routes_repondent_aussi_en_head(client, chemin):
+    """UptimeRobot et les health checkers interrogent en HEAD.
+
+    FastAPI n'ajoute pas HEAD aux routes GET : sans correctif ils recoivent
+    un 405 et declarent le site hors ligne alors qu'il fonctionne.
+    """
+    assert client.head(chemin).status_code == 200
+
+
+def test_head_sur_une_route_inconnue_reste_une_404(client):
+    assert client.head("/api/nawak").status_code == 404
