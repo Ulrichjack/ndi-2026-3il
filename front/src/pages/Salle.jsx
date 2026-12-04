@@ -1,12 +1,51 @@
+import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { LithaLoader } from 'litha-coffee-loader-spectres';
 import { getSalle } from '../lib/api';
+import { IconeSalle } from '../lib/icones.js';
 import useRessource from '../lib/useRessource';
 import CarteOeuvre from '../components/CarteOeuvre';
 
 export default function Salle() {
   const { id } = useParams();
   const { donnees: salle, erreur } = useRessource(getSalle, id);
+  const loaderRef = useRef(null);
+  const debutRef = useRef(0);
+
+  useEffect(() => {
+    if (import.meta.env.VITEST || import.meta.env.MODE === 'test') return undefined;
+
+    const loader = new LithaLoader({
+      message: 'Préparation de la salle…',
+      sousMessage: 'Litha Espresso · Collection 2006–2046',
+      duree: 1800,
+    });
+    loaderRef.current = loader;
+    debutRef.current = Date.now();
+    loader.show();
+
+    return () => {
+      loader.hide();
+      loaderRef.current = null;
+    };
+  }, [id]);
+
+  useEffect(() => {
+    const loader = loaderRef.current;
+    if (!loader) return undefined;
+    if (!erreur && (!salle || salle.id !== id)) return undefined;
+
+    const ecoule = Date.now() - debutRef.current;
+    const reste = Math.max(0, 1400 - ecoule);
+    const timer = setTimeout(() => {
+      loader.hide();
+      if (loaderRef.current === loader) loaderRef.current = null;
+    }, reste);
+
+    return () => clearTimeout(timer);
+  }, [id, salle, erreur]);
+
   const oeuvres = salle?.oeuvres ?? [];
 
   if (erreur) {
@@ -47,14 +86,14 @@ export default function Salle() {
         style={{
           backgroundColor: 'var(--surface)',
           border: '1px solid var(--bordure)',
-          borderLeft: `8px solid ${salle.couleur || 'var(--primaire)'}`,
+          borderLeft: `8px solid ${salle.couleur || 'var(--laiton)'}`,
           borderRadius: 'var(--rayon)',
           padding: '1.75rem',
           boxShadow: 'var(--ombre)',
         }}
       >
-        <div style={{ fontSize: '2.25rem', lineHeight: 1, marginBottom: '0.5rem' }} aria-hidden="true">
-          {salle.emoji || '🏛️'}
+        <div style={{ color: salle.couleur || 'var(--laiton)', marginBottom: '0.5rem' }}>
+          <IconeSalle salle={salle} size={36} strokeWidth={1.5} />
         </div>
         <h1 id="titre-salle" style={{ marginBottom: '0.5rem' }}>
           {salle.nom}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démo — Litha Coffee Loader</title>
+  <link rel="stylesheet" href="../src/style.css" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #0E1420;
+      color: #EDE4D3;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .carte-demo {
+      width: 100%;
+      max-width: 520px;
+      background: #161E2E;
+      border: 1px solid #252E40;
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-family: Georgia, serif;
+      color: #C9A227;
+    }
+    p {
+      color: #9AA4B5;
+      margin-top: 0;
+    }
+    .grille {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    label {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    input, select {
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #252E40;
+      background: #0E1420;
+      color: #EDE4D3;
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    button {
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      border: 1.5px solid #C9A227;
+      background: #C9A227;
+      color: #0E1420;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button.secondaire {
+      background: transparent;
+      color: #C9A227;
+    }
+  </style>
+</head>
+<body>
+  <main class="carte-demo">
+    <h1>Litha Coffee Loading</h1>
+    <p>Composant JavaScript pur &amp; accessible — personnalisez et lancez une extraction.</p>
+
+    <div class="grille">
+      <label>
+        Message pendant l'extraction
+        <input id="msg" type="text" value="Votre café coule…" />
+      </label>
+      <label>
+        Boisson / couleur du café
+        <select id="cafe">
+          <option value="#4B2E1F">Espresso intense (#4B2E1F)</option>
+          <option value="#6F4E37">Allongé velouté (#6F4E37)</option>
+          <option value="#9C6B3F">Latte caramel (#9C6B3F)</option>
+          <option value="#4E7A6B">Matcha futuriste (#4E7A6B)</option>
+        </select>
+      </label>
+      <label>
+        Thème de la modale
+        <select id="theme">
+          <option value="sombre">Sombre (Chronos)</option>
+          <option value="clair">Clair (Papier)</option>
+        </select>
+      </label>
+      <label>
+        Durée (ms)
+        <input id="duree" type="number" value="3000" min="800" step="200" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="btn-pendant" type="button">Lancer via pendant(promesse)</button>
+      <button id="btn-manuel" type="button" class="secondaire">Tester progression manuelle</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import { LithaLoader } from '../src/index.js';
+
+    const creerLoader = () =>
+      new LithaLoader({
+        message: document.getElementById('msg').value,
+        couleurCafe: document.getElementById('cafe').value,
+        theme: document.getElementById('theme').value,
+        duree: Number(document.getElementById('duree').value) || 3000,
+      });
+
+    document.getElementById('btn-pendant').addEventListener('click', async () => {
+      const loader = creerLoader();
+      const duree = Number(document.getElementById('duree').value) || 3000;
+      await loader.pendant(new Promise((r) => setTimeout(r, duree)));
+    });
+
+    document.getElementById('btn-manuel').addEventListener('click', async () => {
+      const loader = creerLoader();
+      loader.show();
+      for (const pct of [15, 40, 70, 95]) {
+        loader.setProgress(pct);
+        loader.setMessage(`Extraction à ${pct} %…`);
+        await new Promise((r) => setTimeout(r, 550));
+      }
+      await loader.hide();
+    });
+  </script>
+</body>
+</html>

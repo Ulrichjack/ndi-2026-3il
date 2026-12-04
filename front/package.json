@@ -12,6 +12,7 @@
     "test:couverture": "vitest run --coverage"
   },
   "dependencies": {
+    "litha-coffee-loader-spectres": "^1.0.0",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
