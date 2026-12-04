@@ -39,19 +39,38 @@ Une seule source de données (`back/data/musee.json`), trois sorties : HTML, JSO
 
 ## 2. Défi « curl-moi ça »
 
-URL — https://chronos-2046.onrender.com
+> **Mode de restitution officiel** : l'adresse de la racine, **trois
+> commandes** dans l'ordre souhaité, le nom de l'équipe et une adresse de
+> contact. **Pas de vidéo, pas de dossier.**
 
-**Commande de test (celle du jury)**
-```bash
-curl -sL --max-time 10 https://chronos-2046.onrender.com
+**Adresse de la racine**
+```
+https://chronos-2046.onrender.com
 ```
 
-**Autres pages**
+**Les trois commandes, dans cet ordre** — elles couvrent les trois paliers notés
+
+```bash
+# 1. L'accueil (palier éliminatoire)
+curl -sL --max-time 10 https://chronos-2046.onrender.com
+
+# 2. Le parcours : la visite guidée, 12 étapes de 2010 à 2045
+curl -sL --max-time 10 https://chronos-2046.onrender.com/visite
+
+# 3. L'interaction : voter, puis voir le classement mis à jour
+curl -d oeuvre=fusion-2034 https://chronos-2046.onrender.com/vote
+```
+
+**Équipe** : Les Spectres d'Hadès — 3iL Ingénieurs
+**Contact** : _à compléter — une adresse où joindre l'équipe pour le lot_
+
+**Autres pages, si le jury veut aller plus loin**
 ```bash
 curl -sL https://chronos-2046.onrender.com/salles/hasards
 curl -sL https://chronos-2046.onrender.com/oeuvres/graphene-2010
-curl -sL https://chronos-2046.onrender.com/visite
 curl -sL https://chronos-2046.onrender.com/aleatoire
+curl -sL https://chronos-2046.onrender.com/votes
+curl -sL "https://chronos-2046.onrender.com/?couleur=0"   # sans couleurs ANSI
 ```
 
 **Explication (à copier)**
@@ -142,8 +161,21 @@ curl -i https://chronos-2046.onrender.com/api/demo/erreur
 
 ## 4. Défi « Développez façon TPS »
 
+> **Mode de restitution officiel : aucun livrable à déposer.**
+> « C'est votre repository qui est le livrable, évalué en continu par
+> notre chaîne CI. » Le score est **figé sur le dernier scan de la nuit**.
+> ⚠️ **Quality Gate rouge à la fin = malus.** Ne pas pousser de code non
+> testé juste avant 5h30.
+
 Dépôt — https://github.com/Ulrichjack/ndi-2026-3il
-Classement — _à relever sur haingue.github.io/nuitdelinfo2026_
+Classement — leaderboard de la page du défi, mis à jour toutes les 15 min
+
+**Ce qu'il reste à brancher** (sans cela, l'équipe n'apparaît pas au classement) :
+
+- [ ] Le fichier d'appel du workflow Toyota (3 lignes, strictement conforme)
+- [ ] L'empreinte d'identité obtenue à l'inscription, dans ce fichier
+- [ ] Un projet SonarCloud et son token dans le secret `SONAR_TOKEN`
+- [ ] La branche `main` protégée, merge bloqué si le Quality Gate est rouge
 
 **Ce qui est en place (à copier)**
 
@@ -185,7 +217,11 @@ nuit.
 
 ## 5. Défi « Le pingouin prend la page ! »
 
-URL — [Salle des jeux Chronos 2046](https://chronos-2046.onrender.com/pingouin/)
+> ⚠️ La fiche exige un jeu **sur la page du défi principal**, c'est-à-dire
+> les pages du musée. Voir `docs/retours-pingouin.md`.
+
+URL — [Chronos 2046](https://chronos-2046.onrender.com/) · version plein
+écran : [Salle des jeux](https://chronos-2046.onrender.com/pingouin/)
 
 1. Après la fermeture de Chronos 2046, Pingu traverse trois salles pour retrouver neuf cartels et rejoindre la sortie.
 2. Les flèches ou ZQSD permettent de se déplacer, Haut ou Espace de sauter, et trois boutons permettent de jouer au toucher.
@@ -197,7 +233,11 @@ URL — [Salle des jeux Chronos 2046](https://chronos-2046.onrender.com/pingouin
 
 ## 6. Défi « Litha Coffee Loading »
 
-> 🚧 À compléter par Stéphane.
+> 🚧 Plan complet et squelette de code dans `docs/litha-loader.md`.
+
+**Lien du paquet npm** — _à compléter après `npm publish`_
+**Page de démonstration** — _à compléter_
+**Où il apparaît dans le musée** — au chargement des données (`lib/api.js`)
 
 ---
 

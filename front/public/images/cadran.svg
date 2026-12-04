@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none"
+     stroke="#8A6F1E" stroke-width="1.2" aria-hidden="true">
+  <circle cx="200" cy="200" r="192" opacity=".55"/>
+  <circle cx="200" cy="200" r="168" opacity=".35"/>
+  <circle cx="200" cy="200" r="124" opacity=".25"/>
+  <circle cx="200" cy="200" r="78"  opacity=".18"/>
+  <g opacity=".7">
+    <path d="M200 8 v26"/><path d="M200 366 v26"/>
+    <path d="M8 200 h26"/><path d="M366 200 h26"/>
+    <path d="M296 32 l-13 22"/><path d="M104 368 l13-22"/>
+    <path d="M368 296 l-22-13"/><path d="M32 104 l22 13"/>
+    <path d="M104 32 l13 22"/><path d="M296 368 l-13-22"/>
+    <path d="M32 296 l22-13"/><path d="M368 104 l-22 13"/>
+  </g>
+  <g opacity=".45" stroke-width=".8">
+    <path d="M200 20 v14"/><path d="M200 366 v14"/>
+    <path d="M254 27 l-7 13"/><path d="M146 373 l7-13"/>
+    <path d="M373 254 l-13-7"/><path d="M27 146 l13 7"/>
+  </g>
+  <path d="M200 200 L200 84" stroke-width="2.4"/>
+  <path d="M200 200 L278 242" stroke-width="2.4"/>
+  <circle cx="200" cy="200" r="6" fill="#8A6F1E" stroke="none"/>
+</svg>
