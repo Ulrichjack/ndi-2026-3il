@@ -87,13 +87,17 @@ export default function Accueil() {
           <button
             ref={boutonJeu}
             type="button"
-            className="bouton bouton-secondaire"
+            className={jeuActif ? 'bouton bouton-secondaire' : 'bouton bouton-primaire bouton-jeu'}
             aria-controls="accueil-terrain"
             disabled={chargementJeu}
             onClick={basculerJeu}
           >
-            <Gamepad2 size={18} aria-hidden="true" />
-            {jeuActif ? 'Quitter le jeu' : chargementJeu ? 'Réveil de Pingu…' : 'Réveiller Pingu'}
+            <Gamepad2 size={20} aria-hidden="true" />
+            {jeuActif
+              ? 'Quitter le jeu'
+              : chargementJeu
+                ? 'Réveil de Pingu…'
+                : 'Réveiller Pingu — jouer dans la page'}
           </button>
         )}
       </div>
@@ -257,8 +261,25 @@ export default function Accueil() {
               </li>
               <li>
                 <Gamepad2 size={26} aria-hidden="true" />
-                <h3><a href="/pingouin/">La Salle des jeux</a></h3>
-                <p>Pingu traverse le musée en sautant sur ses cartels.</p>
+                <h3>La Salle des jeux</h3>
+                <p>
+                  Pingu se sert des éléments de cette page comme plateformes :
+                  le titre, les paragraphes, la liste des œuvres.
+                </p>
+                <button
+                  type="button"
+                  className="bouton bouton-secondaire accueil-chemin-bouton"
+                  disabled={chargementJeu}
+                  onClick={() => {
+                    basculerJeu()
+                    accueil.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }}
+                >
+                  Jouer dans cette page
+                </button>
+                <a className="accueil-chemin-lien" href="/pingouin/">
+                  ou en plein écran
+                </a>
               </li>
               <li>
                 <Terminal size={26} aria-hidden="true" />
