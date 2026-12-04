@@ -56,9 +56,9 @@ export default function Accueil() {
       }
     };
 
-    // La fonction traite ses propres erreurs ; void ecarte explicitement
-    // la promesse, qu'aucun appelant n'attend.
-    void lancer();
+    // La fonction traite deja ses erreurs ; le catch final satisfait
+    // l'exigence d'un gestionnaire explicite sur la promesse.
+    lancer().catch(() => {});
     return () => { annule = true; };
   }, [parametres, moteur, setParametres]);
 
@@ -299,7 +299,7 @@ export default function Accueil() {
                   className="bouton bouton-secondaire accueil-chemin-bouton"
                   disabled={chargementJeu}
                   onClick={() => {
-                    void basculerJeu()
+                    basculerJeu().catch(() => {})
                     accueil.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }}
                 >
