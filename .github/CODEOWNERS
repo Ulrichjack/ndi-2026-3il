@@ -1,0 +1,22 @@
+# Proprietaires de fichiers.
+#
+# GitHub demande automatiquement la relecture de la personne indiquee
+# des qu'une pull request touche le fichier correspondant. Cela ne bloque
+# pas la fusion : c'est une notification, pas une barriere.
+#
+# Pour que cela fonctionne, la personne doit etre collaboratrice du depot
+# (Settings > Collaborators sur GitHub).
+
+# Le contenu du musee appartient a Blaise : personne ne le modifie sans
+# qu'il soit prevenu.
+/back/data/musee.json   @blaussa
+/docs/design.md         @blaussa
+
+# Le jeu du pingouin
+/pingouin/              @blaussa
+
+# Le back, le deploiement et l'integration continue
+/back/                  @Ulrichjack
+/Dockerfile             @Ulrichjack
+/render.yaml            @Ulrichjack
+/.github/               @Ulrichjack
