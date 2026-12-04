@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import main
-from app import data, logs
+from app import data, logs, votes
 
 # Un musee minimal mais valide, point de depart des tests de validation.
 # La salle "vide" existe sans contenir d'oeuvre : ce cas doit renvoyer une
@@ -90,13 +90,14 @@ def catalogue(client):
 
 
 @pytest.fixture(autouse=True)
-def _base_de_logs_isolee(tmp_path_factory):
-    """Chaque test ecrit dans sa propre base.
+def _bases_isolees(tmp_path_factory):
+    """Chaque test ecrit dans ses propres bases.
 
     Sans cela, les tests rempliraient back/data/logs.db et les erreurs
     volontaires des uns fausseraient les comptages des autres.
     """
     logs.initialise(tmp_path_factory.mktemp("logs") / "logs.db")
+    votes.initialise(tmp_path_factory.mktemp("votes") / "votes.db")
     yield
 
 

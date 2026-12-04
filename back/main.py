@@ -6,18 +6,25 @@ Un seul serveur sert tout : l'API JSON sous /api, le jeu du pingouin sous
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 import traceback
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import parse_qs
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import (
+    FileResponse,
+    JSONResponse,
+    PlainTextResponse,
+    RedirectResponse,
+)
 from fastapi.staticfiles import StaticFiles
 
-from app import curl_view, data, logs
+from app import curl_view, data, logs, votes
 from app.admin import router as admin_router
 from app.api import router as api_router
 
@@ -45,6 +52,7 @@ async def demarrage(app: FastAPI):
         print(f"\n[ERREUR] Donnees du musee invalides :\n{err}\n", file=sys.stderr)
         raise
     logs.initialise()
+    votes.initialise()
     print(
         f"[OK] {catalogue.musee.nom} : {len(catalogue.salles())} salles, "
         f"{len(catalogue.oeuvres())} oeuvres, {len(catalogue.parcours())} etapes de visite"
@@ -210,6 +218,78 @@ async def entetes_de_securite(request: Request, call_next):
     for nom, valeur in EN_TETES_SECURITE.items():
         reponse.headers.setdefault(nom, valeur)
     return reponse
+
+
+def _adresse(request: Request) -> str | None:
+    """Adresse du visiteur, meme derriere le proxy de l'hebergeur."""
+    transmise = request.headers.get("x-forwarded-for")
+    if transmise:
+        return transmise.split(",")[0].strip()
+    return request.client.host if request.client else None
+
+
+@app.post("/vote", include_in_schema=False)
+async def enregistre_un_vote(request: Request):
+    """Seule action du musee qui modifie l'etat.
+
+    Accepte un formulaire (curl -d "oeuvre=...") comme du JSON (le front).
+    Repond en texte a un client terminal, en JSON a un navigateur : la
+    meme action, servie dans les deux langages.
+    """
+    brut = (await request.body()).decode("utf-8", errors="replace")
+    type_contenu = request.headers.get("content-type", "")
+
+    identifiant = ""
+    if "application/json" in type_contenu:
+        try:
+            identifiant = str(json.loads(brut or "{}").get("oeuvre", ""))
+        except json.JSONDecodeError:
+            identifiant = ""
+    else:
+        champs = parse_qs(brut)
+        identifiant = (champs.get("oeuvre") or champs.get("id") or [""])[0]
+    identifiant = identifiant.strip()
+
+    cat = data.catalogue()
+    oeuvre = cat.oeuvre(identifiant)
+    en_texte = curl_view.veut_du_texte(request)
+
+    if oeuvre is None:
+        exemple = cat.parcours()[0].id
+        if en_texte:
+            lignes = curl_view.page_introuvable_vote(cat, identifiant, str(request.base_url).rstrip("/"))
+            return PlainTextResponse(
+                curl_view.rendu(lignes),
+                status_code=404,
+                media_type="text/plain; charset=utf-8",
+            )
+        raise HTTPException(
+            status_code=404,
+            detail=f"Oeuvre inconnue : '{identifiant}'. Exemple : oeuvre={exemple}",
+        )
+
+    accepte, message = votes.vote(oeuvre.id, _adresse(request))
+
+    if en_texte:
+        lignes = curl_view.page_vote_enregistre(
+            cat, oeuvre, str(request.base_url).rstrip("/"), accepte, message
+        )
+        return PlainTextResponse(
+            curl_view.rendu(lignes),
+            status_code=201 if accepte else 200,
+            media_type="text/plain; charset=utf-8",
+        )
+
+    return JSONResponse(
+        status_code=201 if accepte else 200,
+        content={
+            "accepte": accepte,
+            "message": message,
+            "oeuvre": oeuvre.id,
+            "voix": votes.voix(oeuvre.id),
+            "classement": votes.classement(10),
+        },
+    )
 
 
 @app.get("/robots.txt", include_in_schema=False)

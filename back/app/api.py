@@ -9,7 +9,7 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
-from . import logs
+from . import logs, votes
 from .data import Musee, Oeuvre, Salle, catalogue
 
 router = APIRouter(prefix="/api", tags=["musee"])
@@ -158,3 +158,22 @@ def declenche_une_erreur() -> dict[str, str]:
         "Erreur de demonstration declenchee depuis /api/demo/erreur : "
         "elle doit apparaitre dans /admin/logs avec le meme identifiant."
     )
+
+
+@router.get("/votes", summary="Le choix des visiteurs")
+def lire_votes() -> dict[str, object]:
+    """Classement des oeuvres les plus choisies par les visiteurs.
+
+    Alimente la page du site comme la version terminal : une seule source.
+    """
+    cat = catalogue()
+    palmares = []
+    for entree in votes.classement(20):
+        oeuvre = cat.oeuvre(str(entree["oeuvre"]))
+        if oeuvre is not None:
+            palmares.append(
+                {"oeuvre": oeuvre.id, "titre": oeuvre.titre,
+                 "annee": oeuvre.annee, "salle": oeuvre.salle,
+                 "voix": int(entree["voix"])}
+            )
+    return {"total": votes.total(), "classement": palmares}
