@@ -1,12 +1,43 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { LithaLoader } from 'litha-coffee-loader-spectres';
 import { getSalle } from '../lib/api';
-import useRessource from '../lib/useRessource';
+import { IconeSalle } from '../lib/icones.js';
 import CarteOeuvre from '../components/CarteOeuvre';
 
 export default function Salle() {
   const { id } = useParams();
-  const { donnees: salle, erreur } = useRessource(getSalle, id);
+  const [salle, setSalle] = useState(null);
+  const [erreur, setErreur] = useState(null);
+
+  useEffect(() => {
+    let annule = false;
+    setSalle(null);
+    setErreur(null);
+
+    const loader = new LithaLoader({
+      message: 'Préparation de la salle…',
+      sousMessage: 'Litha Espresso · Collection 2006–2046',
+      duree: 1800,
+      dureeMin: 1100,
+    });
+
+    loader
+      .pendant(getSalle(id))
+      .then((donnees) => {
+        if (!annule) setSalle(donnees);
+      })
+      .catch((err) => {
+        if (!annule) setErreur(err);
+      });
+
+    return () => {
+      annule = true;
+      loader.hide();
+    };
+  }, [id]);
+
   const oeuvres = salle?.oeuvres ?? [];
 
   if (erreur) {
@@ -47,14 +78,14 @@ export default function Salle() {
         style={{
           backgroundColor: 'var(--surface)',
           border: '1px solid var(--bordure)',
-          borderLeft: `8px solid ${salle.couleur || 'var(--primaire)'}`,
+          borderLeft: `8px solid ${salle.couleur || 'var(--laiton)'}`,
           borderRadius: 'var(--rayon)',
           padding: '1.75rem',
           boxShadow: 'var(--ombre)',
         }}
       >
-        <div style={{ fontSize: '2.25rem', lineHeight: 1, marginBottom: '0.5rem' }} aria-hidden="true">
-          {salle.emoji || '🏛️'}
+        <div style={{ color: salle.couleur || 'var(--laiton)', marginBottom: '0.5rem' }}>
+          <IconeSalle salle={salle} size={36} strokeWidth={1.5} />
         </div>
         <h1 id="titre-salle" style={{ marginBottom: '0.5rem' }}>
           {salle.nom}
