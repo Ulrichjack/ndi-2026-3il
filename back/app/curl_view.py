@@ -92,6 +92,19 @@ def _enveloppe(texte: str, retrait: str = "") -> list[str]:
     return [retrait + ligne for ligne in lignes] or [retrait.rstrip()]
 
 
+def _commande(texte: str) -> str:
+    """Une commande a copier-coller, jamais tronquee.
+
+    Une commande coupee ne fonctionne pas quand le jury la copie, et
+    chaque espace d'indentation est une colonne en moins pour l'URL.
+    L'adresse de production est longue (https://chronos-2046.onrender.com)
+    et certains identifiants d'oeuvre font vingt-cinq caracteres : on
+    indente de deux espaces quand la place le permet, sinon pas du tout.
+    """
+    indentation = "  " if largeur(texte) + 2 <= 80 else ""
+    return c(indentation + texte, CYAN)
+
+
 def _regle(caractere: str = "-") -> str:
     return c(caractere * LARGEUR, GRIS)
 
@@ -120,7 +133,7 @@ def _pied(base: str, commandes: list[tuple[str, str]]) -> list[str]:
     lignes = ["", _regle("="), "POUR CONTINUER LA VISITE", ""]
     for description, chemin in commandes:
         lignes += _enveloppe(description, "  ")
-        lignes.append(c(f"    curl -sL {base}{chemin}", CYAN))
+        lignes.append(_commande(f"curl -sL {base}{chemin}"))
         lignes.append("")
     lignes += _enveloppe(
         "Ce musee repond en HTML dans un navigateur et en texte a curl : "
@@ -143,7 +156,7 @@ def _ligne_oeuvre(oeuvre: Oeuvre, base: str) -> list[str]:
     tete = _enveloppe(f"{oeuvre.annee}  {oeuvre.titre}", "  - ")
     lignes = [c(tete[0], OR_VIF)] + tete[1:]
     lignes += _enveloppe(oeuvre.resume, "      ")
-    lignes.append(c(f"      curl -sL {base}/oeuvres/{oeuvre.id}", CYAN))
+    lignes.append(_commande(f"curl -sL {base}/oeuvres/{oeuvre.id}"))
     return lignes
 
 
@@ -156,7 +169,7 @@ def page_accueil(cat: Catalogue, base: str) -> list[str]:
     lignes += _section("Plan du musee")
     for salle in cat.salles():
         lignes += _ligne_salle(salle, len(cat.oeuvres_de_salle(salle.id) or []))
-        lignes.append(c(f"      curl -sL {base}/salles/{salle.id}", CYAN))
+        lignes.append(_commande(f"curl -sL {base}/salles/{salle.id}"))
         lignes.append("")
 
     lignes += _section("Visite guidee")
@@ -166,13 +179,13 @@ def page_accueil(cat: Catalogue, base: str) -> list[str]:
         "  ",
     )
     lignes.append("")
-    lignes.append(f"    curl -sL {base}/visite")
+    lignes.append(_commande(f"curl -sL {base}/visite"))
 
     lignes += _section("Le choix des visiteurs")
     lignes += _bloc_classement(cat, base, limite=3)
     lignes.append("")
     lignes += _enveloppe("Votez depuis votre terminal :", "  ")
-    lignes.append(c(f'    curl -d "oeuvre={cat.parcours()[0].id}" {base}/vote', CYAN))
+    lignes.append(_commande(f"curl -d oeuvre={cat.parcours()[0].id} {base}/vote"))
 
     lignes += _section("En chiffres")
     lignes.append(f"  {len(cat.salles())} salles")
@@ -249,7 +262,7 @@ def page_oeuvre(cat: Catalogue, oeuvre: Oeuvre, base: str) -> list[str]:
         lignes += _section("Dans la meme salle")
         for voisine in voisines:
             lignes.append(f"  {voisine.annee}  {voisine.titre}")
-            lignes.append(f"      curl -sL {base}/oeuvres/{voisine.id}")
+            lignes.append(_commande(f"curl -sL {base}/oeuvres/{voisine.id}"))
 
     lignes += _section("Le choix des visiteurs")
     nombre = votes.voix(oeuvre.id)
@@ -261,7 +274,7 @@ def page_oeuvre(cat: Catalogue, oeuvre: Oeuvre, base: str) -> list[str]:
     )
     lignes.append("")
     lignes += _enveloppe("Votez pour elle :", "  ")
-    lignes.append(c(f'    curl -d "oeuvre={oeuvre.id}" {base}/vote', CYAN))
+    lignes.append(_commande(f"curl -d oeuvre={oeuvre.id} {base}/vote"))
 
     lignes += _pied(base, [
         ("Retour a la salle :", f"/salles/{oeuvre.salle}"),
@@ -290,7 +303,7 @@ def page_visite(cat: Catalogue, base: str) -> list[str]:
             f"salle : {salle.nom if salle else oeuvre.salle}", "      "
         )
         lignes += _enveloppe(oeuvre.resume, "      ")
-        lignes.append(f"      curl -sL {base}/oeuvres/{oeuvre.id}")
+        lignes.append(_commande(f"curl -sL {base}/oeuvres/{oeuvre.id}"))
         lignes.append("")
 
     lignes += _pied(base, [
@@ -346,7 +359,7 @@ def page_votes(cat: Catalogue, base: str) -> list[str]:
     lignes += _section("Voter")
     lignes += _enveloppe("Une seule voix par oeuvre et par visiteur.", "  ")
     lignes.append("")
-    lignes.append(c(f"    curl -d \"oeuvre={cat.parcours()[0].id}\" {base}/vote", CYAN))
+    lignes.append(_commande(f"curl -d oeuvre={cat.parcours()[0].id} {base}/vote"))
 
     lignes += _pied(base, [
         ("Le plan du musee :", "/"),
@@ -394,7 +407,7 @@ def page_introuvable_vote(cat: Catalogue, identifiant: str, base: str) -> list[s
     )
 
     lignes += _section("La commande attendue")
-    lignes.append(c(f'    curl -d "oeuvre={cat.parcours()[0].id}" {base}/vote', CYAN))
+    lignes.append(_commande(f"curl -d oeuvre={cat.parcours()[0].id} {base}/vote"))
 
     lignes += _section("Quelques identifiants valides")
     for oeuvre in cat.parcours()[:6]:

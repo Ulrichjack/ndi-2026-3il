@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -16,6 +18,10 @@ NAVIGATEUR = {
 
 PAGES = ["/", "/visite", "/salles/energie", "/salles/hasards", "/aleatoire",
          "/page-inexistante"]
+
+# Les couleurs sont actives par defaut : on les retire avant de comparer
+# du texte.
+ANSI_TEST = re.compile(r"\x1b\[[0-9;]*m")
 
 
 # --- La contrainte du defi : 80 colonnes ------------------------------------
@@ -172,3 +178,65 @@ def test_les_fichiers_statiques_ne_passent_pas_par_la_vue_texte(client, chemin):
     """
     reponse = client.get(chemin, headers=CURL)
     assert "CHRONOS" not in reponse.text
+
+
+# --- Les commandes affichees doivent etre copiables ------------------------
+
+# Adresse reelle du site : 33 caracteres, contre 17 pour http://testserver.
+# Tester avec testserver masquait une troncature des commandes en production.
+BASE_PRODUCTION = "https://chronos-2046.onrender.com"
+
+
+@pytest.fixture
+def client_production():
+    """Un client qui voit la meme adresse que le jury."""
+    with TestClient(main.app, base_url=BASE_PRODUCTION) as client:
+        yield client
+
+
+def test_les_commandes_des_oeuvres_sont_completes(client_production, catalogue):
+    """Une commande tronquee ne fonctionne pas quand le jury la copie."""
+    texte = ANSI_TEST.sub("", client_production.get("/visite", headers=CURL).text)
+    for oeuvre in catalogue.parcours():
+        attendu = f"curl -sL {BASE_PRODUCTION}/oeuvres/{oeuvre.id}"
+        assert attendu in texte, f"commande tronquee pour {oeuvre.id}"
+
+
+def test_les_commandes_des_salles_sont_completes(client_production, catalogue):
+    texte = ANSI_TEST.sub("", client_production.get("/", headers=CURL).text)
+    for salle in catalogue.salles():
+        attendu = f"curl -sL {BASE_PRODUCTION}/salles/{salle.id}"
+        assert attendu in texte, f"commande tronquee pour {salle.id}"
+
+
+def test_la_commande_de_vote_est_complete(client_production, catalogue):
+    """La plus longue de toutes : elle porte un identifiant et se termine
+    par /vote, donc la troncature se voit immediatement."""
+    for oeuvre in catalogue.oeuvres():
+        texte = ANSI_TEST.sub(
+            "", client_production.get(f"/oeuvres/{oeuvre.id}", headers=CURL).text
+        )
+        attendu = f"curl -d oeuvre={oeuvre.id} {BASE_PRODUCTION}/vote"
+        assert attendu in texte, f"commande de vote tronquee pour {oeuvre.id}"
+
+
+def test_les_commandes_du_pied_sont_completes(client_production, catalogue):
+    texte = ANSI_TEST.sub("", client_production.get("/", headers=CURL).text)
+    for chemin in ("/visite", "/aleatoire", "/votes", "/api/musee"):
+        assert f"curl -sL {BASE_PRODUCTION}{chemin}" in texte, chemin
+
+
+@pytest.mark.parametrize(
+    "chemin",
+    ["/", "/visite", "/votes", "/salles/hasards", "/aleatoire"],
+)
+def test_80_colonnes_tenues_avec_l_adresse_de_production(client_production, chemin):
+    texte = client_production.get(chemin, headers=CURL).text
+    assert max(curl_view.largeur(l) for l in texte.split("\n")) <= 80
+
+
+def test_80_colonnes_sur_chaque_oeuvre_en_production(client_production, catalogue):
+    for oeuvre in catalogue.oeuvres():
+        texte = client_production.get(f"/oeuvres/{oeuvre.id}", headers=CURL).text
+        trop = [l for l in texte.split("\n") if curl_view.largeur(l) > 80]
+        assert not trop, f"{oeuvre.id} : {trop}"
