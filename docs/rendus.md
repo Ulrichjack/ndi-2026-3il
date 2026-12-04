@@ -1,21 +1,223 @@
-# Rendus proposés
+# Rendus — Nuit de l'Info 2026
 
-## Le pingouin prend la page !
+**Équipe Les Spectres d'Hadès · 3iL Ingénieurs**
 
-URL prévue après déploiement de la branche — [Salle des jeux Chronos 2046](https://chronos-2046.onrender.com/pingouin/)
+> ⚠️ Chaque défi a son propre formulaire de rendu sur le site de la Nuit.
+> **Lire la section « Mode de restitution » de chaque fiche : elle prime sur ce fichier.**
+> On dépose le rendu national **en premier**. Un rendu peut être remplacé jusqu'à la limite.
 
-1. À la fermeture de Chronos 2046, Pingu doit ramasser les cartels dispersés et rejoindre la sortie des archives.
-2. On court avec les flèches gauche et droite, on saute avec Haut ou Espace, et trois boutons permettent de jouer au toucher.
-3. Les titres et paragraphes deviennent des plateformes, les éléments d’une liste deviennent des marches et un formulaire devient un mur.
-4. On atterrit sur un bouton pour ouvrir la porte et sur un curseur pour rebondir. Sa valeur règle la puissance du rebond.
-5. Les cartels rapportent des points et la flaque renvoie au départ. La sortie affiche le score, le temps et un bouton Rejouer.
+**Liens communs**
 
-## Musée des réussites de l’Humanité
+- Site : **https://chronos-2046.onrender.com**
+- Dépôt : **https://github.com/Ulrichjack/ndi-2026-3il**
+- Licence : MIT
+
+| Dépôt | Heure | État |
+|---|---|---|
+| v1 — tous les rendus, même incomplets | minuit | ⬜ |
+| Finale | 5h30 | ⬜ |
+
+---
+
+## 1. Défi national — Musée des réussites de l'Humanité
+
+**À déposer en premier.**
 
 URL — [Chronos 2046](https://chronos-2046.onrender.com/)
+Dépôt — https://github.com/Ulrichjack/ndi-2026-3il
 
-1. De retour de 2046, l’équipe ouvre Chronos 2046 pour partager quarante ans de réussites humaines.
-2. Cinq salles explorent l’énergie, la santé, l’espace, le quotidien et les découvertes nées du hasard.
+1. De retour de 2046, l'équipe ouvre Chronos 2046 pour partager quarante ans de réussites humaines.
+2. Cinq salles explorent l'énergie, la santé, l'espace, le quotidien et les découvertes nées du hasard.
 3. Les œuvres associent des avancées historiques et des inventions imaginées pour les prochaines décennies.
 4. La frise, les fiches et la visite guidée proposent plusieurs façons de découvrir les collections.
-5. Le musée s’explore au clavier et sur mobile. La Salle des jeux offre une autre manière de parcourir la galerie.
+5. Le musée s'explore au clavier et sur mobile. La Salle des jeux offre une autre manière de parcourir la galerie.
+
+**Chiffres** : 5 salles · 30 œuvres · 12 étapes de visite · années 2010 à 2045.
+Une seule source de données (`back/data/musee.json`), trois sorties : HTML, JSON, texte.
+
+---
+
+## 2. Défi « curl-moi ça »
+
+URL — https://chronos-2046.onrender.com
+
+**Commande de test (celle du jury)**
+```bash
+curl -sL --max-time 10 https://chronos-2046.onrender.com
+```
+
+**Autres pages**
+```bash
+curl -sL https://chronos-2046.onrender.com/salles/hasards
+curl -sL https://chronos-2046.onrender.com/oeuvres/graphene-2010
+curl -sL https://chronos-2046.onrender.com/visite
+curl -sL https://chronos-2046.onrender.com/aleatoire
+```
+
+**Explication (à copier)**
+
+```
+Le même site répond en HTML à un navigateur et en texte mis en page à
+curl, wget ou HTTPie. Les deux lisent exactement les mêmes données : le
+module d'affichage texte (back/app/curl_view.py) ne contient aucune
+donnée, il appelle le même catalogue validé que l'API JSON. Quand le
+contenu du musée est passé de 15 à 30 œuvres, les deux versions ont
+changé ensemble, sans toucher une ligne de mise en page.
+
+Détection : User-Agent commençant par curl/, Wget ou HTTPie, ou un
+en-tête Accept qui ne demande pas text/html. Le paramètre ?texte=1
+affiche aussi la version texte depuis un navigateur.
+
+Les routes /api gardent volontairement leur comportement : elles
+répondent du JSON même à curl, pour ne casser ni le front, ni l'API,
+ni la supervision.
+
+Mise en page : aucune ligne ne dépasse 80 colonnes. La largeur est
+mesurée en colonnes de terminal et non en caractères, car un emoji
+occupe deux colonnes pour un seul caractère. Mesure réelle : 78
+colonnes maximum sur toutes les pages. Un test automatique vérifie
+cette limite sur chaque salle et chaque œuvre à chaque modification.
+
+Pages : / (plan du musée), /salles/{id}, /oeuvres/{id}, /visite,
+/aleatoire, et une page 404 qui liste les salles existantes. Chaque
+page se termine par les commandes curl pour continuer la visite.
+```
+
+---
+
+## 3. Défi « Un café, deux sucres, trois erreurs dans les logs. »
+
+Console — https://chronos-2046.onrender.com/admin/logs
+
+**Accès de démonstration**
+```
+identifiant : demo
+mot de passe : nuitinfo2026
+```
+
+**Déclencher une erreur de test**
+```bash
+curl -i https://chronos-2046.onrender.com/api/demo/erreur
+```
+
+**Explication (à copier)**
+
+```
+Système d'enregistrement des erreurs du back et du front dans une base
+SQLite : horodatage, niveau, source, composant, route, méthode, statut,
+message, trace et identifiant de requête.
+
+Chaque réponse porte un en-tête X-Request-ID que l'on retrouve
+exactement dans la console : partant d'une erreur vue par un
+utilisateur, l'administrateur retrouve la trace complète en une
+recherche.
+
+La console offre des filtres (niveau, source, composant, période), une
+recherche texte, un résumé des erreurs de la dernière heure par
+composant, le regroupement des erreurs identiques par empreinte, et
+pour chaque type d'erreur une piste de cause.
+
+Trois sources alimentent le journal : les exceptions du serveur avec
+leur trace, les réponses 4xx et 5xx qui ne lèvent pas d'exception, et
+les erreurs du navigateur (erreurs JavaScript, promesses rejetées,
+appels réseau en échec) envoyées sur POST /api/logs.
+
+La page est autonome : aucune ressource externe, aucun traceur. Le
+contenu affiché est échappé, pour qu'un message d'erreur contenant du
+script ne s'exécute pas dans le navigateur de l'administrateur.
+```
+
+**Démonstration à faire devant le jury**
+
+```bash
+# 1. Déclencher une erreur : noter le X-Request-ID renvoyé
+curl -i https://chronos-2046.onrender.com/api/demo/erreur
+
+# 2. Ouvrir la console, se connecter avec demo / nuitinfo2026
+#    puis coller ce X-Request-ID dans le champ Recherche
+#    -> la trace complète, le contexte et la piste de cause s'affichent
+```
+
+---
+
+## 4. Défi « Développez façon TPS »
+
+Dépôt — https://github.com/Ulrichjack/ndi-2026-3il
+Classement — _à relever sur haingue.github.io/nuitdelinfo2026_
+
+**Ce qui est en place (à copier)**
+
+```
+Intégration continue GitHub Actions sur chaque pull request et chaque
+arrivée sur main :
+  - back : pytest avec mesure de couverture
+  - front : npm ci, lint ESLint, puis build
+  - sur main : construction de l'image Docker, démarrage du conteneur
+    et vérification que l'API répond réellement à l'intérieur
+
+68 tests automatiques, 98 % de couverture du back.
+
+Qualité des données : le fichier de contenu du musée est validé au
+démarrage par des modèles Pydantic qui vérifient aussi les liens entre
+les listes (une œuvre renvoyant à une salle inexistante, un identifiant
+dupliqué, une étape de visite fantôme). Un test exécuté sur chaque pull
+request empêche un fichier invalide d'atteindre main. Ce filet a déjà
+servi : un identifiant d'œuvre dupliqué a été intercepté avant d'être
+fusionné, il aurait empêché l'application de démarrer.
+
+Sécurité : image Docker exécutée sous un utilisateur non privilégié,
+dépendances de test séparées des dépendances de production, licence MIT.
+
+Déploiement continu : chaque fusion dans main redéploie le site en
+moins de deux minutes, sans intervention manuelle.
+
+Supervision : surveillance externe toutes les 5 minutes. Elle a détecté
+un vrai défaut en moins d'une heure — les routes de l'API répondaient
+405 aux requêtes HEAD utilisées par les superviseurs — défaut corrigé
+et couvert par des tests.
+
+Travail en équipe : quatre personnes, une branche par tâche, revue de
+chaque pull request avant fusion, commits réguliers tout au long de la
+nuit.
+```
+
+---
+
+## 5. Défi « Le pingouin prend la page ! »
+
+URL — [Salle des jeux Chronos 2046](https://chronos-2046.onrender.com/pingouin/)
+
+1. Après la fermeture de Chronos 2046, Pingu traverse trois salles pour retrouver neuf cartels et rejoindre la sortie.
+2. Les flèches ou ZQSD permettent de se déplacer, Haut ou Espace de sauter, et trois boutons permettent de jouer au toucher.
+3. Les titres et paragraphes deviennent des plateformes, les éléments d'une liste deviennent des marches et un formulaire devient un mur.
+4. On atterrit sur un bouton pour ouvrir la porte et sur un curseur pour rebondir. Sa valeur règle la puissance du rebond.
+5. Les flaques et les faisceaux actifs ramènent à l'entrée de la salle. Le bilan affiche le score, le temps et le record sur l'appareil.
+
+---
+
+## 6. Défi « Litha Coffee Loading »
+
+> 🚧 À compléter par Stéphane.
+
+---
+
+## Avant chaque dépôt — vérifications
+
+```bash
+# 1. Le site répond
+curl -s -o /dev/null -w "%{http_code}\n" https://chronos-2046.onrender.com/api/salles
+
+# 2. La version curl répond dans les temps
+curl -sL --max-time 10 https://chronos-2046.onrender.com | head -5
+
+# 3. Le jeu du pingouin répond
+curl -s -o /dev/null -w "%{http_code}\n" https://chronos-2046.onrender.com/pingouin/
+
+# 4. Les tests passent
+cd back && pytest
+```
+
+> ⚠️ **Gel des déploiements à partir de 5h00.** Chaque push sur `main` provoque
+> une coupure de 20 à 60 secondes pendant que Render bascule. Si le jury teste
+> pendant cette fenêtre, il conclura que le site est hors ligne.
+> Dernier déploiement à 5h, vérification, puis plus aucun push.

@@ -6,9 +6,10 @@ data.py et le serialise en JSON. Aucune logique de donnees ici.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
+from . import logs
 from .data import Musee, Oeuvre, Salle, catalogue
 
 router = APIRouter(prefix="/api", tags=["musee"])
@@ -108,3 +109,52 @@ def lire_oeuvre(id_oeuvre: str) -> Oeuvre:
 def lire_parcours() -> list[Oeuvre]:
     """Les oeuvres de la visite guidee, dans l'ordre voulu par le musee."""
     return catalogue().parcours()
+
+
+# --- Journalisation ---------------------------------------------------------
+
+
+class ErreurFront(BaseModel):
+    """Une erreur remontee par le navigateur."""
+
+    message: str
+    composant: str = "front"
+    niveau: str = "erreur"
+    route: str | None = None
+    trace: str | None = None
+    statut: int | None = None
+
+
+@router.post("/logs", status_code=201, summary="Signaler une erreur du front")
+def signale_erreur(erreur: ErreurFront, request: Request) -> dict[str, object]:
+    """Recoit les erreurs attrapees par le navigateur.
+
+    Le front envoie ici ce qu'il capture : window.onerror, les promesses
+    rejetees et les appels fetch en echec.
+    """
+    request_id = getattr(request.state, "request_id", None)
+    identifiant = logs.enregistre(
+        message=erreur.message,
+        niveau=erreur.niveau,
+        source="front",
+        composant=erreur.composant,
+        route=erreur.route,
+        statut=erreur.statut,
+        trace=erreur.trace,
+        user_agent=request.headers.get("user-agent"),
+        request_id=request_id,
+    )
+    return {"enregistre": identifiant > 0, "id": identifiant, "request_id": request_id}
+
+
+@router.get("/demo/erreur", summary="Declencher une erreur de demonstration")
+def declenche_une_erreur() -> dict[str, str]:
+    """Provoque volontairement une erreur, pour montrer la chaine complete.
+
+    La reponse porte un identifiant de requete que l'on retrouve tel quel
+    dans /admin/logs, avec la trace.
+    """
+    raise RuntimeError(
+        "Erreur de demonstration declenchee depuis /api/demo/erreur : "
+        "elle doit apparaitre dans /admin/logs avec le meme identifiant."
+    )
