@@ -1,22 +1,31 @@
 :root {
-  /* Palette Chronos (docs/style-chronos.md) */
-  --nuit:        #0E1420;
-  --nuit-carte:  #161E2E;
-  --laiton:      #C9A227;
-  --laiton-doux: #8A6F1E;
-  --patine:      #4E7A6B;
-  --ivoire:      #EDE4D3;
-  --ivoire-doux: #8E97A8;
-  --ligne:       #252E40;
+  /* Palette Chronos — galerie claire (docs/style-chronos.md)
+     Les musees en ligne (Louvre, Abu Dhabi) sont clairs : des murs clairs
+     mettent les oeuvres en valeur. Contrastes verifies contre le fond
+     parchemin, ratio indique en commentaire. */
+  --parchemin:    #F7F3EA;  /* fond de page : blanc casse chaud */
+  --cartel:       #FFFFFF;  /* surface des cartes */
+  --encre:        #1B1F27;  /* texte principal       14.9 : 1 */
+  --encre-douce:  #5A6270;  /* texte secondaire       5.5 : 1 */
+  --laiton:       #C9A227;  /* APLATS ET DECOR UNIQUEMENT : 2.2 : 1,
+                               insuffisant pour du texte sur fond clair */
+  --laiton-texte: #6B5512;  /* tout texte accentue    6.5 : 1 */
+  --laiton-doux:  #8A6F1E;  /* bordures               4.3 : 1 */
+  --patine:       #3A5F50;  /* accent secondaire */
+  --ligne:        #E4DED0;  /* separateurs */
+
+  /* Conserves pour la console et les surfaces sombres ponctuelles */
+  --nuit:         #1B1F27;
+  --ivoire:       #F7F3EA;
 
   /* Alias compatibles avec tous les composants */
-  --fond:           var(--nuit);
-  --surface:        var(--nuit-carte);
-  --texte:          var(--ivoire);
-  --texte-leger:    var(--ivoire-doux);
-  --primaire:       var(--laiton);
-  --primaire-clair: #DDB83B;
-  --accent:         var(--laiton);
+  --fond:           var(--parchemin);
+  --surface:        var(--cartel);
+  --texte:          var(--encre);
+  --texte-leger:    var(--encre-douce);
+  --primaire:       var(--laiton-texte);
+  --primaire-clair: #8A6F1E;
+  --accent:         var(--laiton-texte);
   --bordure:        var(--ligne);
 
   /* Typographie locale (0 CDN) */
@@ -33,7 +42,7 @@
   --p6: 4rem;
 
   --rayon: 8px;
-  --ombre: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --ombre: 0 2px 10px rgba(27, 31, 39, 0.06), 0 8px 24px rgba(27, 31, 39, 0.05);
   --largeur-max: 1120px;
 }
 
@@ -57,7 +66,7 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
   line-height: 1.2;
   margin-top: 0;
-  color: var(--ivoire);
+  color: var(--encre);
 }
 
 p {
@@ -70,7 +79,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--laiton);
+  outline: 2px solid var(--laiton-texte);
   outline-offset: 2px;
 }
 
@@ -79,7 +88,7 @@ img {
   left: -9999px;
   top: 0;
   background: var(--laiton);
-  color: var(--nuit);
+  color: var(--encre);
   padding: 0.75rem 1.25rem;
   font-weight: 700;
   z-index: 1000;
@@ -116,17 +125,18 @@ img {
 }
 
 .bouton-primaire {
+  /* Texte encre sur aplat laiton : 6.8 : 1 */
   background-color: var(--laiton);
-  color: var(--nuit);
+  color: var(--encre);
 }
 
 .bouton-primaire:hover {
-  background-color: var(--primaire-clair);
+  background-color: #D9B436;
 }
 
 .bouton-secondaire {
   background-color: transparent;
-  color: var(--laiton);
+  color: var(--laiton-texte);
   border-color: var(--laiton-doux);
 }
 
@@ -144,7 +154,7 @@ img {
   font-family: var(--police-mono);
   font-size: clamp(2.5rem, 7vw, 4.5rem);
   font-weight: 700;
-  color: var(--laiton);
+  color: var(--laiton-texte);
   line-height: 1;
 }
 
@@ -161,14 +171,14 @@ img {
 }
 
 .badge-reel {
-  background-color: rgba(78, 122, 107, 0.25);
-  color: var(--ivoire);
-  border: 1px solid var(--patine);
+  background-color: rgba(58, 95, 80, 0.10);
+  color: var(--patine);
+  border: 1px solid rgba(58, 95, 80, 0.35);
 }
 
 .badge-futur {
-  background-color: rgba(201, 162, 39, 0.16);
-  color: var(--laiton);
+  background-color: rgba(201, 162, 39, 0.14);
+  color: var(--laiton-texte);
   border: 1px solid var(--laiton-doux);
 }
 
