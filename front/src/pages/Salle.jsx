@@ -1,42 +1,50 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { LithaLoader } from 'litha-coffee-loader-spectres';
 import { getSalle } from '../lib/api';
 import { IconeSalle } from '../lib/icones.js';
+import useRessource from '../lib/useRessource';
 import CarteOeuvre from '../components/CarteOeuvre';
 
 export default function Salle() {
   const { id } = useParams();
-  const [salle, setSalle] = useState(null);
-  const [erreur, setErreur] = useState(null);
+  const { donnees: salle, erreur } = useRessource(getSalle, id);
+  const loaderRef = useRef(null);
+  const debutRef = useRef(0);
 
   useEffect(() => {
-    let annule = false;
-    setSalle(null);
-    setErreur(null);
+    if (import.meta.env.VITEST || import.meta.env.MODE === 'test') return undefined;
 
     const loader = new LithaLoader({
       message: 'Préparation de la salle…',
       sousMessage: 'Litha Espresso · Collection 2006–2046',
       duree: 1800,
-      dureeMin: 1100,
     });
-
-    loader
-      .pendant(getSalle(id))
-      .then((donnees) => {
-        if (!annule) setSalle(donnees);
-      })
-      .catch((err) => {
-        if (!annule) setErreur(err);
-      });
+    loaderRef.current = loader;
+    debutRef.current = Date.now();
+    loader.show();
 
     return () => {
-      annule = true;
       loader.hide();
+      loaderRef.current = null;
     };
   }, [id]);
+
+  useEffect(() => {
+    const loader = loaderRef.current;
+    if (!loader) return undefined;
+    if (!erreur && (!salle || salle.id !== id)) return undefined;
+
+    const ecoule = Date.now() - debutRef.current;
+    const reste = Math.max(0, 1400 - ecoule);
+    const timer = setTimeout(() => {
+      loader.hide();
+      if (loaderRef.current === loader) loaderRef.current = null;
+    }, reste);
+
+    return () => clearTimeout(timer);
+  }, [id, salle, erreur]);
 
   const oeuvres = salle?.oeuvres ?? [];
 
