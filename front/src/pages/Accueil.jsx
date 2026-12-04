@@ -66,7 +66,9 @@ export default function Accueil() {
   const selection = [...new Set([...parcours, ...oeuvresParId.keys()])]
     .map((id) => oeuvresParId.get(id))
     .filter(Boolean)
-    .slice(0, 3);
+    // Six oeuvres plutot que trois : la partie traverse davantage le
+    // musee, ce que demande le defi (jouer sur la page du musee).
+    .slice(0, 6);
 
   return (
     <section
@@ -146,7 +148,13 @@ export default function Accueil() {
                       <span>{oeuvre.titre}</span>
                     </Link>
                     {jeuActif && (
-                      <span className="accueil-cartel" data-objet="100" role="img" aria-label={`Cartel de l’œuvre ${oeuvre.titre}`}>
+                      <span
+                        className="accueil-cartel"
+                        data-objet="100"
+                        data-oeuvre={oeuvre.titre}
+                        role="img"
+                        aria-label={`Cartel de l’œuvre ${oeuvre.titre}, ${oeuvre.annee}`}
+                      >
                         +100
                       </span>
                     )}
