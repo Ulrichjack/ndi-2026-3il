@@ -227,15 +227,52 @@ URL du jeu sur l’accueil — [Chronos 2046](https://chronos-2046.onrender.com/
 
 ---
 
-## 6. Défi « Litha Coffee Loading » — non déposé
+## 6. Défi « Litha Coffee Loading »
 
-> ❌ **Abandonné faute de temps.** Les exigences (paquet publié sur npm,
-> documentation, page de démonstration en ligne, composant sans
-> framework) n'étaient pas atteignables dans le temps restant.
->
-> Mieux vaut quatre rendus solides qu'un cinquième incomplet.
-> Le plan complet reste dans `docs/litha-loader.md` si quelqu'un veut
-> le reprendre après la nuit.
+**Paquet npm**
+```
+https://www.npmjs.com/package/litha-coffee-loader-spectres
+npm install litha-coffee-loader-spectres
+```
+
+**Page de démonstration en ligne**
+```
+https://chronos-2046.onrender.com/litha/
+```
+
+**Où il apparaît dans le musée**
+```
+À l'ouverture d'une salle : https://chronos-2046.onrender.com/salles/energie
+Le code source du paquet est aussi lisible sur
+https://chronos-2046.onrender.com/litha/paquet/index.js
+```
+
+**Explication (à copier)**
+
+```
+Loader modal qui affiche une machine à café Litha Espresso remplissant
+progressivement un verre, dessinée en SVG et animée en CSS. Composant
+JavaScript autonome, sans aucune dépendance ni framework, publié sur npm.
+
+    npm install litha-coffee-loader-spectres
+
+    import { LithaLoader } from 'litha-coffee-loader-spectres'
+    import 'litha-coffee-loader-spectres/style.css'
+
+    const loader = new LithaLoader({ message: 'Préparation de la salle…' })
+    loader.show()
+    loader.hide()
+
+Personnalisable : message, sous-message, couleurs et durée. Gère un
+chargement de durée indéterminée comme une progression réelle.
+
+Accessibilité : la modale repose sur l'élément dialog natif, le texte de
+chargement est annoncé aux lecteurs d'écran, et le réglage système
+prefers-reduced-motion arrête les animations.
+
+Dans le musée, le loader s'affiche à l'ouverture d'une salle, le temps que
+les œuvres de la collection arrivent.
+```
 
 ---
 
