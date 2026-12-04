@@ -333,7 +333,11 @@
     reste += delta;
 
     // Un pas fixe stabilise les collisions même si l’écran rafraîchit irrégulièrement.
-    while (reste >= pas && etat === 'en-cours') {
+    // La borne évite la spirale de la mort : si une image tarde, on rattrape
+    // au plus quelques pas au lieu de bloquer la boucle de rendu.
+    let pasRestants = 8;
+    while (reste >= pas && etat === 'en-cours' && pasRestants > 0) {
+      pasRestants -= 1;
       reste -= pas;
       avancer();
     }

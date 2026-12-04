@@ -100,7 +100,9 @@ export default function Frise() {
       }
     }
 
-    chargerMusee()
+    // La fonction traite ses propres erreurs ; le catch final evite
+    // une promesse rejetee sans gestionnaire si l'appel est interrompu.
+    chargerMusee().catch(() => {})
     return () => controller.abort()
   }, [])
 
