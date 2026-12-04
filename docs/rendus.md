@@ -106,6 +106,13 @@ page se termine par les commandes curl pour continuer la visite.
 
 ## 3. Défi « Un café, deux sucres, trois erreurs dans les logs. »
 
+> **Mode de restitution officiel** : le lien du dépôt **avec une
+> documentation** expliquant l'installation, la configuration et la
+> consultation ; les **chemins de fichiers et de lignes** concernés et leur
+> rôle ; un lien **avec login et mot de passe** pour la démonstration.
+
+Dépôt — https://github.com/Ulrichjack/ndi-2026-3il
+**Documentation** — https://github.com/Ulrichjack/ndi-2026-3il/blob/main/docs/logs.md
 Console — https://chronos-2046.onrender.com/admin/logs
 
 **Accès de démonstration**
