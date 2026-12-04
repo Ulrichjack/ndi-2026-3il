@@ -54,10 +54,49 @@
 
 body {
   margin: 0;
-  background-color: var(--fond);
   color: var(--texte);
   font-family: var(--police-corps);
   line-height: 1.65;
+
+  /* Le parchemin seul serait plat. Trois couches tres discretes lui
+     donnent de la matiere sans distraire : une lumiere doree en haut,
+     une seconde plus froide en bas, et le fond uni par-dessous. */
+  background-color: var(--parchemin);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 162, 39, .14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(58, 95, 80, .07), transparent 70%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Cadran d'astrolabe en filigrane : une texture, pas un dessin.
+   Il tourne en quatre minutes, soit un mouvement a peine perceptible,
+   comme une aiguille des heures. */
+body::before {
+  content: "";
+  position: fixed;
+  top: -14vmin;
+  right: -16vmin;
+  width: min(58vmin, 30rem);
+  height: min(58vmin, 30rem);
+  background: url('/images/cadran.svg') center / contain no-repeat;
+  opacity: .08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before { animation: chronos-tourne 240s linear infinite; }
+}
+
+@keyframes chronos-tourne {
+  to { transform: rotate(360deg); }
+}
+
+/* Le contenu passe devant le filigrane. */
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 h1, h2, h3 {

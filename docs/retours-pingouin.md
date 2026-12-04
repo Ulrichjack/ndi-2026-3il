@@ -1,124 +1,126 @@
-# Retours sur le jeu du pingouin
+# Pingouin — ce qu'il reste à faire
 
-> Relecture d'Ulrich, nuit du 3 au 4 décembre.
-> Rien n'a été modifié dans `pingouin/` : ce sont des remarques, tu décides.
+> Mise à jour après lecture de la fiche officielle KPS.
+> **La question est tranchée : il faut déplacer le jeu.**
 
-## D'abord : c'est du très bon travail
+## D'abord : ton travail est bon
 
-Techniquement, c'est le morceau le plus abouti du projet après l'API. Les
-points qui le rendent solide :
+Le HTML sert réellement de niveau (un `<h2>` est une plateforme, un
+`<form>` un mur, un `<ul>` des marches, un `<input type="range">` règle le
+rebond). L'accessibilité est au-dessus de la moyenne (`aria-pressed`,
+`aria-controls`, `role="list"`, zones tactiles 44 px,
+`prefers-reduced-motion`). Le moteur est découplé du contenu grâce au
+contrat `data-*` de `INTEGRATION.md`. Aucune dépendance externe, et le jeu
+passe la politique de sécurité du site sans modification.
 
-**Le HTML devient réellement le niveau.** Un `<h2>` est une plateforme, un
-`<form>` est un mur, un `<ul>` forme les marches, un `<input type="range">`
-règle la puissance du rebond. C'est exactement l'esprit du défi — pas un
-jeu posé *à côté* de la page, un jeu qui *se sert* de la page.
+**Rien de tout ça n'est à refaire.** C'est justement ce qui rend le
+déplacement possible.
 
-**L'accessibilité est au-dessus de la moyenne.** `aria-pressed`,
-`aria-controls`, `aria-current`, `aria-labelledby`, `role="list"`,
-`tabindex`, zones tactiles de 44 px, focus visible, et surtout
-`prefers-reduced-motion` déjà pris en compte. Très peu d'équipes pensent à
-ça sur un jeu, et le sujet national insiste sur l'ouverture au plus grand
-nombre.
+## Le point bloquant
 
-**Le moteur est découplé du contenu.** `INTEGRATION.md` documente un
-contrat `data-*` clair : le moteur ne connaît pas les salles, il mesure des
-éléments. C'est la même logique que le back, où les données sont séparées
-de l'affichage. Cette qualité ouvre une possibilité décrite plus bas.
+La fiche KPS dit, deux fois :
 
-**Aucune dépendance externe.** Pas de bibliothèque, pas de CDN. Le site
-applique depuis cette nuit une politique de sécurité stricte
-(`script-src 'self'`) : j'ai vérifié, ton jeu passe sans rien changer,
-parce qu'il n'y a ni script en ligne ni `onclick` dans le HTML.
+> « faire vivre une histoire à notre pingouin via un jeu ou mini-jeu
+> directement au sein de **la page HTML du défi principal** »
 
-**L'intégration est faite.** Stéphane a posé les liens vers `/pingouin/`
-depuis l'en-tête et depuis la page Visite, et ton lien de retour `href="/"`
-ramène au musée. La boucle est complète.
+> « Un jeu ou mini-jeu fonctionnel et jouable directement sur
+> **la page du défi principal** »
 
----
+**Le défi principal, c'est le musée.** Un jeu sur `/pingouin/`, page
+séparée, ne répond pas à l'énoncé : il faut que Pingu utilise les éléments
+HTML **des pages du musée**.
 
-## À vérifier en priorité : relis la fiche du défi
+L'image `pingu-kps.png` est en revanche **explicitement demandée**
+(« L'intégration de notre mascotte Pingu ») : aucun problème de droits,
+garde-la.
 
-Le défi s'appelle « **Le pingouin prend la page !** ».
+## Comment déplacer sans tout casser
 
-Tu as construit **une page dédiée** avec ses propres éléments. Une autre
-lecture possible est que le pingouin doive parcourir **les pages du site
-lui-même** — les vraies pages du musée.
+Ton moteur lit des attributs `data-*` sur des éléments existants. Il suffit
+donc de poser ces attributs sur les composants React du musée et de charger
+`game.js`. Trois étapes.
 
-Je ne tranche pas : **lis la section « Mode de restitution » de la fiche**,
-c'est elle qui fait foi.
+### 1. Rendre `game.js` chargeable depuis le site
 
-**Si c'est la seconde lecture**, la bonne nouvelle est que ton architecture
-le permet déjà : ton moteur fonctionne par attributs `data-*` sur n'importe
-quel HTML. Il faudrait ajouter ces attributs aux composants React du musée
-(en accord avec Stéphane) et charger `game.js` sur la page. Ce n'est pas une
-réécriture, mais ce n'est pas non plus dix minutes — à évaluer selon le
-temps restant.
-
-## Deuxième point à vérifier : les droits sur l'image
-
-`DESIGN.md` indique que `pingu-kps.png` vient de la fiche officielle.
-
-Le règlement impose des **ressources libres de droit**. C'est très
-probablement prévu par l'organisateur puisque c'est la mascotte du défi,
-mais **vérifie ce que dit la fiche** sur l'usage de cette image. C'est le
-genre de détail qui peut coûter un défi entier alors que le code est bon.
-
----
-
-## Deux idées, si tu as du temps
-
-### Relier le jeu au contenu du musée
-
-Les neuf cartels pourraient porter le **titre d'une vraie œuvre** de
-`musee.json`. Le jeu deviendrait une autre manière de visiter le musée, et
-non un bonus détaché — un argument fort pour le rendu.
-
-L'API est disponible et ne demande aucune authentification :
+Le fichier est déjà servi sur `/pingouin/game.js`. On peut le charger
+depuis n'importe quelle page du musée :
 
 ```js
-const reponse = await fetch('/api/oeuvres')
-const oeuvres = await reponse.json()
-// chaque oeuvre : { id, titre, annee, salle, resume, ... }
+// front/src/lib/pingouin.js
+export function chargeLeJeu() {
+  if (document.querySelector('script[data-pingu]')) return
+  const script = document.createElement('script')
+  script.src = '/pingouin/game.js'
+  script.defer = true
+  script.dataset.pingu = 'true'
+  document.body.appendChild(script)
+}
 ```
 
-Si l'appel échoue, garde les cartels actuels en repli : le jeu doit
-fonctionner même si l'API ne répond pas.
+Même fichier, même moteur, aucune duplication.
 
-### Un bouton de pause tactile
+### 2. Poser les attributs sur les vrais éléments du musée
 
-Tu gères `P` et `Échap`, mais sur téléphone il n'y a pas de clavier. Un
-quatrième bouton à côté des trois commandes suffirait.
+Dans les composants de Stéphane, les éléments deviennent des plateformes :
 
----
+```jsx
+<h2 data-plateforme>Énergie & Climat</h2>
+
+<ul data-escalier>
+  {oeuvres.map(o => <li key={o.id} data-plateforme>{o.titre}</li>)}
+</ul>
+
+<button data-interrupteur="porte-salle" aria-pressed="false">
+  Entrer dans la salle
+</button>
+```
+
+**À voir avec Stéphane** : c'est lui qui écrit ces composants. Mettez-vous
+d'accord sur quels éléments portent quels attributs, en vous appuyant sur
+le tableau de `INTEGRATION.md`.
+
+### 3. Un bouton « réveiller Pingu »
+
+Le jeu ne doit pas démarrer tout seul : il doit rester possible de lire le
+musée normalement.
+
+```jsx
+<button type="button" onClick={() => { chargeLeJeu(); setJeuActif(true) }}>
+  Réveiller Pingu
+</button>
+```
+
+Quand le mode est actif, l'arène et les commandes tactiles apparaissent
+par-dessus la page, et les éléments du musée deviennent le niveau.
+
+## Ordre de priorité, s'il reste peu de temps
+
+1. **Le jeu démarre sur la page d'accueil du musée** et Pingu peut sauter
+   sur au moins trois éléments réels de cette page. C'est le cœur de
+   l'énoncé : même simplifié, ça compte.
+2. Les cartels à ramasser portent le **titre d'une vraie œuvre** (`/api/oeuvres`)
+3. Le reste des salles
+
+**Garde `/pingouin/` en place** : la page séparée devient une version
+« plein écran » du jeu, et elle sert de secours si l'intégration n'aboutit
+pas. Ne la supprime pas.
 
 ## Si tu veux signaler une erreur du jeu
-
-Le site enregistre désormais les erreurs du navigateur. Si tu veux remonter
-un problème volontairement :
 
 ```js
 fetch('/api/logs', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    message: 'Le niveau 2 ne se charge pas',
-    composant: 'pingouin.niveau',
-  }),
+  body: JSON.stringify({ message: 'Pingu traverse le sol', composant: 'pingouin.physique' }),
 })
 ```
 
-Les erreurs JavaScript non rattrapées sont déjà capturées automatiquement
-sur les pages du musée. Elles apparaissent dans `/admin/logs`
-(accès `demo` / `nuitinfo2026`).
+Visible dans `/admin/logs` (accès `demo` / `nuitinfo2026`).
 
----
+## Ce que le jury attend, mot pour mot
 
-## En résumé
+- Un jeu **fonctionnel et jouable sur la page du défi principal**
+- Une **utilisation détournée des éléments HTML** comme composants du jeu
+- **La mascotte Pingu** intégrée
 
-| | |
-|---|---|
-| Qualité du code | très bonne, rien à corriger |
-| Accessibilité | au-dessus de la moyenne, continue comme ça |
-| **À faire en priorité** | **relire la fiche : page dédiée ou pages du site ?** |
-| À vérifier | droits sur `pingu-kps.png` |
-| Bonus si temps | cartels liés aux vraies œuvres, bouton pause tactile |
+Les deux premiers points dépendent du déplacement. Le troisième est déjà fait.
