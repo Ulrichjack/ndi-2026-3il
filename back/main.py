@@ -35,10 +35,13 @@ REPO_DIR = BACK_DIR.parent
 
 FRONT_DIST = Path(os.environ.get("FRONT_DIST") or REPO_DIR / "front" / "dist")
 PINGOUIN_DIR = Path(os.environ.get("PINGOUIN_DIR") or REPO_DIR / "pingouin")
+# Demonstration du loader Litha : la fiche du defi exige une page en ligne.
+LITHA_DIR = Path(os.environ.get("LITHA_DIR") or REPO_DIR / "litha-loader")
 
 # Prefixes qui ne doivent jamais tomber dans le repli SPA : une URL /api
 # inconnue doit renvoyer une 404, pas la page React.
-PREFIXES_RESERVES = ("api", "admin", "pingouin", "docs", "redoc", "openapi.json")
+PREFIXES_RESERVES = ("api", "admin", "pingouin", "litha", "docs", "redoc",
+                     "openapi.json")
 
 
 @asynccontextmanager
@@ -184,6 +187,19 @@ if PINGOUIN_DIR.is_dir():
         return RedirectResponse("/pingouin/", status_code=308)
 
     app.mount("/pingouin", StaticFiles(directory=PINGOUIN_DIR, html=True), name="pingouin")
+
+# Demonstration du loader Litha : la fiche du defi exige une page en ligne.
+# /litha/paquet expose le code source du paquet npm, pour qui veut le lire
+# sans passer par une installation.
+if (LITHA_DIR / "demo").is_dir():
+
+    @app.api_route("/litha", methods=["GET", "HEAD"], include_in_schema=False)
+    def accueil_litha():
+        return RedirectResponse("/litha/", status_code=308)
+
+    if (LITHA_DIR / "src").is_dir():
+        app.mount("/litha/paquet", StaticFiles(directory=LITHA_DIR / "src"), name="litha-src")
+    app.mount("/litha", StaticFiles(directory=LITHA_DIR / "demo", html=True), name="litha")
 
 
 # En-tetes de securite appliques a toutes les reponses. La politique de

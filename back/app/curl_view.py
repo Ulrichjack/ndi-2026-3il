@@ -53,7 +53,7 @@ AGENTS_TEXTE = ("curl/", "wget", "httpie/", "libcurl", "powershell", "lwp-reques
 
 # Prefixes qui gardent leur comportement normal : l'API doit continuer a
 # repondre du JSON a curl, sinon le front et le health check cassent.
-PREFIXES_INTACTS = ("api", "admin", "pingouin", "docs", "redoc", "openapi.json",
+PREFIXES_INTACTS = ("api", "admin", "pingouin", "litha", "docs", "redoc", "openapi.json",
                     "assets", "favicon.ico", "favicon.svg", "icons.svg",
                     "robots.txt", "sitemap.xml", "llms.txt",
                     "fonts", "images", "manifest.json", "sw.js")

@@ -237,3 +237,15 @@ def test_le_sitemap_refuse_une_adresse_injectee(client):
     assert reponse.status_code == 200
     assert "<script>" not in reponse.text
     assert "evil.test" not in reponse.text
+
+
+def test_la_demonstration_du_loader_est_servie(client):
+    """La fiche du defi Litha exige une page de demonstration en ligne."""
+    assert client.get("/litha/").status_code == 200
+    assert client.get("/litha", follow_redirects=False).status_code == 308
+
+
+def test_le_code_du_paquet_est_consultable(client):
+    """Pour lire le composant sans passer par une installation npm."""
+    assert client.get("/litha/paquet/index.js").status_code == 200
+    assert client.get("/litha/paquet/style.css").status_code == 200

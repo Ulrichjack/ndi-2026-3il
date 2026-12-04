@@ -38,11 +38,13 @@ RUN pip install --no-cache-dir --only-binary :all: -r requirements.txt
 
 COPY back/ ./back/
 COPY pingouin/ ./pingouin/
+COPY litha-loader/ ./litha-loader/
 COPY --from=front /front/dist ./front/dist
 
 # main.py lit ces chemins : dans l'image l'arborescence n'est pas celle du depot.
 ENV FRONT_DIST=/app/front/dist \
     PINGOUIN_DIR=/app/pingouin \
+    LITHA_DIR=/app/litha-loader \
     MUSEE_DATA=/app/back/data/musee.json
 
 # On ne tourne pas en root : exigence de base, et bon point pour le defi TPS.
