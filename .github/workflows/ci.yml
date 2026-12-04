@@ -32,7 +32,7 @@ jobs:
 
       - name: Installer les dependances
         working-directory: back
-        run: pip install -r requirements-dev.txt
+        run: "pip install --only-binary :all: -r requirements-dev.txt"
 
       - name: Tests et couverture
         working-directory: back
@@ -60,7 +60,7 @@ jobs:
 
       - name: Installer les dependances
         working-directory: front
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Lint
         working-directory: front

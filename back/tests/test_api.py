@@ -197,7 +197,8 @@ def test_llms_txt_decrit_le_musee_aux_agents(client, catalogue):
 def test_le_sitemap_liste_toutes_les_pages(client, catalogue):
     reponse = client.get("/sitemap.xml")
     assert reponse.status_code == 200
-    attendu = 2 + len(catalogue.salles()) + len(catalogue.oeuvres())
+    # accueil, visite, votes, puis chaque salle et chaque oeuvre
+    attendu = 3 + len(catalogue.salles()) + len(catalogue.oeuvres())
     assert reponse.text.count("<url>") == attendu
     assert reponse.text.startswith("<?xml")
 
@@ -222,3 +223,17 @@ def test_la_politique_de_contenu_interdit_les_scripts_externes(client):
     csp = client.get("/api/salles").headers["content-security-policy"]
     assert "script-src 'self'" in csp
     assert "frame-ancestors 'none'" in csp
+
+
+def test_le_sitemap_refuse_une_adresse_injectee(client):
+    """base_url derive de l'en-tete Host, que le client controle.
+
+    Sans validation, un Host forge se retrouverait dans la reponse XML.
+    """
+    reponse = client.get(
+        "/sitemap.xml",
+        headers={"Host": 'evil.test/"><script>alert(1)</script>'},
+    )
+    assert reponse.status_code == 200
+    assert "<script>" not in reponse.text
+    assert "evil.test" not in reponse.text

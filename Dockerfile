@@ -11,7 +11,9 @@ WORKDIR /front
 # Les dependances d'abord : cette couche est mise en cache tant que
 # package-lock.json ne change pas, les rebuilds sont donc rapides.
 COPY front/package.json front/package-lock.json ./
-RUN npm ci
+# --ignore-scripts : les scripts de cycle de vie d'une dependance ne
+# s'executent pas pendant l'installation. Rien n'en a besoin ici.
+RUN npm ci --ignore-scripts
 
 COPY front/ ./
 RUN npm run build
@@ -29,7 +31,10 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 COPY back/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+# --only-binary :all: n'installe que des paquets precompiles : aucun
+# script de construction n'est execute. Les versions sont figees dans
+# requirements.txt.
+RUN pip install --no-cache-dir --only-binary :all: -r requirements.txt
 
 COPY back/ ./back/
 COPY pingouin/ ./pingouin/

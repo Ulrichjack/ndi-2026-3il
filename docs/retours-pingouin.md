@@ -1,7 +1,11 @@
-# Pingouin — ce qu'il reste à faire
+# Pingouin — intégrer le jeu au musée
+
+L’accueil propose désormais « Réveiller Pingu ». Le moteur commun joue sur les cartes des œuvres, dont les cartels déverrouillent la sortie. La Salle des jeux reste disponible en plein écran. Voir [le contrat actuel](../pingouin/INTEGRATION.md).
+
+## Diagnostic initial
 
 > Mise à jour après lecture de la fiche officielle KPS.
-> **La question est tranchée : il faut déplacer le jeu.**
+> Avant l’intégration à l’accueil, le jeu était accessible dans la Salle des jeux.
 
 ## D'abord : ton travail est bon
 

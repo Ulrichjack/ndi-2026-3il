@@ -1,5 +1,4 @@
-(() => {
-  const jeu = document.querySelector('[data-jeu-pingouin]');
+window.monterJeuPingouin = function monterJeuPingouin(jeu, { integre = false } = {}) {
   if (!jeu) return;
 
   const lire = (selecteur) => jeu.querySelector(selecteur);
@@ -7,6 +6,9 @@
   const pingu = lire('[data-pingu]');
   const salles = [...jeu.querySelectorAll('[data-scene]')];
   if (!niveau || !pingu || !salles.length) return;
+
+  const vie = new AbortController();
+  const ecouter = (cible, evenement, traiter) => cible?.addEventListener(evenement, traiter, { signal: vie.signal });
 
   const etapes = [...jeu.querySelectorAll('.salles li')];
   const panneaux = [...jeu.querySelectorAll('[data-panneau]')];
@@ -28,7 +30,7 @@
   const pas = 1 / 120;
   const marge = 0.01;
   const gravite = 1450;
-  const recordCle = 'chronos-pingu-nuit-v1';
+  const recordCle = integre ? null : 'chronos-pingu-nuit-v1';
   const sons = { cartel: [620, 880], porte: [290, 420, 580], rebond: [380, 660], chute: [380, 220], fin: [523, 659, 784, 1047] };
   const selecteurTerrain = '[data-plateforme], [data-mur], [data-trampoline], [data-interrupteur], [data-objet], [data-danger], [data-sortie]';
   let salle = null;
@@ -63,6 +65,8 @@
   }
 
   function chargerRecord() {
+    if (!recordCle) return null;
+
     try {
       const valeur = JSON.parse(localStorage.getItem(recordCle));
       if (Number.isFinite(valeur?.score) && valeur.score >= 0 && Number.isFinite(valeur.temps) && valeur.temps > 0) return valeur;
@@ -72,6 +76,8 @@
 
   function afficherRecord() {
     const affichage = lire('[data-record]');
+    if (!affichage) return;
+
     affichage.hidden = !record;
     affichage.textContent = record ? `Record sur cet appareil · ${record.score} points en ${formaterTemps(record.temps, true)}` : '';
   }
@@ -95,7 +101,7 @@
   }
 
   function mettreAJourCompteurs() {
-    if (scoreAffiche.textContent !== String(score)) scoreAffiche.textContent = String(score);
+    if (scoreAffiche && scoreAffiche.textContent !== String(score)) scoreAffiche.textContent = String(score);
     if (cartelsAffiches.textContent !== String(cartels)) cartelsAffiches.textContent = String(cartels);
     const affiche = formaterTemps(temps);
     if (tempsAffiche.textContent !== affiche) tempsAffiche.textContent = affiche;
@@ -229,9 +235,14 @@
   }
 
   function verrouillerSorties() {
-    for (const sortie of salle.querySelectorAll('[data-porte]')) {
-      const porte = document.getElementById(sortie.dataset.porte);
-      sortie.toggleAttribute('data-verrouille', !porte?.hasAttribute('data-ouvert'));
+    for (const sortie of salle.querySelectorAll('[data-sortie]')) {
+      const porte = document.getElementById(sortie.dataset.porte ?? '');
+      const ferme = sortie.hasAttribute('data-porte') && !porte?.hasAttribute('data-ouvert');
+      const incomplet = cartels < Number(sortie.dataset.cartelsRequis || 0);
+      sortie.toggleAttribute('data-verrouille', ferme || incomplet);
+
+      const verrou = sortie.querySelector('[data-sortie-verrou]');
+      if (verrou) verrou.textContent = incomplet ? `${cartels}/${totalCartels}` : 'Ouverte';
     }
   }
 
@@ -258,6 +269,7 @@
       score += Number(rect.element.dataset.objet) || 100;
       aMesurer = true;
       reactionJusqua = temps + 0.22;
+      verrouillerSorties();
       annonce.textContent = `Cartel retrouvé. ${cartels} sur ${totalCartels}.`;
       jouerSon('cartel');
     }
@@ -333,7 +345,13 @@
     reste += delta;
 
     // Un pas fixe stabilise les collisions même si l’écran rafraîchit irrégulièrement.
-    while (reste >= pas && etat === 'en-cours') {
+    // La borne évite la spirale de la mort : si une image tarde, on rattrape
+    // au plus quelques pas au lieu de bloquer la boucle de rendu.
+    let pasRestants = 8;
+    while (reste >= pas && pasRestants > 0) {
+      // avancer() peut mettre fin à la partie : on quitte alors tout de suite.
+      if (etat !== 'en-cours') break;
+      pasRestants -= 1;
       reste -= pas;
       avancer();
     }
@@ -400,13 +418,14 @@
       return;
     }
 
-    const meilleur = !record || score > record.score || (score === record.score && temps < record.temps);
+    const meilleur = recordCle && (!record || score > record.score || (score === record.score && temps < record.temps));
     if (meilleur) {
       record = { score, temps };
       try { localStorage.setItem(recordCle, JSON.stringify(record)); }
       catch { /* Le record reste disponible pendant la session. */ }
     }
-    lire('[data-record-fin]').hidden = !meilleur;
+    const recordFinal = lire('[data-record-fin]');
+    if (recordFinal) recordFinal.hidden = !meilleur;
     lire('[data-bilan]').textContent = `${cartels} cartels sur ${totalCartels} · ${score} points · ${formaterTemps(temps, true)} · ${retours} retour${retours > 1 ? 's' : ''} au départ`;
     afficherRecord();
     changerEtat('gagne');
@@ -442,15 +461,15 @@
     else if (etat === 'pause') changerEtat('en-cours');
   }
 
-  niveau.addEventListener('keydown', (event) => {
+  ecouter(niveau, 'keydown', (event) => {
     const action = touches.get(event.key.toLowerCase());
     if (etat !== 'en-cours' || event.target !== niveau || !action || event.altKey || event.ctrlKey || event.metaKey) return;
 
     event.preventDefault();
     if (!event.repeat || !commandes.has(event.code)) demarrerCommande(event.code, action);
   });
-  window.addEventListener('keyup', (event) => commandes.delete(event.code));
-  window.addEventListener('keydown', (event) => {
+  ecouter(window, 'keyup', (event) => commandes.delete(event.code));
+  ecouter(window, 'keydown', (event) => {
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !jeu.contains(event.target)) return;
     if (etat !== 'en-cours' && etat !== 'pause') return;
 
@@ -459,22 +478,22 @@
       basculerPause();
     }
   });
-  niveau.addEventListener('blur', () => {
+  ecouter(niveau, 'blur', () => {
     for (const source of commandes.keys()) if (typeof source === 'string') commandes.delete(source);
   });
-  window.addEventListener('blur', () => {
+  ecouter(window, 'blur', () => {
     commandes.clear();
     sautEnAttente = 0;
   });
-  document.addEventListener('visibilitychange', () => {
+  ecouter(document, 'visibilitychange', () => {
     if (document.hidden && etat === 'en-cours') changerEtat('pause', false);
   });
-  niveau.addEventListener('pointerdown', (event) => {
+  ecouter(niveau, 'pointerdown', (event) => {
     if (etat === 'en-cours' && !event.target.closest('button, input, a')) niveau.focus({ preventScroll: true });
   });
 
   for (const bouton of boutons) {
-    bouton.addEventListener('pointerdown', (event) => {
+    ecouter(bouton, 'pointerdown', (event) => {
       if (event.button !== 0 || etat !== 'en-cours') return;
 
       event.preventDefault();
@@ -482,9 +501,9 @@
       demarrerCommande(event.pointerId, bouton.dataset.commande);
     });
     for (const evenement of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      bouton.addEventListener(evenement, (event) => commandes.delete(event.pointerId));
+      ecouter(bouton, evenement, (event) => commandes.delete(event.pointerId));
     }
-    bouton.addEventListener('click', (event) => {
+    ecouter(bouton, 'click', (event) => {
       if (event.detail !== 0 || etat !== 'en-cours') return;
 
       const source = Symbol();
@@ -494,13 +513,13 @@
   }
 
   for (const bouton of jeu.querySelectorAll('[data-interrupteur]')) {
-    bouton.addEventListener('click', () => {
+    ecouter(bouton, 'click', () => {
       ouvrirPorte(bouton);
       if (etat === 'en-cours') niveau.focus({ preventScroll: true });
     });
   }
 
-  boutonSon.addEventListener('click', async () => {
+  ecouter(boutonSon, 'click', async () => {
     if (!window.AudioContext) return;
 
     audio ??= new AudioContext();
@@ -512,13 +531,13 @@
       catch { /* Le son reste facultatif. */ }
     }
   });
-  if (!window.AudioContext) boutonSon.hidden = true;
-  boutonPause.addEventListener('click', basculerPause);
-  lire('[data-commencer]').addEventListener('click', () => changerEtat('en-cours'));
-  lire('[data-continuer]').addEventListener('click', () => changerEtat('en-cours'));
-  lire('[data-reprendre]').addEventListener('click', basculerPause);
-  lire('[data-recommencer]').addEventListener('click', () => preparerPartie(true));
-  lire('[data-rejouer]').addEventListener('click', () => preparerPartie(true));
+  if (boutonSon && !window.AudioContext) boutonSon.hidden = true;
+  ecouter(boutonPause, 'click', basculerPause);
+  ecouter(lire('[data-commencer]'), 'click', () => changerEtat('en-cours'));
+  ecouter(lire('[data-continuer]'), 'click', () => changerEtat('en-cours'));
+  ecouter(lire('[data-reprendre]'), 'click', basculerPause);
+  ecouter(lire('[data-recommencer]'), 'click', () => preparerPartie(true));
+  ecouter(lire('[data-rejouer]'), 'click', () => preparerPartie(true));
 
   const observateur = new ResizeObserver(() => {
     aMesurer = true;
@@ -530,5 +549,17 @@
   });
   observateur.observe(niveau);
   afficherRecord();
-  preparerPartie();
-})();
+  preparerPartie(integre);
+
+  return () => {
+    vie.abort();
+    observateur.disconnect();
+    if (animation !== null) cancelAnimationFrame(animation);
+    if (audio) void audio.close().catch(() => {});
+    commandes.clear();
+    salle.inert = false;
+    delete jeu.dataset.etat;
+  };
+};
+
+window.monterJeuPingouin(document.querySelector('[data-jeu-pingouin]:not([data-jeu-integre])'));
