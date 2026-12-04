@@ -237,3 +237,178 @@
   .accueil-pingu-aide { padding-inline: 0.45rem; font-size: 0.73rem; }
   .accueil-pingu-commandes { font-size: 0.84rem; }
 }
+
+/* ---------------------------------------------------------------------
+   Sections ajoutées à l'accueil (docs/style-chronos.md)
+   Filets dorés, petites capitales de cartel, année en chiffres monospace.
+   --------------------------------------------------------------------- */
+
+.filet {
+  height: 1px;
+  border: 0;
+  margin: var(--p6) 0 var(--p5);
+  background: linear-gradient(90deg,
+              transparent, var(--laiton-doux) 20%,
+              var(--laiton) 50%, var(--laiton-doux) 80%, transparent);
+  opacity: .55;
+}
+
+/* L'intitulé de cartel : petites capitales espacées */
+.intitule {
+  font-variant: small-caps;
+  letter-spacing: .14em;
+  color: var(--laiton-texte);
+  font-size: .85rem;
+  font-weight: 600;
+  margin: 0 0 .35rem;
+}
+
+.accueil-salles h2,
+.accueil-votes h2,
+.accueil-chemins h2 {
+  margin: 0 0 var(--p4);
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--encre);
+}
+
+/* --- Le choix des visiteurs --- */
+
+.accueil-classement {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .4rem;
+}
+
+.accueil-classement li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem .9rem;
+  background: var(--cartel);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.accueil-rang {
+  font-family: var(--police-mono);
+  font-weight: 700;
+  color: var(--laiton-texte);
+  text-align: center;
+}
+
+.accueil-classement a {
+  color: var(--encre);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.accueil-classement a:hover,
+.accueil-classement a:focus-visible {
+  color: var(--laiton-texte);
+  text-decoration: underline;
+}
+
+.accueil-classement .annee {
+  font-family: var(--police-mono);
+  color: var(--texte-leger);
+  font-size: .9rem;
+}
+
+.accueil-voix {
+  position: relative;
+  font-size: .85rem;
+  color: var(--texte-leger);
+  min-width: 5.5rem;
+  text-align: right;
+}
+
+/* Barre proportionnelle, sous le nombre de voix */
+.accueil-barre {
+  display: block;
+  height: 3px;
+  margin-top: .3rem;
+  border-radius: 999px;
+  background: var(--bordure);
+  overflow: hidden;
+}
+
+.accueil-barre::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: var(--part, 0%);
+  background: var(--laiton);
+}
+
+.accueil-vide {
+  color: var(--texte-leger);
+  font-style: italic;
+}
+
+/* --- Autres façons de visiter --- */
+
+.accueil-grille-chemins {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.accueil-grille-chemins li {
+  padding: 1.2rem;
+  background: var(--cartel);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  color: var(--laiton-texte);
+}
+
+.accueil-grille-chemins h3 {
+  font-size: 1.05rem;
+  margin: .6rem 0 .35rem;
+  color: var(--encre);
+}
+
+.accueil-grille-chemins h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.accueil-grille-chemins h3 a:hover,
+.accueil-grille-chemins h3 a:focus-visible {
+  color: var(--laiton-texte);
+  text-decoration: underline;
+}
+
+.accueil-grille-chemins p {
+  margin: 0;
+  color: var(--texte-leger);
+  font-size: .93rem;
+}
+
+.accueil-commande {
+  display: block;
+  margin-top: .6rem;
+  padding: .5rem .6rem;
+  background: var(--parchemin);
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font-family: var(--police-mono);
+  font-size: .78rem;
+  color: var(--encre);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .accueil-classement li {
+    grid-template-columns: 1.6rem 1fr auto;
+  }
+  .accueil-classement .annee { display: none; }
+}

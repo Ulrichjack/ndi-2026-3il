@@ -95,3 +95,19 @@ export async function getOeuvre(id) {
     return oeuvre;
   }
 }
+
+/**
+ * Classement des oeuvres choisies par les visiteurs.
+ * Alimente la meme donnee que la version terminal (curl .../votes).
+ * Renvoie un classement vide si l'API ne repond pas : l'accueil ne doit
+ * jamais echouer a cause de cette section secondaire.
+ */
+export async function getVotes({ signal } = {}) {
+  try {
+    const reponse = await fetch('/api/votes', { signal })
+    if (!reponse.ok) return { total: 0, classement: [] }
+    return await reponse.json()
+  } catch {
+    return { total: 0, classement: [] }
+  }
+}

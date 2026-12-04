@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, Gamepad2, Sparkles } from 'lucide-react';
+import { ArrowRight, Compass, Gamepad2, Sparkles, Clock3, Terminal, Accessibility, Trophy } from 'lucide-react';
 import { CommandesPingouin, CompteursPingouin, PanneauxPingouin } from '../components/PingouinAccueil';
-import { getMusee } from '../lib/api';
+import { getMusee, getVotes } from '../lib/api';
+import CarteSalle from '../components/CarteSalle';
 import { chargerPingouin } from '../lib/pingouin';
 import '../styles/accueil.css';
 
@@ -16,10 +17,16 @@ export default function Accueil() {
   const boutonJeu = useRef(null);
   const jeuActif = moteur !== null;
 
+  const [votes, setVotes] = useState({ total: 0, classement: [] });
+
   useEffect(() => {
     getMusee()
       .then(setDonnees)
       .catch((err) => setErreur(err.message));
+  }, []);
+
+  useEffect(() => {
+    getVotes().then(setVotes).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -162,6 +169,94 @@ export default function Accueil() {
           </>
         )}
       </div>
+      {!jeuActif && (
+        <>
+          <hr className="filet" />
+
+          <section className="accueil-salles" aria-labelledby="titre-salles">
+            <p className="intitule">Le musée</p>
+            <h2 id="titre-salles">Cinq salles, quarante ans de réussites</h2>
+            <div className="grille-cartes">
+              {salles.map((salle) => (
+                <CarteSalle
+                  key={salle.id}
+                  salle={salle}
+                  nbOeuvres={
+                    salle.nb_oeuvres ??
+                    oeuvres.filter((o) => o.salle === salle.id).length
+                  }
+                />
+              ))}
+            </div>
+          </section>
+
+          <hr className="filet" />
+
+          <section className="accueil-votes" aria-labelledby="titre-votes">
+            <p className="intitule">Le choix des visiteurs</p>
+            <h2 id="titre-votes">
+              <Trophy size={22} aria-hidden="true" /> Quelle réussite vous marque le plus ?
+            </h2>
+            {votes.classement.length > 0 ? (
+              <ol className="accueil-classement" role="list">
+                {votes.classement.slice(0, 5).map((entree, rang) => (
+                  <li key={entree.oeuvre}>
+                    <span className="accueil-rang">{rang + 1}</span>
+                    <Link to={`/oeuvres/${encodeURIComponent(entree.oeuvre)}`}>
+                      {entree.titre}
+                    </Link>
+                    <span className="annee">{entree.annee}</span>
+                    <span className="accueil-voix">
+                      {entree.voix} voix
+                      <span
+                        className="accueil-barre"
+                        style={{
+                          '--part': `${Math.round((100 * entree.voix) / Math.max(1, votes.total))}%`,
+                        }}
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="accueil-vide">
+                Aucun vote pour l’instant. Soyez le premier à choisir, depuis une
+                fiche d’œuvre ou depuis votre terminal.
+              </p>
+            )}
+          </section>
+
+          <hr className="filet" />
+
+          <section className="accueil-chemins" aria-labelledby="titre-chemins">
+            <p className="intitule">Autres façons de visiter</p>
+            <h2 id="titre-chemins">Le musée s’explore de plusieurs manières</h2>
+            <ul className="accueil-grille-chemins" role="list">
+              <li>
+                <Clock3 size={26} aria-hidden="true" />
+                <h3><Link to="/frise">La frise chronologique</Link></h3>
+                <p>Parcourir les {oeuvres.length} réussites dans l’ordre du temps.</p>
+              </li>
+              <li>
+                <Gamepad2 size={26} aria-hidden="true" />
+                <h3><a href="/pingouin/">La Salle des jeux</a></h3>
+                <p>Pingu traverse le musée en sautant sur ses cartels.</p>
+              </li>
+              <li>
+                <Terminal size={26} aria-hidden="true" />
+                <h3>Depuis un terminal</h3>
+                <p>Le musée entier, en texte, sans navigateur :</p>
+                <code className="accueil-commande">curl -sL chronos-2046.onrender.com</code>
+              </li>
+              <li>
+                <Accessibility size={26} aria-hidden="true" />
+                <h3><Link to="/accessibilite">Accessibilité</Link></h3>
+                <p>Clavier, lecteurs d’écran, contrastes et animations réduites.</p>
+              </li>
+            </ul>
+          </section>
+        </>
+      )}
       {jeuActif && (
         <>
           <CommandesPingouin />
