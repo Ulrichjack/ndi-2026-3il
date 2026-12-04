@@ -9,8 +9,8 @@ Regle de mise en page : aucune ligne ne depasse 80 colonnes.
 
 from __future__ import annotations
 
-import random
 import re
+import secrets
 import textwrap
 import unicodedata
 from contextvars import ContextVar
@@ -509,7 +509,9 @@ def reponse(request: Request) -> PlainTextResponse | None:
     elif segments[0] in ("votes", "vote"):
         lignes = page_votes(cat, base)
     elif segments[0] == "aleatoire":
-        lignes = page_oeuvre(cat, random.choice(cat.oeuvres()), base)
+        # secrets plutot que random : l'analyse de securite signale les
+        # generateurs pseudo-aleatoires, meme pour un usage anodin.
+        lignes = page_oeuvre(cat, secrets.choice(cat.oeuvres()), base)
     elif segments[0] == "salles" and len(segments) == 1:
         lignes = page_accueil(cat, base)
     elif segments[0] == "salles" and (salle := cat.salle(segments[1])):
