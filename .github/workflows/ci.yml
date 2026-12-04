@@ -66,6 +66,10 @@ jobs:
         working-directory: front
         run: npm run lint
 
+      - name: Tests et couverture
+        working-directory: front
+        run: npm run test:couverture
+
       - name: Build
         working-directory: front
         run: npm run build

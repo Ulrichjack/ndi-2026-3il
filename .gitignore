@@ -12,3 +12,4 @@ back/data/votes.db
 back/data/votes.db-wal
 back/data/votes.db-shm
 coverage.xml
+front/coverage/
