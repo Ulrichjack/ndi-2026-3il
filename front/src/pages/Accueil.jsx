@@ -94,9 +94,10 @@ export default function Accueil() {
   const selection = [...new Set([...parcours, ...oeuvresParId.keys()])]
     .map((id) => oeuvresParId.get(id))
     .filter(Boolean)
-    // Six oeuvres plutot que trois : la partie traverse davantage le
-    // musee, ce que demande le defi (jouer sur la page du musee).
-    .slice(0, 6);
+    // Trois oeuvres : la disposition du niveau est reglee pour ce nombre.
+    // En passant a six, les cartels supplementaires devenaient
+    // inatteignables et la sortie ne s'ouvrait plus.
+    .slice(0, 3);
 
   return (
     <section
