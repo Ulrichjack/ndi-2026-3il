@@ -1,31 +1,79 @@
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { getSalle } from '../lib/api';
 import useRessource from '../lib/useRessource';
+import CarteOeuvre from '../components/CarteOeuvre';
 
 export default function Salle() {
   const { id } = useParams();
   const { donnees: salle, erreur } = useRessource(getSalle, id);
+  const oeuvres = salle?.oeuvres ?? [];
+
+  if (erreur) {
+    return (
+      <section data-salle={id}>
+        <p role="alert">Cette salle est introuvable ou momentanément indisponible.</p>
+        <Link to="/plan" className="bouton bouton-secondaire">
+          <ArrowLeft size={17} aria-hidden="true" />
+          <span>Retour au plan</span>
+        </Link>
+      </section>
+    );
+  }
+
+  if (!salle) {
+    return <p role="status">Chargement des œuvres…</p>;
+  }
 
   return (
-    <section className="collection" data-salle={id} aria-labelledby="titre-salle">
-      <Link className="collection-retour" to="/plan">Toutes les salles</Link>
-      <header className="collection-entete collection-entete-salle">
-        <h1 id="titre-salle">{salle?.nom ?? 'Salle du musée'}</h1>
-        {salle && <p>{salle.description}</p>}
+    <section data-salle={id} aria-labelledby="titre-salle">
+      <Link
+        to="/plan"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '0.4rem',
+          color: 'var(--primaire)',
+          fontWeight: 600,
+          textDecoration: 'none',
+          marginBottom: '1.25rem',
+        }}
+      >
+        <ArrowLeft size={17} aria-hidden="true" />
+        <span>Toutes les salles</span>
+      </Link>
+
+      <header
+        style={{
+          backgroundColor: 'var(--surface)',
+          border: '1px solid var(--bordure)',
+          borderLeft: `8px solid ${salle.couleur || 'var(--primaire)'}`,
+          borderRadius: 'var(--rayon)',
+          padding: '1.75rem',
+          boxShadow: 'var(--ombre)',
+        }}
+      >
+        <div style={{ fontSize: '2.25rem', lineHeight: 1, marginBottom: '0.5rem' }} aria-hidden="true">
+          {salle.emoji || '🏛️'}
+        </div>
+        <h1 id="titre-salle" style={{ marginBottom: '0.5rem' }}>
+          {salle.nom}
+        </h1>
+        <p style={{ margin: 0, color: 'var(--texte-leger)', maxWidth: '65ch' }}>
+          {salle.description}
+        </p>
       </header>
-      {erreur && <p role="alert">Cette salle est introuvable ou momentanément indisponible.</p>}
-      {!salle && !erreur && <p role="status">Chargement des œuvres…</p>}
-      {salle?.oeuvres.length === 0 && <p>Cette salle ne présente encore aucune œuvre.</p>}
-      {salle?.oeuvres.length > 0 && (
-        <ul className="collection-grille" role="list">
-          {salle.oeuvres.map((oeuvre) => (
-            <li key={oeuvre.id} className="carte-oeuvre">
-              <p className="collection-annee"><time dateTime={String(oeuvre.annee)}>{oeuvre.annee}</time></p>
-              <h2><Link to={`/oeuvres/${encodeURIComponent(oeuvre.id)}`}>{oeuvre.titre}</Link></h2>
-              <p>{oeuvre.resume}</p>
-            </li>
+
+      {oeuvres.length === 0 ? (
+        <p style={{ marginTop: '2rem', color: 'var(--texte-leger)' }}>
+          Cette salle ne présente encore aucune œuvre.
+        </p>
+      ) : (
+        <div className="grille-cartes">
+          {oeuvres.map((oeuvre) => (
+            <CarteOeuvre key={oeuvre.id} oeuvre={oeuvre} />
           ))}
-        </ul>
+        </div>
       )}
     </section>
   );
