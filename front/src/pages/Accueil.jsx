@@ -116,16 +116,16 @@ export default function Accueil() {
         style={jeuActif ? { '--accueil-jeu-decor': "url('/pingouin/galerie.webp')" } : undefined}
       >
         <div className="accueil-scene" data-scene="" data-objectif="Récupère les cartels en sautant sur les fiches du musée.">
-          {/* Chaque element de la page sert au jeu : le titre et
-              l'accroche deviennent des plateformes, le groupe de boutons
-              un mur a franchir. C'est ce detournement que demande le
-              defi KPS. */}
+          {/* Les elements de la page servent au jeu : le titre et
+              l'accroche deviennent des plateformes. Le groupe de boutons
+              n'en est pas un : le CSS le masque pendant une partie, il
+              n'aurait donc aucune dimension a mesurer. */}
           <h1 id="titre-accueil" className="accueil-titre" data-plateforme="">
             {musee.nom}
           </h1>
           <p className="accueil-accroche" data-plateforme="">{musee.accroche}</p>
 
-          <div className="accueil-liens accueil-navigation" data-mur="">
+          <div className="accueil-liens accueil-navigation">
             <Link to="/plan" className="bouton bouton-primaire">
               <span>Commencer la visite</span>
               <ArrowRight size={18} aria-hidden="true" />
