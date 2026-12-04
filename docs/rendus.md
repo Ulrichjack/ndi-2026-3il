@@ -227,13 +227,15 @@ URL du jeu sur l’accueil — [Chronos 2046](https://chronos-2046.onrender.com/
 
 ---
 
-## 6. Défi « Litha Coffee Loading »
+## 6. Défi « Litha Coffee Loading » — non déposé
 
-> 🚧 Plan complet et squelette de code dans `docs/litha-loader.md`.
-
-**Lien du paquet npm** — _à compléter après `npm publish`_
-**Page de démonstration** — _à compléter_
-**Où il apparaît dans le musée** — au chargement des données (`lib/api.js`)
+> ❌ **Abandonné faute de temps.** Les exigences (paquet publié sur npm,
+> documentation, page de démonstration en ligne, composant sans
+> framework) n'étaient pas atteignables dans le temps restant.
+>
+> Mieux vaut quatre rendus solides qu'un cinquième incomplet.
+> Le plan complet reste dans `docs/litha-loader.md` si quelqu'un veut
+> le reprendre après la nuit.
 
 ---
 
