@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Compass, Gamepad2, Sparkles, Clock3, Terminal, Accessibility, Trophy } from 'lucide-react';
 import { CommandesPingouin, CompteursPingouin, PanneauxPingouin } from '../components/PingouinAccueil';
 import { getMusee, getVotes } from '../lib/api';
@@ -19,6 +19,7 @@ export default function Accueil() {
   const jeuActif = moteur !== null;
 
   const [votes, setVotes] = useState({ total: 0, classement: [] });
+  const [parametres, setParametres] = useSearchParams();
 
   useEffect(() => {
     getMusee()
@@ -33,6 +34,31 @@ export default function Accueil() {
   useEffect(() => {
     if (moteur) return moteur.monter(accueil.current, { integre: true });
   }, [moteur]);
+
+  // /?jeu=1 arme la partie : c'est ainsi que la barre de navigation lance
+  // le jeu depuis n'importe quelle page du musee. Tous les changements
+  // d'etat ont lieu apres l'attente, jamais pendant l'effet lui-meme.
+  useEffect(() => {
+    if (parametres.get('jeu') !== '1' || moteur) return undefined;
+
+    let annule = false;
+
+    const lancer = async () => {
+      try {
+        const monter = await chargerPingouin();
+        if (!annule) setMoteur({ monter });
+      } catch {
+        if (!annule) setErreurJeu(true);
+      } finally {
+        // On retire le parametre pour que recharger la page n'impose pas
+        // une nouvelle partie.
+        if (!annule) setParametres({}, { replace: true });
+      }
+    };
+
+    lancer();
+    return () => { annule = true; };
+  }, [parametres, moteur, setParametres]);
 
   async function basculerJeu() {
     if (jeuActif) {
