@@ -56,7 +56,9 @@ export default function Accueil() {
       }
     };
 
-    lancer();
+    // La fonction traite ses propres erreurs ; void ecarte explicitement
+    // la promesse, qu'aucun appelant n'attend.
+    void lancer();
     return () => { annule = true; };
   }, [parametres, moteur, setParametres]);
 
@@ -297,7 +299,7 @@ export default function Accueil() {
                   className="bouton bouton-secondaire accueil-chemin-bouton"
                   disabled={chargementJeu}
                   onClick={() => {
-                    basculerJeu()
+                    void basculerJeu()
                     accueil.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }}
                 >
