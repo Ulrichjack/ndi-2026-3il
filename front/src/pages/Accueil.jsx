@@ -4,6 +4,7 @@ import { ArrowRight, Compass, Gamepad2, Sparkles, Clock3, Terminal, Accessibilit
 import { CommandesPingouin, CompteursPingouin, PanneauxPingouin } from '../components/PingouinAccueil';
 import { getMusee, getVotes } from '../lib/api';
 import CarteSalle from '../components/CarteSalle';
+import ImageOeuvre from '../components/ImageOeuvre';
 import { chargerPingouin } from '../lib/pingouin';
 import '../styles/accueil.css';
 
@@ -138,6 +139,9 @@ export default function Accueil() {
                 {selection.map((oeuvre) => (
                   <li className="accueil-vitrine" data-plateforme="" key={oeuvre.id}>
                     <Link to={`/oeuvres/${encodeURIComponent(oeuvre.id)}`}>
+                      {/* L'image est retiree pendant une partie : elle
+                          changerait la hauteur des plateformes de Pingu. */}
+                      {!jeuActif && <ImageOeuvre oeuvre={oeuvre} className="accueil-vignette" />}
                       <time dateTime={String(oeuvre.annee)}>{oeuvre.annee}</time>
                       <span>{oeuvre.titre}</span>
                     </Link>

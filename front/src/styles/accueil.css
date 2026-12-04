@@ -412,3 +412,27 @@
   }
   .accueil-classement .annee { display: none; }
 }
+
+/* Vignettes des œuvres mises en avant.
+   Retirées pendant une partie : elles changeraient la hauteur des
+   plateformes mesurées par le moteur du jeu. */
+.accueil-vitrine .illustration-oeuvre {
+  margin: 0 0 .7rem;
+}
+
+.accueil-vignette {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--rayon);
+  border: 1px solid var(--bordure);
+  background: var(--parchemin);
+}
+
+.accueil-vitrine .illustration-oeuvre figcaption {
+  display: none;
+}
+
+.accueil-vitrine a {
+  display: block;
+}
