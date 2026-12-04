@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Compass, Gamepad2, Sparkles, Clock3, Terminal, Accessibility, Trophy } from 'lucide-react';
 import { CommandesPingouin, CompteursPingouin, PanneauxPingouin } from '../components/PingouinAccueil';
 import { getMusee, getVotes } from '../lib/api';
@@ -19,6 +19,7 @@ export default function Accueil() {
   const jeuActif = moteur !== null;
 
   const [votes, setVotes] = useState({ total: 0, classement: [] });
+  const [parametres, setParametres] = useSearchParams();
 
   useEffect(() => {
     getMusee()
@@ -33,6 +34,33 @@ export default function Accueil() {
   useEffect(() => {
     if (moteur) return moteur.monter(accueil.current, { integre: true });
   }, [moteur]);
+
+  // /?jeu=1 arme la partie : c'est ainsi que la barre de navigation lance
+  // le jeu depuis n'importe quelle page du musee. Tous les changements
+  // d'etat ont lieu apres l'attente, jamais pendant l'effet lui-meme.
+  useEffect(() => {
+    if (parametres.get('jeu') !== '1' || moteur) return undefined;
+
+    let annule = false;
+
+    const lancer = async () => {
+      try {
+        const monter = await chargerPingouin();
+        if (!annule) setMoteur({ monter });
+      } catch {
+        if (!annule) setErreurJeu(true);
+      } finally {
+        // On retire le parametre pour que recharger la page n'impose pas
+        // une nouvelle partie.
+        if (!annule) setParametres({}, { replace: true });
+      }
+    };
+
+    // La fonction traite ses propres erreurs ; void ecarte explicitement
+    // la promesse, qu'aucun appelant n'attend.
+    void lancer();
+    return () => { annule = true; };
+  }, [parametres, moteur, setParametres]);
 
   async function basculerJeu() {
     if (jeuActif) {
@@ -66,7 +94,9 @@ export default function Accueil() {
   const selection = [...new Set([...parcours, ...oeuvresParId.keys()])]
     .map((id) => oeuvresParId.get(id))
     .filter(Boolean)
-    .slice(0, 3);
+    // Six oeuvres plutot que trois : la partie traverse davantage le
+    // musee, ce que demande le defi (jouer sur la page du musee).
+    .slice(0, 6);
 
   return (
     <section
@@ -85,13 +115,17 @@ export default function Accueil() {
           <button
             ref={boutonJeu}
             type="button"
-            className="bouton bouton-secondaire"
+            className={jeuActif ? 'bouton bouton-secondaire' : 'bouton bouton-primaire bouton-jeu'}
             aria-controls="accueil-terrain"
             disabled={chargementJeu}
             onClick={basculerJeu}
           >
-            <Gamepad2 size={18} aria-hidden="true" />
-            {jeuActif ? 'Quitter le jeu' : chargementJeu ? 'Réveil de Pingu…' : 'Réveiller Pingu'}
+            <Gamepad2 size={20} aria-hidden="true" />
+            {jeuActif
+              ? 'Quitter le jeu'
+              : chargementJeu
+                ? 'Réveil de Pingu…'
+                : 'Réveiller Pingu — jouer dans la page'}
           </button>
         )}
       </div>
@@ -114,8 +148,14 @@ export default function Accueil() {
         style={jeuActif ? { '--accueil-jeu-decor': "url('/pingouin/galerie.webp')" } : undefined}
       >
         <div className="accueil-scene" data-scene="" data-objectif="Récupère les cartels en sautant sur les fiches du musée.">
-          <h1 id="titre-accueil" className="accueil-titre">{musee.nom}</h1>
-          <p className="accueil-accroche">{musee.accroche}</p>
+          {/* Les elements de la page servent au jeu : le titre et
+              l'accroche deviennent des plateformes. Le groupe de boutons
+              n'en est pas un : le CSS le masque pendant une partie, il
+              n'aurait donc aucune dimension a mesurer. */}
+          <h1 id="titre-accueil" className="accueil-titre" data-plateforme="">
+            {musee.nom}
+          </h1>
+          <p className="accueil-accroche" data-plateforme="">{musee.accroche}</p>
 
           <div className="accueil-liens accueil-navigation">
             <Link to="/plan" className="bouton bouton-primaire">
@@ -146,7 +186,13 @@ export default function Accueil() {
                       <span>{oeuvre.titre}</span>
                     </Link>
                     {jeuActif && (
-                      <span className="accueil-cartel" data-objet="100" role="img" aria-label={`Cartel de l’œuvre ${oeuvre.titre}`}>
+                      <span
+                        className="accueil-cartel"
+                        data-objet="100"
+                        data-oeuvre={oeuvre.titre}
+                        role="img"
+                        aria-label={`Cartel de l’œuvre ${oeuvre.titre}, ${oeuvre.annee}`}
+                      >
                         +100
                       </span>
                     )}
@@ -243,8 +289,25 @@ export default function Accueil() {
               </li>
               <li>
                 <Gamepad2 size={26} aria-hidden="true" />
-                <h3><a href="/pingouin/">La Salle des jeux</a></h3>
-                <p>Pingu traverse le musée en sautant sur ses cartels.</p>
+                <h3>La Salle des jeux</h3>
+                <p>
+                  Pingu se sert des éléments de cette page comme plateformes :
+                  le titre, les paragraphes, la liste des œuvres.
+                </p>
+                <button
+                  type="button"
+                  className="bouton bouton-secondaire accueil-chemin-bouton"
+                  disabled={chargementJeu}
+                  onClick={() => {
+                    void basculerJeu()
+                    accueil.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }}
+                >
+                  Jouer dans cette page
+                </button>
+                <a className="accueil-chemin-lien" href="/pingouin/">
+                  ou en plein écran
+                </a>
               </li>
               <li>
                 <Terminal size={26} aria-hidden="true" />

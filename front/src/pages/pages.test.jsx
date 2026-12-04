@@ -197,3 +197,24 @@ describe('quand le back ne repond pas', () => {
     expect(page.texte().length).toBeGreaterThan(0)
   })
 })
+
+describe('lancement du jeu depuis la barre de navigation', () => {
+  it('propose un lien qui arme la partie dans la page', async () => {
+    page = await ouvre('/')
+    const lien = page.cherche('a[href="/?jeu=1"]')
+    expect(lien).not.toBeNull()
+    expect(lien.textContent).toMatch(/Pingu/i)
+  })
+
+  it('tente de charger le moteur quand l adresse le demande', async () => {
+    page = await ouvre('/?jeu=1')
+    // Le moteur est injecte par un <script> : on verifie qu'il a ete demande.
+    const script = document.head.querySelector('script[src*="game.js"]')
+    expect(script).not.toBeNull()
+  })
+
+  it('reste affichable si le moteur ne se charge pas', async () => {
+    page = await ouvre('/?jeu=1')
+    expect(page.texte()).toContain('Chronos 2046')
+  })
+})

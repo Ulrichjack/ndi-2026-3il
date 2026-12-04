@@ -36,10 +36,13 @@ export default function Header() {
               </NavLink>
             </li>
             <li>
-              <a href="/pingouin" className="nav-lien nav-lien-jeu">
+              {/* Vers l'accueil avec le jeu arme : la fiche du defi
+                  demande un jeu dans la page du projet, pas une page a
+                  part. La version plein ecran reste sur /pingouin/. */}
+              <Link to="/?jeu=1" className="nav-lien nav-lien-jeu">
                 <Gamepad2 size={17} strokeWidth={1.5} aria-hidden="true" />
-                <span>Salle des jeux</span>
-              </a>
+                <span>Jouer avec Pingu</span>
+              </Link>
             </li>
           </ul>
         </nav>

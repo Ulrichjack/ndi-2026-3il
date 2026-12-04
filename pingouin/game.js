@@ -270,7 +270,12 @@ window.monterJeuPingouin = function monterJeuPingouin(jeu, { integre = false } =
       aMesurer = true;
       reactionJusqua = temps + 0.22;
       verrouillerSorties();
-      annonce.textContent = `Cartel retrouvé. ${cartels} sur ${totalCartels}.`;
+      // Le cartel porte le titre de l'oeuvre quand la page le fournit :
+      // ramasser un cartel fait alors decouvrir une reussite du musee.
+      const oeuvre = rect.element.dataset.oeuvre;
+      annonce.textContent = oeuvre
+        ? `Cartel retrouvé : ${oeuvre}. ${cartels} sur ${totalCartels}.`
+        : `Cartel retrouvé. ${cartels} sur ${totalCartels}.`;
       jouerSon('cartel');
     }
   }

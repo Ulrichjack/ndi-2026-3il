@@ -437,7 +437,10 @@
 }
 
 .accueil-vignette {
+  /* height: auto avec width/height en attribut : le navigateur deduit le
+     ratio et reserve la hauteur des le premier rendu. */
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--rayon);
@@ -451,4 +454,27 @@
 
 .accueil-vitrine a {
   display: block;
+}
+
+/* Le bouton de lancement du jeu doit se voir : c'est la porte d'entree
+   du defi, et le style secondaire se remarquait a peine sur fond clair. */
+.bouton-jeu {
+  box-shadow: 0 2px 10px rgba(201, 162, 39, .35);
+}
+
+.bouton-jeu:hover,
+.bouton-jeu:focus-visible {
+  transform: translateY(-1px);
+}
+
+.accueil-chemin-bouton {
+  margin-top: .7rem;
+  width: 100%;
+}
+
+.accueil-chemin-lien {
+  display: inline-block;
+  margin-top: .5rem;
+  font-size: .85rem;
+  color: var(--texte-leger);
 }

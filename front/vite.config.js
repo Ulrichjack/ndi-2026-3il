@@ -13,7 +13,8 @@ export default defineConfig({
       // lcov pour SonarCloud, text pour la lecture en CI
       reporter: ['text-summary', 'lcov'],
       reportsDirectory: './coverage',
-      include: ['src/**/*.{js,jsx}'],
+      // Le moteur du jeu vit hors de src : on l'inclut explicitement.
+      include: ['src/**/*.{js,jsx}', '../pingouin/*.js'],
       exclude: ['src/**/*.test.{js,jsx}', 'src/main.jsx', 'src/assets/**'],
     },
   },
