@@ -158,3 +158,215 @@ Le sujet dit « ouvert au plus grand nombre », et c'est noté.
 - `pingouin/` — c'est celui de Bryan et Blaise
 - Les couleurs des salles viennent du JSON : on les affiche, on ne les
   redéfinit pas dans le CSS
+
+---
+
+# Page d'accueil — ce qui manque
+
+> Ajouté après relecture de louvre.fr, visitabudhabi.ae/things-to-do/culture
+> et madametussauds.com. On s'inspire de leur **structure**, pas de leur
+> graphisme.
+
+## Le constat
+
+`Accueil.jsx` contient **une seule section** : un bloc de titre. Le Louvre
+en a sept, Abu Dhabi six. C'est la raison du « trop vide » — ce n'est pas
+une question de couleur, c'est une question de **nombre de sections**.
+
+## Ce que font les vrais sites de musée
+
+| Louvre | Abu Dhabi Culture | Principe |
+|---|---|---|
+| Hero + horaires + 2 boutons | Grande image + titre + fil d'Ariane | On sait **où on est** et **quoi faire** en 2 secondes |
+| « À la une » : 4 expositions | « Where to begin » : 3 blocs | Une **entrée éditoriale**, pas une liste brute |
+| « Plongez au cœur » : œuvres phares | Grille modulable de 6 articles | Des **images** qui donnent envie |
+| « Vous souhaitez » : 6 parcours | Catalogue thématique en grille | Plusieurs **façons d'entrer** dans la collection |
+| Préparer sa visite | FAQ condensée | On **répond aux questions** avant qu'on les pose |
+
+Le point commun : **la découverte progressive**. On ne jette pas un
+catalogue, on propose des chemins.
+
+## Structure proposée pour Chronos 2046
+
+Sept sections, toutes alimentées par des données **déjà disponibles** dans
+l'API. Aucune n'exige de nouveau contenu de Blaise.
+
+### 1. Hero — « où suis-je, que puis-je faire »
+
+Le nom, l'accroche, et **deux boutons seulement** :
+*Commencer la visite guidée* · *Explorer les salles*
+
+Le Louvre affiche « ouvert aujourd'hui 9h-21h ». L'équivalent ici, c'est le
+**statut du musée**, qui donne instantanément l'échelle de la collection :
+
+```jsx
+<p className="hero-chiffres">
+  <strong>{oeuvres.length}</strong> œuvres ·
+  <strong>{salles.length}</strong> salles ·
+  de <strong>{anneeMin}</strong> à <strong>{anneeMax}</strong>
+</p>
+```
+
+### 2. L'œuvre du moment
+
+L'équivalent du « À la une ». Une œuvre en grand, son année en très gros,
+son résumé, un lien vers sa fiche. `GET /api/oeuvres` suffit — on peut
+prendre la première du parcours, ou une au hasard pour que la page change à
+chaque visite.
+
+### 3. Les cinq salles
+
+Une grille de 5 cartes avec l'icône SVG (`IconeSalle`), le nom, la
+description, le nombre d'œuvres (`nb_oeuvres` est déjà dans
+`GET /api/salles`), et la couleur de la salle **en bordure gauche**.
+
+C'est le « catalogue thématique » d'Abu Dhabi.
+
+### 4. La visite guidée
+
+Les 12 étapes, présentées comme un **chemin** : les 3 premières en aperçu,
+puis « voir les 12 étapes ». `GET /api/parcours`.
+
+### 5. Trois œuvres emblématiques
+
+Le « Plongez au cœur du Louvre ». Trois fiches avec image, titre, année.
+Choisir des œuvres visuellement fortes.
+
+### 6. « Autres façons de visiter »
+
+Le bloc « Vous souhaitez » du Louvre, et **le plus intéressant pour nous** :
+
+- **La frise chronologique** — parcourir par le temps
+- **La Salle des jeux** — `/pingouin/`
+- **Depuis un terminal** — `curl -sL chronos-2046.onrender.com`
+- **Accessibilité** — la page dédiée
+
+Mettre la version terminal ici **valorise le défi « curl-moi ça »**
+directement sur le site, visible par n'importe quel visiteur.
+
+### 7. Pied de page
+
+L'équipe, la licence MIT, le lien du dépôt.
+
+## Ordre de priorité
+
+Si le temps manque, dans cet ordre :
+
+1. **Les cinq salles en grille** (section 3) — remplit la page, données déjà là
+2. **Les chiffres dans le hero** (section 1) — 3 lignes, effet immédiat
+3. **« Autres façons de visiter »** (section 6) — met en valeur trois défis
+4. L'œuvre du moment (section 2)
+5. Le reste
+
+---
+
+# Ornements du temps
+
+Pour l'aspect « divin, Chronos, horlogerie » sans tomber dans le pastiche.
+
+## Un cadran en filigrane derrière le hero
+
+Un SVG discret, très peu opaque, qui évoque l'astrolabe sans distraire.
+À placer dans `front/public/images/cadran.svg` :
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"
+     fill="none" stroke="#C9A227" stroke-width="1">
+  <circle cx="200" cy="200" r="190" opacity=".5"/>
+  <circle cx="200" cy="200" r="160" opacity=".3"/>
+  <circle cx="200" cy="200" r="120" opacity=".2"/>
+  <!-- graduations : une tous les 30 degres -->
+  <g opacity=".6">
+    <path d="M200 10 v24"/><path d="M200 366 v24"/>
+    <path d="M10 200 h24"/><path d="M366 200 h24"/>
+    <path d="M295 35 l-12 21"/><path d="M105 365 l12-21"/>
+    <path d="M365 295 l-21-12"/><path d="M35 105 l21 12"/>
+    <path d="M105 35 l12 21"/><path d="M295 365 l-12-21"/>
+    <path d="M35 295 l21-12"/><path d="M365 105 l-21 12"/>
+  </g>
+  <!-- aiguilles arretees, le temps suspendu -->
+  <path d="M200 200 L200 90" stroke-width="2"/>
+  <path d="M200 200 L272 236" stroke-width="2"/>
+  <circle cx="200" cy="200" r="5" fill="#C9A227" stroke="none"/>
+</svg>
+```
+
+```css
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto -80px -120px auto;
+  width: 420px; height: 420px;
+  background: url('/images/cadran.svg') center/contain no-repeat;
+  opacity: .07;             /* très discret : une texture, pas un dessin */
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before { animation: tourne 240s linear infinite; }
+}
+@keyframes tourne { to { transform: rotate(360deg); } }
+```
+
+Rotation en **240 secondes** : le mouvement est à peine perceptible, comme
+une aiguille des heures. Une rotation rapide ferait gadget.
+
+## Un halo, pour le côté divin
+
+Une lueur dorée derrière le titre, comme la lumière d'une verrière.
+
+```css
+.hero-titre {
+  position: relative;
+}
+.hero-titre::after {
+  content: "";
+  position: absolute;
+  inset: -40% -10%;
+  background: radial-gradient(ellipse at center,
+              rgba(201,162,39,.18), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+```
+
+## Un filet doré entre les sections
+
+Remplace les traits gris habituels. C'est le détail qui fait « ancien ».
+
+```css
+.filet {
+  height: 1px; border: 0; margin: var(--p6) 0;
+  background: linear-gradient(90deg,
+              transparent, var(--laiton-doux) 20%,
+              var(--laiton) 50%, var(--laiton-doux) 80%, transparent);
+  opacity: .5;
+}
+```
+
+## Les petites capitales pour les intitulés
+
+Les cartels de musée utilisent beaucoup les capitales espacées.
+
+```css
+.intitule {
+  font-variant: small-caps;
+  letter-spacing: .12em;
+  color: var(--laiton);
+  font-size: .85rem;
+}
+```
+
+## Ce qu'il ne faut pas faire
+
+- Des **engrenages qui tournent vite** : c'est du steampunk, pas du musée
+- Un **sablier animé** sur chaque carte : ça fatigue
+- Des **chiffres romains** pour les années : illisible, et on perd le lien
+  avec la frise
+- Du **parchemin texturé en fond** : ça date le site, dans le mauvais sens
+
+La règle : **un seul ornement visible à la fois par écran.** Le reste doit
+rester en dessous de 10 % d'opacité.
