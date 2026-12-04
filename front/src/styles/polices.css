@@ -1,0 +1,51 @@
+/* Polices auto-hebergees.
+ *
+ * Aucun CDN : la politique de securite du site interdit les ressources
+ * externes, et une police chargee depuis un tiers ralentit l'affichage.
+ * Les fichiers sont dans front/public/fonts/ (sous-ensemble latin, 124 Ko
+ * au total). Voir fonts/README.md pour les licences.
+ *
+ * font-display: swap -> le texte s'affiche immediatement dans la police de
+ * repli, puis bascule. Jamais de page blanche en attendant la police.
+ */
+
+/* Titres : empattements, cartel de musee */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-600.woff2') format('woff2');
+}
+
+/* Texte courant */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/inter-600.woff2') format('woff2');
+}
+
+/* Annees et identifiants */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-500.woff2') format('woff2');
+}
