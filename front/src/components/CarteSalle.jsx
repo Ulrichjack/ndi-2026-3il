@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { IconeSalle } from '../lib/icones.js';
 import './Cartes.css';
 
 export default function CarteSalle({ salle, nbOeuvres }) {
   return (
     <article
       className="carte"
-      style={{ borderTop: `6px solid ${salle.couleur || 'var(--primaire)'}` }}
+      style={{ borderLeft: `4px solid ${salle.couleur || 'var(--laiton)'}` }}
     >
-      <Link to={`/salles/${salle.id}`} className="carte-lien">
+      <Link to={`/salles/${encodeURIComponent(salle.id)}`} className="carte-lien">
         <div className="carte-corps">
-          <div style={{ fontSize: '2rem', lineHeight: 1 }} aria-hidden="true">
-            {salle.emoji || '🏛️'}
+          <div style={{ color: salle.couleur || 'var(--laiton)' }}>
+            <IconeSalle salle={salle} size={30} strokeWidth={1.5} />
           </div>
           <h2 className="carte-titre">{salle.nom}</h2>
           <p className="carte-description">{salle.description}</p>
