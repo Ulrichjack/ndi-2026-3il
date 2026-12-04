@@ -348,7 +348,9 @@ window.monterJeuPingouin = function monterJeuPingouin(jeu, { integre = false } =
     // La borne évite la spirale de la mort : si une image tarde, on rattrape
     // au plus quelques pas au lieu de bloquer la boucle de rendu.
     let pasRestants = 8;
-    while (reste >= pas && etat === 'en-cours' && pasRestants > 0) {
+    while (reste >= pas && pasRestants > 0) {
+      // avancer() peut mettre fin à la partie : on quitte alors tout de suite.
+      if (etat !== 'en-cours') break;
       pasRestants -= 1;
       reste -= pas;
       avancer();
