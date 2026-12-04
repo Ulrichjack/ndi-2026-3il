@@ -13,8 +13,17 @@ export default function CarteOeuvre({ oeuvre }) {
     <article className="carte">
       <Link to={`/oeuvres/${oeuvre.id}`} className="carte-lien">
         <div className="carte-visuel">
+          {/* Dimensions explicites sur l'image : sans elles la grille
+              sautait au chargement (decalage cumulatif de mise en page). */}
           {srcImage ? (
-            <img src={srcImage} alt={oeuvre.alt || oeuvre.titre} loading="lazy" />
+            <img
+              src={srcImage}
+              alt={oeuvre.alt || oeuvre.titre}
+              width="1024"
+              height="640"
+              loading="lazy"
+              decoding="async"
+            />
           ) : (
             <div style={{ textAlign: 'center', padding: '1rem' }}>
               <ImageOff size={28} aria-hidden="true" style={{ margin: '0 auto 0.35rem' }} />

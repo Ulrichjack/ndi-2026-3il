@@ -421,7 +421,10 @@
 }
 
 .accueil-vignette {
+  /* height: auto avec width/height en attribut : le navigateur deduit le
+     ratio et reserve la hauteur des le premier rendu. */
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--rayon);
