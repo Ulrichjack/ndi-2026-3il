@@ -65,7 +65,7 @@ def test_voter_pour_une_oeuvre_inconnue_explique_la_commande(client):
     assert reponse.status_code == 404
     texte = ANSI.sub("", reponse.text)
     assert "nawak" in texte
-    assert 'curl -d "oeuvre=' in texte
+    assert "curl -d oeuvre=" in texte
 
 
 def test_un_vote_sans_oeuvre_est_refuse(client):
@@ -111,12 +111,12 @@ def test_la_fiche_d_une_oeuvre_affiche_ses_voix(client, catalogue):
 
     texte = ANSI.sub("", client.get(f"/oeuvres/{oeuvre.id}", headers=CURL).text)
     assert "1 visiteur" in texte
-    assert f'curl -d "oeuvre={oeuvre.id}"' in texte
+    assert f"curl -d oeuvre={oeuvre.id}" in texte
 
 
 def test_l_accueil_annonce_le_vote(client):
     texte = ANSI.sub("", client.get("/", headers=CURL).text)
-    assert 'curl -d "oeuvre=' in texte
+    assert "curl -d oeuvre=" in texte
 
 
 # --- Couleurs ANSI ---------------------------------------------------------
