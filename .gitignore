@@ -8,3 +8,7 @@ back/data/logs.db
 .coverage
 back/data/logs.db-wal
 back/data/logs.db-shm
+back/data/votes.db
+back/data/votes.db-wal
+back/data/votes.db-shm
+coverage.xml

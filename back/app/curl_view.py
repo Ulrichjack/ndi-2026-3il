@@ -10,15 +10,43 @@ Regle de mise en page : aucune ligne ne depasse 80 colonnes.
 from __future__ import annotations
 
 import random
+import re
 import textwrap
 import unicodedata
+from contextvars import ContextVar
 
 from fastapi import Request
 from fastapi.responses import PlainTextResponse
 
+from . import votes
 from .data import Catalogue, Oeuvre, Salle, catalogue
 
 LARGEUR = 78  # marge de securite sous la limite de 80 colonnes
+
+# Couleurs ANSI. Le defi les autorise et le jury les restitue, elles sont
+# donc actives par defaut ; ?couleur=0 les retire pour un terminal qui ne
+# les comprend pas, ou pour rediriger la sortie vers un fichier.
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+OR = "\x1b[33m"       # laiton, couleur du musee
+OR_VIF = "\x1b[93m"
+GRIS = "\x1b[90m"
+BLANC = "\x1b[97m"
+VERT = "\x1b[32m"
+CYAN = "\x1b[36m"
+GRAS = "\x1b[1m"
+FIN = "\x1b[0m"
+
+# Variable de contexte et non globale : deux clients peuvent demander des
+# reglages differents en meme temps sans se marcher dessus.
+_couleurs: ContextVar[bool] = ContextVar("couleurs", default=True)
+
+
+def c(texte: str, *codes: str) -> str:
+    """Colore un texte, ou le renvoie tel quel si les couleurs sont coupees."""
+    if not codes or not _couleurs.get():
+        return texte
+    return "".join(codes) + texte + FIN
 
 # Clients a qui l'on sert du texte, reconnus par leur User-Agent.
 AGENTS_TEXTE = ("curl/", "wget", "httpie/", "libcurl", "powershell", "lwp-request")
@@ -44,10 +72,13 @@ TITRE = [
 def largeur(ligne: str) -> int:
     """Largeur reelle en colonnes de terminal.
 
-    len() ne suffit pas : un caractere asiatique ou un emoji occupe deux
-    colonnes. C'est ce qui permet de garantir vraiment la limite de 80.
+    Deux pieges que len() ignore : un emoji occupe deux colonnes pour un
+    seul caractere, et une sequence de couleur ANSI n'en occupe aucune.
+    Sans retirer les sequences, une ligne coloree paraitrait trop longue
+    et serait tronquee au milieu d'un mot.
     """
-    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in ligne)
+    nu = ANSI.sub("", ligne)
+    return sum(2 if unicodedata.east_asian_width(car) in "WF" else 1 for car in nu)
 
 
 def _enveloppe(texte: str, retrait: str = "") -> list[str]:
@@ -61,12 +92,25 @@ def _enveloppe(texte: str, retrait: str = "") -> list[str]:
     return [retrait + ligne for ligne in lignes] or [retrait.rstrip()]
 
 
+def _commande(texte: str) -> str:
+    """Une commande a copier-coller, jamais tronquee.
+
+    Une commande coupee ne fonctionne pas quand le jury la copie, et
+    chaque espace d'indentation est une colonne en moins pour l'URL.
+    L'adresse de production est longue (https://chronos-2046.onrender.com)
+    et certains identifiants d'oeuvre font vingt-cinq caracteres : on
+    indente de deux espaces quand la place le permet, sinon pas du tout.
+    """
+    indentation = "  " if largeur(texte) + 2 <= 80 else ""
+    return c(indentation + texte, CYAN)
+
+
 def _regle(caractere: str = "-") -> str:
-    return caractere * LARGEUR
+    return c(caractere * LARGEUR, GRIS)
 
 
 def _section(titre: str) -> list[str]:
-    return ["", titre.upper(), _regle(), ""]
+    return ["", c(titre.upper(), GRAS, BLANC), _regle(), ""]
 
 
 # --- Briques de contenu -----------------------------------------------------
@@ -74,12 +118,12 @@ def _section(titre: str) -> list[str]:
 
 def _entete(cat: Catalogue, titre_page: str | None = None) -> list[str]:
     lignes = [_regle("=")]
-    lignes += TITRE
+    lignes += [c(ligne, OR, GRAS) for ligne in TITRE]
     lignes.append("")
     lignes += _enveloppe(f"{cat.musee.nom} - {cat.musee.accroche}", "  ")
     if titre_page:
         lignes.append("")
-        lignes += _enveloppe(titre_page, "  >> ")
+        lignes += [c(ligne, OR_VIF) for ligne in _enveloppe(titre_page, "  >> ")]
     lignes.append(_regle("="))
     return lignes
 
@@ -89,7 +133,7 @@ def _pied(base: str, commandes: list[tuple[str, str]]) -> list[str]:
     lignes = ["", _regle("="), "POUR CONTINUER LA VISITE", ""]
     for description, chemin in commandes:
         lignes += _enveloppe(description, "  ")
-        lignes.append(f"    curl -sL {base}{chemin}")
+        lignes.append(_commande(f"curl -sL {base}{chemin}"))
         lignes.append("")
     lignes += _enveloppe(
         "Ce musee repond en HTML dans un navigateur et en texte a curl : "
@@ -109,9 +153,10 @@ def _ligne_salle(salle: Salle, nb: int) -> list[str]:
 
 
 def _ligne_oeuvre(oeuvre: Oeuvre, base: str) -> list[str]:
-    lignes = _enveloppe(f"{oeuvre.annee}  {oeuvre.titre}", "  - ")
+    tete = _enveloppe(f"{oeuvre.annee}  {oeuvre.titre}", "  - ")
+    lignes = [c(tete[0], OR_VIF)] + tete[1:]
     lignes += _enveloppe(oeuvre.resume, "      ")
-    lignes.append(f"      curl -sL {base}/oeuvres/{oeuvre.id}")
+    lignes.append(_commande(f"curl -sL {base}/oeuvres/{oeuvre.id}"))
     return lignes
 
 
@@ -124,7 +169,7 @@ def page_accueil(cat: Catalogue, base: str) -> list[str]:
     lignes += _section("Plan du musee")
     for salle in cat.salles():
         lignes += _ligne_salle(salle, len(cat.oeuvres_de_salle(salle.id) or []))
-        lignes.append(f"      curl -sL {base}/salles/{salle.id}")
+        lignes.append(_commande(f"curl -sL {base}/salles/{salle.id}"))
         lignes.append("")
 
     lignes += _section("Visite guidee")
@@ -134,7 +179,13 @@ def page_accueil(cat: Catalogue, base: str) -> list[str]:
         "  ",
     )
     lignes.append("")
-    lignes.append(f"    curl -sL {base}/visite")
+    lignes.append(_commande(f"curl -sL {base}/visite"))
+
+    lignes += _section("Le choix des visiteurs")
+    lignes += _bloc_classement(cat, base, limite=3)
+    lignes.append("")
+    lignes += _enveloppe("Votez depuis votre terminal :", "  ")
+    lignes.append(_commande(f"curl -d oeuvre={cat.parcours()[0].id} {base}/vote"))
 
     lignes += _section("En chiffres")
     lignes.append(f"  {len(cat.salles())} salles")
@@ -147,6 +198,7 @@ def page_accueil(cat: Catalogue, base: str) -> list[str]:
         ("Une oeuvre en detail :", f"/oeuvres/{cat.oeuvres()[0].id}"),
         ("La visite guidee complete :", "/visite"),
         ("Une oeuvre au hasard :", "/aleatoire"),
+        ("Le choix des visiteurs :", "/votes"),
         ("Les donnees brutes, en JSON :", "/api/musee"),
     ])
     return lignes
@@ -210,7 +262,19 @@ def page_oeuvre(cat: Catalogue, oeuvre: Oeuvre, base: str) -> list[str]:
         lignes += _section("Dans la meme salle")
         for voisine in voisines:
             lignes.append(f"  {voisine.annee}  {voisine.titre}")
-            lignes.append(f"      curl -sL {base}/oeuvres/{voisine.id}")
+            lignes.append(_commande(f"curl -sL {base}/oeuvres/{voisine.id}"))
+
+    lignes += _section("Le choix des visiteurs")
+    nombre = votes.voix(oeuvre.id)
+    lignes += _enveloppe(
+        f"{nombre} visiteur(s) ont choisi cette oeuvre."
+        if nombre
+        else "Personne n'a encore choisi cette oeuvre.",
+        "  ",
+    )
+    lignes.append("")
+    lignes += _enveloppe("Votez pour elle :", "  ")
+    lignes.append(_commande(f"curl -d oeuvre={oeuvre.id} {base}/vote"))
 
     lignes += _pied(base, [
         ("Retour a la salle :", f"/salles/{oeuvre.salle}"),
@@ -239,13 +303,119 @@ def page_visite(cat: Catalogue, base: str) -> list[str]:
             f"salle : {salle.nom if salle else oeuvre.salle}", "      "
         )
         lignes += _enveloppe(oeuvre.resume, "      ")
-        lignes.append(f"      curl -sL {base}/oeuvres/{oeuvre.id}")
+        lignes.append(_commande(f"curl -sL {base}/oeuvres/{oeuvre.id}"))
         lignes.append("")
 
     lignes += _pied(base, [
         ("Commencer par la premiere etape :", f"/oeuvres/{etapes[0].id}"),
         ("Le plan du musee :", "/"),
         ("La visite en JSON :", "/api/parcours"),
+    ])
+    return lignes
+
+
+def _bloc_classement(cat: Catalogue, base: str, limite: int = 5) -> list[str]:
+    """Le palmares, tel qu'il apparait apres chaque vote."""
+    palmares = votes.classement(limite)
+    if not palmares:
+        return _enveloppe(
+            "Aucun vote pour l'instant. Soyez le premier a choisir.", "  "
+        )
+
+    lignes = []
+    total = votes.total()
+    for rang, entree in enumerate(palmares, 1):
+        oeuvre = cat.oeuvre(str(entree["oeuvre"]))
+        if oeuvre is None:
+            continue
+        voix = int(entree["voix"])
+        part = round(100 * voix / total) if total else 0
+        # Barre proportionnelle : lisible meme sans couleur.
+        barre = "#" * max(1, round(part / 4))
+        lignes.append(
+            f"  {c(str(rang) + '.', GRAS)} {c(oeuvre.titre[:44], OR_VIF)}"
+        )
+        lignes.append(
+            f"      {c(barre, OR)} {voix} voix ({part}%)  {c(str(oeuvre.annee), VERT)}"
+        )
+    lignes.append("")
+    lignes += _enveloppe(f"{total} vote(s) au total.", "  ")
+    return lignes
+
+
+def page_votes(cat: Catalogue, base: str) -> list[str]:
+    lignes = _entete(cat, "Le choix des visiteurs")
+
+    lignes.append("")
+    lignes += _enveloppe(
+        "Quelle reussite de l'Humanite vous marque le plus ? Chaque visiteur "
+        "peut voter, depuis un navigateur comme depuis un terminal.",
+        "  ",
+    )
+
+    lignes += _section("Classement")
+    lignes += _bloc_classement(cat, base, limite=10)
+
+    lignes += _section("Voter")
+    lignes += _enveloppe("Une seule voix par oeuvre et par visiteur.", "  ")
+    lignes.append("")
+    lignes.append(_commande(f"curl -d oeuvre={cat.parcours()[0].id} {base}/vote"))
+
+    lignes += _pied(base, [
+        ("Le plan du musee :", "/"),
+        ("La visite guidee :", "/visite"),
+        ("Le classement en JSON :", "/api/votes"),
+    ])
+    return lignes
+
+
+def page_vote_enregistre(
+    cat: Catalogue, oeuvre: Oeuvre, base: str, accepte: bool, message: str
+) -> list[str]:
+    """Reponse a un vote : la confirmation, puis le classement mis a jour."""
+    lignes = _entete(cat, "Merci pour votre voix" if accepte else "Vote non pris en compte")
+
+    lignes.append("")
+    lignes += _enveloppe(
+        c(message, VERT if accepte else OR_VIF) + f"  ({oeuvre.titre})", "  "
+    )
+    lignes.append("")
+    lignes += _enveloppe(
+        f"Cette oeuvre compte maintenant {votes.voix(oeuvre.id)} voix.", "  "
+    )
+
+    lignes += _section("Classement mis a jour")
+    lignes += _bloc_classement(cat, base, limite=10)
+
+    lignes += _pied(base, [
+        ("L'oeuvre que vous avez choisie :", f"/oeuvres/{oeuvre.id}"),
+        ("Le classement complet :", "/votes"),
+        ("Le plan du musee :", "/"),
+    ])
+    return lignes
+
+
+def page_introuvable_vote(cat: Catalogue, identifiant: str, base: str) -> list[str]:
+    """Un vote pour une oeuvre inconnue : on explique comment faire."""
+    lignes = _entete(cat, "Vote impossible")
+    lignes.append("")
+    lignes += _enveloppe(
+        c(f"Aucune oeuvre ne porte l'identifiant '{identifiant}'.", OR_VIF)
+        if identifiant
+        else c("Aucune oeuvre indiquee.", OR_VIF),
+        "  ",
+    )
+
+    lignes += _section("La commande attendue")
+    lignes.append(_commande(f"curl -d oeuvre={cat.parcours()[0].id} {base}/vote"))
+
+    lignes += _section("Quelques identifiants valides")
+    for oeuvre in cat.parcours()[:6]:
+        lignes.append(f"  {c(oeuvre.id, OR_VIF)}  {oeuvre.titre[:40]}")
+
+    lignes += _pied(base, [
+        ("Toutes les oeuvres :", "/visite"),
+        ("Le classement :", "/votes"),
     ])
     return lignes
 
@@ -293,12 +463,16 @@ def chemin_reserve(chemin: str) -> bool:
 
 
 def rendu(lignes: list[str]) -> str:
-    """Assemble les lignes en coupant tout ce qui depasserait 80 colonnes."""
+    """Assemble les lignes en coupant tout ce qui depasserait 80 colonnes.
+
+    La coupe se fait sur le texte visible : une ligne coloree n'est jamais
+    tronquee a cause de ses codes d'echappement.
+    """
     sortie = []
     for ligne in lignes:
         ligne = ligne.rstrip()
         while largeur(ligne) > 80:
-            ligne = ligne[:-1]
+            ligne = ANSI.sub("", ligne)[:-1]
         sortie.append(ligne)
     return "\n".join(sortie) + "\n"
 
@@ -311,6 +485,13 @@ def reponse(request: Request) -> PlainTextResponse | None:
     """
     if not veut_du_texte(request):
         return None
+
+    # Les requetes qui modifient l'etat ont leur propre route : ce
+    # middleware ne sert que des pages de lecture.
+    if request.method not in ("GET", "HEAD"):
+        return None
+
+    _couleurs.set(request.query_params.get("couleur") not in ("0", "non", "false"))
 
     chemin = request.url.path.strip("/")
     if chemin_reserve(chemin):
@@ -325,6 +506,8 @@ def reponse(request: Request) -> PlainTextResponse | None:
         lignes = page_accueil(cat, base)
     elif segments[0] == "visite":
         lignes = page_visite(cat, base)
+    elif segments[0] in ("votes", "vote"):
+        lignes = page_votes(cat, base)
     elif segments[0] == "aleatoire":
         lignes = page_oeuvre(cat, random.choice(cat.oeuvres()), base)
     elif segments[0] == "salles" and len(segments) == 1:
