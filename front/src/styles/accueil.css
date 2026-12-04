@@ -4,6 +4,22 @@
   border: 1px solid var(--bordure);
   border-radius: var(--rayon);
   box-shadow: var(--ombre);
+  text-align: left;
+}
+
+.accueil p:not(.accueil-epoque):not(.accueil-chiffres):not(.accueil-pingu-aide):not(.accueil-annonce) {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.accueil-salles,
+.accueil-votes,
+.accueil-chemins {
+  padding-inline: var(--accueil-marge);
+}
+
+.accueil-chemins {
+  padding-block-end: var(--accueil-marge);
 }
 
 .accueil-barre {
