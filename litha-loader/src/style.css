@@ -1,0 +1,220 @@
+.litha-overlay {
+  --litha-cafe: #4B2E1F;
+  --litha-crema: #C88A4B;
+  --litha-machine: #1C2331;
+  --litha-machine-clair: #2B3548;
+  --litha-accent: #C9A227;
+  --litha-fond-modal: #111622;
+  --litha-texte: #EDE4D3;
+  --litha-texte-leger: #9AA4B5;
+  --litha-duree: 3000ms;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(8, 11, 18, 0.72);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.litha-overlay.litha-visible {
+  opacity: 1;
+}
+
+.litha-overlay.litha-clair {
+  --litha-fond-modal: #FAF8F5;
+  --litha-texte: #1A1D24;
+  --litha-texte-leger: #525B6C;
+}
+
+.litha-modal {
+  width: 100%;
+  max-width: 360px;
+  background: var(--litha-fond-modal);
+  color: var(--litha-texte);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  transform: translateY(8px) scale(0.97);
+  transition: transform 0.25s ease;
+  outline: none;
+}
+
+.litha-overlay.litha-visible .litha-modal {
+  transform: translateY(0) scale(1);
+}
+
+.litha-svg {
+  width: 210px;
+  height: auto;
+  margin: 0 auto 0.75rem;
+  display: block;
+}
+
+/* Remplissage progressif du verre */
+.litha-liquide {
+  transform: translateY(62px);
+  animation: litha-remplir var(--litha-duree) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.litha-overlay.litha-manuel .litha-liquide {
+  animation: none;
+  transition: transform 0.25s ease;
+}
+
+.litha-overlay.litha-pret .litha-liquide {
+  animation: none;
+  transform: translateY(4px);
+  transition: transform 0.22s ease;
+}
+
+/* Filets d'espresso */
+.litha-jet {
+  opacity: 0;
+  animation: litha-couler var(--litha-duree) linear forwards;
+}
+
+.litha-overlay.litha-pret .litha-jet {
+  animation: none;
+  opacity: 0;
+}
+
+/* Gouttes finales */
+.litha-goutte {
+  opacity: 0;
+  animation: litha-goutte 0.9s ease-in infinite;
+}
+
+.litha-overlay.litha-pret .litha-goutte {
+  animation: none;
+  opacity: 0;
+}
+
+/* Vapeur */
+.litha-vapeur {
+  opacity: 0;
+  animation: litha-vapeur 2.2s ease-in-out infinite;
+}
+
+.litha-vapeur-2 {
+  animation-delay: 0.6s;
+}
+
+.litha-vapeur-3 {
+  animation-delay: 1.2s;
+}
+
+/* Voyant et aiguille de pression */
+.litha-led {
+  animation: litha-pulse 1.1s ease-in-out infinite;
+}
+
+.litha-aiguille {
+  transform-origin: 72px 64px;
+  animation: litha-pression 1.6s ease-in-out infinite alternate;
+}
+
+.litha-message {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--litha-texte);
+}
+
+.litha-sous-message {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--litha-texte-leger);
+}
+
+.litha-barre {
+  margin-top: 1rem;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(142, 151, 168, 0.22);
+  overflow: hidden;
+}
+
+.litha-barre-progres {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--litha-cafe), var(--litha-accent));
+  animation: litha-barre var(--litha-duree) linear forwards;
+}
+
+.litha-overlay.litha-pret .litha-barre-progres {
+  animation: none;
+  width: 100%;
+  transition: width 0.2s ease;
+}
+
+@keyframes litha-remplir {
+  0%   { transform: translateY(62px); }
+  85%  { transform: translateY(6px); }
+  100% { transform: translateY(4px); }
+}
+
+@keyframes litha-couler {
+  0%   { opacity: 0; }
+  8%   { opacity: 0.95; }
+  88%  { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes litha-goutte {
+  0%   { transform: translateY(0); opacity: 0; }
+  25%  { opacity: 0.9; }
+  100% { transform: translateY(38px); opacity: 0; }
+}
+
+@keyframes litha-vapeur {
+  0%   { transform: translateY(4px); opacity: 0; }
+  45%  { opacity: 0.55; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+
+@keyframes litha-pulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+@keyframes litha-pression {
+  0%   { transform: rotate(-28deg); }
+  100% { transform: rotate(22deg); }
+}
+
+@keyframes litha-barre {
+  0%   { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Accessibilité : mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  .litha-liquide {
+    animation: none !important;
+    transform: translateY(18px);
+  }
+  .litha-jet,
+  .litha-goutte,
+  .litha-vapeur,
+  .litha-led,
+  .litha-aiguille {
+    animation: none !important;
+  }
+  .litha-barre-progres {
+    animation: none !important;
+    width: 70%;
+  }
+  .litha-overlay,
+  .litha-modal {
+    transition: none !important;
+  }
+}

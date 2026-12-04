@@ -1,0 +1,32 @@
+{
+  "name": "litha-coffee-loader-spectres",
+  "version": "1.0.0",
+  "description": "Loader modal personnalisable avec machine à café Litha Espresso animée en SVG/CSS (JS pur, accessible)",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./style.css": "./src/style.css"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "loader",
+    "loading",
+    "coffee",
+    "espresso",
+    "litha",
+    "modal",
+    "svg",
+    "vanilla-js",
+    "accessible"
+  ],
+  "author": "Stéphane — Les Spectres d'Hadès (3iL Ingénieurs)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ulrichjack/ndi-2026-3il.git"
+  }
+}
