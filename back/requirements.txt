@@ -1,4 +1,6 @@
-# Dependances de production (image Docker)
-fastapi>=0.120
-uvicorn[standard]>=0.38
-pydantic>=2.12
+# Dependances de production, versions verrouillees.
+# Une version figee rend la construction reproductible et permet d'auditer
+# precisement les vulnerabilites connues.
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4

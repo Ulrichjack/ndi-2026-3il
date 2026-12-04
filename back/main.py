@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import traceback
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import parse_qs
+from xml.sax.saxutils import escape as echappe_xml
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import (
@@ -302,7 +304,7 @@ def robots(request: Request) -> PlainTextResponse:
         "Disallow: /admin/\n"
         "Disallow: /api/demo/\n"
         "\n"
-        f"Sitemap: {str(request.base_url).rstrip('/')}/sitemap.xml\n",
+        f"Sitemap: {_adresse_du_site(request)}/sitemap.xml\n",
         media_type="text/plain; charset=utf-8",
     )
 
@@ -358,14 +360,41 @@ Depot : https://github.com/Ulrichjack/ndi-2026-3il
     )
 
 
+# Une adresse de site acceptable : schema, nom d'hote, port facultatif.
+# Rien d'autre ne peut entrer dans la reponse.
+ADRESSE_VALIDE = re.compile(r"^https?://[A-Za-z0-9](?:[A-Za-z0-9.\-]{0,252})(?::\d{1,5})?$")
+
+SITE_URL = os.environ.get("SITE_URL", "https://chronos-2046.onrender.com")
+
+
+def _adresse_du_site(request: Request) -> str:
+    """Adresse publique du musee, validee avant tout usage.
+
+    request.base_url derive de l'en-tete Host, que le client controle.
+    L'inserer tel quel dans une reponse permettrait d'y injecter du
+    contenu arbitraire. On n'accepte donc qu'une adresse conforme au
+    motif ci-dessus, et on retombe sinon sur l'adresse configuree.
+    """
+    candidate = str(request.base_url).rstrip("/")
+    if ADRESSE_VALIDE.fullmatch(candidate):
+        return candidate
+    return SITE_URL
+
+
 @app.get("/sitemap.xml", include_in_schema=False)
 def sitemap(request: Request) -> PlainTextResponse:
     cat = data.catalogue()
-    base = str(request.base_url).rstrip("/")
-    adresses = ["/", "/visite"]
-    adresses += [f"/salles/{s.id}" for s in cat.salles()]
-    adresses += [f"/oeuvres/{o.id}" for o in cat.oeuvres()]
-    entrees = "".join(f"<url><loc>{base}{a}</loc></url>" for a in adresses)
+    base = _adresse_du_site(request)
+
+    chemins = ["/", "/visite", "/votes"]
+    chemins += [f"/salles/{s.id}" for s in cat.salles()]
+    chemins += [f"/oeuvres/{o.id}" for o in cat.oeuvres()]
+
+    # Echappement XML en plus de la validation : les identifiants viennent
+    # du fichier de contenu, on ne les suppose pas inoffensifs.
+    entrees = "".join(
+        f"<url><loc>{echappe_xml(base + chemin)}</loc></url>" for chemin in chemins
+    )
     return PlainTextResponse(
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
