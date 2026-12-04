@@ -2,7 +2,9 @@
 
 Dans la page du jeu, charger `<script src="./game.js" defer></script>`. Le script mesure les éléments HTML et chronomètre le temps passé dans les salles. Les boutons Jouer et Reprendre placent le focus dans l’arène. Utiliser ←, → et ↑ ou Espace pour jouer. Les boutons tactiles peuvent être maintenus, y compris pendant un saut.
 
-FastAPI redirige `/pingouin` vers `/pingouin/`, où il sert `pingouin/index.html`. Les liens du musée utilisent directement `/pingouin/`. Les chemins relatifs chargent `./game.js`, les styles et les images dans le même dossier.
+FastAPI redirige `/pingouin` vers `/pingouin/`, où il sert `pingouin/index.html`. Les chemins relatifs chargent `./game.js`, les styles et les images dans le même dossier.
+
+Sur l’accueil React, le bouton « Réveiller Pingu » charge ce même script depuis `/pingouin/game.js`. `data-jeu-integre` réserve l’initialisation à React via `window.monterJeuPingouin(racine, { integre: true })`. La fonction retournée libère les événements, l’observateur et la boucle quand on quitte le jeu ou la page. Les cartes du catalogue restent les mêmes éléments HTML entre la visite et le jeu.
 
 ## Structure de la page
 
@@ -35,7 +37,7 @@ Le niveau utilise les pixels CSS. Placer l’image directement dans `data-niveau
 | `data-mur` | Bloque Pingu sur les quatre côtés. Applicable à un `<form>` ou une porte. |
 | `data-objet` | À ramasser par contact. `data-objet="5"` ajoute cinq points, un attribut vide ajoute un point. Le moteur pose `data-ramasse` sans déplacer le décor. |
 | `data-danger` | Renvoie à l’entrée de la scène, comme une chute. Score, temps, objets ramassés et portes ouvertes sont conservés. Avec `data-cycle`, la zone passe par les phases Éteint, Alerte et Actif en boucle. |
-| `data-sortie` | Atteindre la zone ouvre la salle suivante ou termine la partie. `data-porte` référence la porte à ouvrir avant d’utiliser la sortie. |
+| `data-sortie` | Atteindre la zone ouvre la salle suivante ou termine la partie. `data-porte` référence une porte à ouvrir. `data-cartels-requis` fixe le nombre de cartels nécessaire pour déverrouiller la sortie. |
 | `data-interrupteur="id-porte"` | Sur un `<button type="button">`. Pingu le déclenche en se posant dessus. Le bouton s’active aussi directement au clic ou au clavier et reçoit `aria-pressed`. La cible doit être dans le même niveau et porter `id="id-porte"` et `data-mur`. |
 | `data-trampoline` | Surface de rebond automatique. Sur un `<input type="range">`, la valeur règle la hauteur du rebond. Donner au curseur un libellé et laisser de l’espace au-dessus. |
 

@@ -217,17 +217,13 @@ nuit.
 
 ## 5. Défi « Le pingouin prend la page ! »
 
-> ⚠️ La fiche exige un jeu **sur la page du défi principal**, c'est-à-dire
-> les pages du musée. Voir `docs/retours-pingouin.md`.
+URL du jeu sur l’accueil — [Chronos 2046](https://chronos-2046.onrender.com/) · version plein écran — [Salle des jeux](https://chronos-2046.onrender.com/pingouin/)
 
-URL — [Chronos 2046](https://chronos-2046.onrender.com/) · version plein
-écran : [Salle des jeux](https://chronos-2046.onrender.com/pingouin/)
-
-1. Après la fermeture de Chronos 2046, Pingu traverse trois salles pour retrouver neuf cartels et rejoindre la sortie.
-2. Les flèches ou ZQSD permettent de se déplacer, Haut ou Espace de sauter, et trois boutons permettent de jouer au toucher.
-3. Les titres et paragraphes deviennent des plateformes, les éléments d'une liste deviennent des marches et un formulaire devient un mur.
-4. On atterrit sur un bouton pour ouvrir la porte et sur un curseur pour rebondir. Sa valeur règle la puissance du rebond.
-5. Les flaques et les faisceaux actifs ramènent à l'entrée de la salle. Le bilan affiche le score, le temps et le record sur l'appareil.
+1. Sur l’accueil du musée, « Réveiller Pingu » lance le jeu dans la page.
+2. Les cartes des vraies œuvres deviennent des plateformes et le paragraphe des statistiques devient le sol.
+3. La sortie s’ouvre quand Pingu, le pingouin de KPS, a récupéré les cartels des œuvres mises en avant.
+4. Les flèches déplacent Pingu, Haut ou Espace le fait sauter et trois boutons permettent de jouer au toucher.
+5. La version plein écran prolonge le parcours avec trois salles, des interrupteurs, un curseur-trampoline et des faisceaux.
 
 ---
 

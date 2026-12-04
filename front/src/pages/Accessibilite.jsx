@@ -12,8 +12,8 @@ export default function Accessibilite() {
       <h2>Parcourir les collections</h2>
       <p>Les boutons de la frise filtrent les œuvres par salle et annoncent le nombre de résultats. Dans la visite guidée, utilisez les boutons Précédent et Suivant ou les flèches gauche et droite. La progression et le titre de l’œuvre sont disponibles aux lecteurs d’écran.</p>
 
-      <h2>Jouer dans la Salle des jeux</h2>
-      <p>Sélectionnez l’aire de jeu au clavier. Utilisez les flèches gauche et droite pour bouger, puis Haut ou Espace pour sauter. Sur écran tactile, les trois commandes se trouvent sous le niveau.</p>
+      <h2>Jouer avec Pingu</h2>
+      <p>Sur l’accueil, le bouton « Réveiller Pingu » place le focus dans l’aire de jeu. Utilisez les flèches gauche et droite pour bouger, puis Haut ou Espace pour sauter. Sur écran tactile, les trois commandes se trouvent sous le niveau. Le bouton « Quitter le jeu » rétablit l’accueil.</p>
       <p>Le jeu demande de réagir à la position du personnage et des obstacles. La frise, les salles et la visite guidée restent accessibles depuis le musée.</p>
     </section>
   );

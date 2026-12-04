@@ -57,13 +57,13 @@
   padding: 0.45rem 0.85rem;
   border-radius: 6px;
   text-decoration: none;
-  color: var(--ivoire);
+  color: var(--encre);
   font-weight: 500;
 }
 
 .nav-lien:hover {
   background-color: rgba(201, 162, 39, 0.1);
-  color: var(--laiton);
+  color: var(--laiton-texte);
 }
 
 .nav-lien[aria-current="page"] {
@@ -74,7 +74,7 @@
 
 .nav-lien-jeu {
   border: 1px solid var(--laiton-doux);
-  color: var(--laiton);
+  color: var(--laiton-texte);
   font-weight: 600;
 }
 
