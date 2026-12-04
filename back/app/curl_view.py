@@ -27,7 +27,8 @@ AGENTS_TEXTE = ("curl/", "wget", "httpie/", "libcurl", "powershell", "lwp-reques
 # repondre du JSON a curl, sinon le front et le health check cassent.
 PREFIXES_INTACTS = ("api", "admin", "pingouin", "docs", "redoc", "openapi.json",
                     "assets", "favicon.ico", "favicon.svg", "icons.svg",
-                    "robots.txt", "sitemap.xml", "llms.txt")
+                    "robots.txt", "sitemap.xml", "llms.txt",
+                    "fonts", "images", "manifest.json", "sw.js")
 
 TITRE = [
     r"  ___ _  _ ___  ___  _  _  ___  ___",

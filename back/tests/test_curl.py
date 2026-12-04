@@ -158,3 +158,17 @@ def test_la_sortie_est_bien_du_texte_brut(client):
     texte = client.get("/", headers=CURL).text
     assert "<" not in texte.replace("<<", "")
     assert texte.endswith("\n")
+
+
+@pytest.mark.parametrize(
+    "chemin",
+    ["/fonts/inter-400.woff2", "/images/cadran.svg", "/assets/app.js",
+     "/favicon.svg", "/robots.txt"],
+)
+def test_les_fichiers_statiques_ne_passent_pas_par_la_vue_texte(client, chemin):
+    """Un outil en ligne de commande doit pouvoir telecharger un asset.
+
+    Sans cela, curl recevait la page texte du musee au lieu du fichier.
+    """
+    reponse = client.get(chemin, headers=CURL)
+    assert "CHRONOS" not in reponse.text
