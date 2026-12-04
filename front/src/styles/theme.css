@@ -1,21 +1,39 @@
 :root {
-  /* Palette issue de docs/design.md (contraste ≥ 4.5:1) */
-  --fond: #FAF8F5;
-  --surface: #FFFFFF;
-  --texte: #1A1D24;
-  --texte-leger: #4B5563;
-  --primaire: #1E3A5F;
-  --primaire-clair: #2B4F7E;
-  --accent: #9A3412;
-  --bordure: #E5E0D8;
+  /* Palette Chronos (docs/style-chronos.md) */
+  --nuit:        #0E1420;
+  --nuit-carte:  #161E2E;
+  --laiton:      #C9A227;
+  --laiton-doux: #8A6F1E;
+  --patine:      #4E7A6B;
+  --ivoire:      #EDE4D3;
+  --ivoire-doux: #8E97A8;
+  --ligne:       #252E40;
+
+  /* Alias compatibles avec tous les composants */
+  --fond:           var(--nuit);
+  --surface:        var(--nuit-carte);
+  --texte:          var(--ivoire);
+  --texte-leger:    var(--ivoire-doux);
+  --primaire:       var(--laiton);
+  --primaire-clair: #DDB83B;
+  --accent:         var(--laiton);
+  --bordure:        var(--ligne);
 
   /* Typographie locale (0 CDN) */
-  --police-titre: 'Georgia', 'Times New Roman', serif;
-  --police-corps: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --police-titre: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+  --police-corps: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --police-mono:  'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Rayons & espacements */
-  --rayon: 12px;
-  --ombre: 0 4px 16px rgba(26, 29, 36, 0.06);
+  /* Rythme & espacements */
+  --p1: 0.25rem;
+  --p2: 0.5rem;
+  --p3: 1rem;
+  --p4: 1.5rem;
+  --p5: 2.5rem;
+  --p6: 4rem;
+
+  --rayon: 8px;
+  --ombre: 0 8px 28px rgba(0, 0, 0, 0.35);
   --largeur-max: 1120px;
 }
 
@@ -30,13 +48,20 @@ body {
   background-color: var(--fond);
   color: var(--texte);
   font-family: var(--police-corps);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 h1, h2, h3 {
   font-family: var(--police-titre);
-  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   margin-top: 0;
+  color: var(--ivoire);
+}
+
+p {
+  max-width: 68ch;
 }
 
 img {
@@ -44,21 +69,19 @@ img {
   display: block;
 }
 
-/* Accessibilité : focus clavier bien visible partout */
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--laiton);
+  outline-offset: 2px;
 }
 
-/* Lien d'évitement "Aller au contenu" */
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--primaire);
-  color: #FFFFFF;
+  background: var(--laiton);
+  color: var(--nuit);
   padding: 0.75rem 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   z-index: 1000;
   text-decoration: none;
 }
@@ -76,22 +99,25 @@ img {
   padding: 0 1.25rem;
 }
 
+/* Zone tactile ≥ 44px */
 .bouton {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 8px;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  border-radius: 6px;
   font-weight: 600;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .bouton-primaire {
-  background-color: var(--primaire);
-  color: #FFFFFF;
+  background-color: var(--laiton);
+  color: var(--nuit);
 }
 
 .bouton-primaire:hover {
@@ -99,11 +125,56 @@ img {
 }
 
 .bouton-secondaire {
-  background-color: var(--surface);
-  color: var(--primaire);
-  border-color: var(--primaire);
+  background-color: transparent;
+  color: var(--laiton);
+  border-color: var(--laiton-doux);
+}
+
+.bouton-secondaire:hover {
+  border-color: var(--laiton);
+  background-color: rgba(201, 162, 39, 0.08);
+}
+
+/* Repères Chronos pour l'année et le statut temporel */
+.annee {
+  font-family: var(--police-mono);
+}
+
+.annee-grande {
+  font-family: var(--police-mono);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 700;
+  color: var(--laiton);
+  line-height: 1;
+}
+
+.badge-reel,
+.badge-futur {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-reel {
+  background-color: rgba(78, 122, 107, 0.25);
+  color: var(--ivoire);
+  border: 1px solid var(--patine);
+}
+
+.badge-futur {
+  background-color: rgba(201, 162, 39, 0.16);
+  color: var(--laiton);
+  border: 1px solid var(--laiton-doux);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bouton { transition: none; }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
